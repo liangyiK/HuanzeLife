@@ -484,7 +484,155 @@ html.靜 .年紙 { display: none; }
 <div class="控" id="控" hidden></div>
 <div class="疊" id="疊" hidden><div class="疊內" id="疊內" role="dialog" aria-modal="true"></div></div>
 
-<style>/* 環澤一生｜舞台的樣式（蓋在頁面.html 原本的舞台樣式上面）*/
+<style>/* 環澤一生｜舞台的樣式（蓋在頁面.html 原本的舞台樣式上面）。由 工具/生舞台樣.py 產生，要改請改那支再重跑。 */
+
+.舞台.季-春, .人像 {--景天a:#b4cbd2;--景天b:#dde5dc;--景天c:#f3ebd3;--景日色:#fff7de;--景日暈:#fff0c0;--景日顯:inline;--景月顯:none;--景月色:#fff6d8;--景月暈:#dfe8ff;--景星度:0;--景雲c:#ffffff;--景雲暗c:#9fb0b4;--景雲度:.9;--景山1t:#a7bebe;--景山1b:#dfe5dc;--景山2t:#86a39d;--景山2b:#cfdbd0;--景山3t:#668a7d;--景山3b:#bccdb8;--景沙1t:#c4ab78;--景沙1b:#e6d9b8;--景沙2t:#b0955f;--景沙2b:#d8c79c;--景霧c:#eef0e3;--景皴c:#46595a;--景山線c:#3b4d4d;--景雪c:#ffffff;--景地a:#cdd6a4;--景地b:#b9c68d;--景地c:#9aab72;--景地斑c:#dfe5b8;--景草c:#6a8a50;--景路c:#dbd1b0;--景影c:#2b3b3a;--景影度:.13;--景沙岸c:#e1d8b8;--景牆c:#efe8d4;--景牆暗c:#d6cdb6;--景牆亮c:#fbf6e6;--景瓦c:#5a666b;--景瓦暗c:#3a464b;--景瓦亮c:#7d8b8e;--景木c:#9a7650;--景木暗c:#6c5036;--景木亮c:#bf9a6c;--景石c:#c3bfb1;--景石暗c:#9a9788;--景石亮c:#e3e0d2;--景門暗c:#2e2720;--景內c:#54493d;--景內暗c:#4a3f35;--景內亮c:#80705a;--景窗c:#f2ebcf;--景窗框c:#7a5b3c;--景墨c:#2c2a26;--景汙c:#4a4034;--景匾字c:#f6ecd0;--景葉1:#4d7849;--景葉2:#6d9957;--景葉3:#98bd6c;--景葉紅c:#b8582c;--景花c:#f3cfd0;--景枝c:#5e4a3a;--景松1:#35603f;--景松2:#4f7d52;--景前葉c:#6a9a5a;--景水a:#a9cdd0;--景水b:#6fa0aa;--景水光c:#ffffff;--景浪c:#eaf4f2;--景倒c:#2a3a40;--景網c:#6b6a58;--景獸c:#4a4036;--景羊毛c:#f1ede0;--景氈c:#e4dcc6;--景布白c:#f6f1e2;--景陶c:#b96f45;--景竹c:#c9ae72;--景袋c:#d6c59c;--景蘆c:#c6b87c;--景鐵c:#555c62;--景燈c:#e9a03b;--景火c:#f0a23a;--景火芯c:#ffe08a;--景暖c:#ffb858;--景夜暖:0;--景火暈度:.16;--景田光度:.5;--景田c:#a9b27e;--景禾c:#86b45e;--景茶田c:#a9b27c;--景茶c:#5d8a4c;--景螢c:#fffbe0;--景螢暈c:#fff3a8;--景煙c:#f8f4e6;--景斑c:#fff9d8;--景斑度:.12;--景束c:#fffbe6;--景束度:.6;--景罩a:#fff8e0;--景罩ao:.16;--景罩b:#f5f2e0;--景罩bo:.08;--景角c:rgba(90,66,40,.2);--景紋度:.22;--景臉c:#f3dfc4;--景頸c:#e7cfae;--景髮c:#2a2e35;--景髮白c:#e6e4de;--景偶邊c:#fbf6e6;--景衣濃:100%;--景夜染c:#10182a;--景腮c:#e8908a;--景領c:#f6efdc;--景巾c:#2e3c52;--景帽c:#2a2d33;--景笠c:#c7ad6a;--景像絹c:#f1ead6;--景像線c:#8a7656;--景被c:#a9b4b0;}
+
+.舞台.季-夏 {--景天a:#78b2cc;--景天b:#c3e0e2;--景天c:#eef3dd;--景日色:#fff7de;--景日暈:#fff6cc;--景日顯:inline;--景月顯:none;--景月色:#fff6d8;--景月暈:#dfe8ff;--景星度:0;--景雲c:#ffffff;--景雲暗c:#9fb0b4;--景雲度:.95;--景山1t:#91b7c0;--景山1b:#cfe0dc;--景山2t:#659a8e;--景山2b:#b9d2c2;--景山3t:#427a65;--景山3b:#9ebd95;--景沙1t:#c4ab78;--景沙1b:#e6d9b8;--景沙2t:#b0955f;--景沙2b:#d8c79c;--景霧c:#e8f1e6;--景皴c:#46595a;--景山線c:#3b4d4d;--景雪c:#ffffff;--景地a:#aec47a;--景地b:#97b062;--景地c:#7f9a52;--景地斑c:#bfd48c;--景草c:#4c7a3b;--景路c:#dbd1b0;--景影c:#233a2e;--景影度:.19;--景沙岸c:#e1d8b8;--景牆c:#efe8d4;--景牆暗c:#d6cdb6;--景牆亮c:#fbf6e6;--景瓦c:#5a666b;--景瓦暗c:#3a464b;--景瓦亮c:#7d8b8e;--景木c:#9a7650;--景木暗c:#6c5036;--景木亮c:#bf9a6c;--景石c:#c3bfb1;--景石暗c:#9a9788;--景石亮c:#e3e0d2;--景門暗c:#2e2720;--景內c:#54493d;--景內暗c:#4a3f35;--景內亮c:#80705a;--景窗c:#f2ebcf;--景窗框c:#7a5b3c;--景墨c:#2c2a26;--景汙c:#4a4034;--景匾字c:#f6ecd0;--景葉1:#376b39;--景葉2:#528b46;--景葉3:#7db35a;--景葉紅c:#b8582c;--景花c:#f3cfd0;--景枝c:#5e4a3a;--景松1:#2f5c3a;--景松2:#46774c;--景前葉c:#5a8f52;--景水a:#8ec9d4;--景水b:#4f93a4;--景水光c:#ffffff;--景浪c:#eaf4f2;--景倒c:#2a3a40;--景網c:#6b6a58;--景獸c:#4a4036;--景羊毛c:#f1ede0;--景氈c:#e4dcc6;--景布白c:#f6f1e2;--景陶c:#b96f45;--景竹c:#c9ae72;--景袋c:#d6c59c;--景蘆c:#c6b87c;--景鐵c:#555c62;--景燈c:#e9a03b;--景火c:#f0a23a;--景火芯c:#ffe08a;--景暖c:#ffb858;--景夜暖:0;--景火暈度:.16;--景田光度:.5;--景田c:#8fa468;--景禾c:#3f8a44;--景茶田c:#98a96c;--景茶c:#5d8a4c;--景螢c:#fffbe0;--景螢暈c:#fff3a8;--景煙c:#f8f4e6;--景斑c:#fff9d8;--景斑度:.4;--景束c:#fffbe6;--景束度:0;--景罩a:#fffbe8;--景罩ao:.1;--景罩b:#f5f2e0;--景罩bo:0;--景角c:rgba(90,66,40,.2);--景紋度:.22;--景臉c:#f3dfc4;--景頸c:#e7cfae;--景髮c:#2a2e35;--景髮白c:#e6e4de;--景偶邊c:#fbf6e6;--景衣濃:100%;--景夜染c:#10182a;--景腮c:#e8908a;--景領c:#f6efdc;--景巾c:#2e3c52;--景帽c:#2a2d33;--景笠c:#c7ad6a;--景像絹c:#f1ead6;--景像線c:#8a7656;--景被c:#a9b4b0;}
+
+.舞台.季-秋 {--景天a:#a8b2b8;--景天b:#ecd0a0;--景天c:#f7ddab;--景日色:#fff1c2;--景日暈:#ffd48a;--景日顯:inline;--景月顯:none;--景月色:#fff6d8;--景月暈:#dfe8ff;--景星度:0;--景雲c:#ffeccb;--景雲暗c:#b59a78;--景雲度:.75;--景山1t:#c1b49a;--景山1b:#e8d6b2;--景山2t:#a4896a;--景山2b:#d9c29a;--景山3t:#7d6a4a;--景山3b:#bfa97a;--景沙1t:#c4ab78;--景沙1b:#e6d9b8;--景沙2t:#b0955f;--景沙2b:#d8c79c;--景霧c:#f3e2c0;--景皴c:#46595a;--景山線c:#3b4d4d;--景雪c:#ffffff;--景地a:#cdb67c;--景地b:#b89d62;--景地c:#9a8250;--景地斑c:#dcc78c;--景草c:#8f7a3d;--景路c:#d6c597;--景影c:#4a3320;--景影度:.22;--景沙岸c:#e1d8b8;--景牆c:#efe8d4;--景牆暗c:#d6cdb6;--景牆亮c:#fbf6e6;--景瓦c:#5a666b;--景瓦暗c:#3a464b;--景瓦亮c:#7d8b8e;--景木c:#9a7650;--景木暗c:#6c5036;--景木亮c:#bf9a6c;--景石c:#c3bfb1;--景石暗c:#9a9788;--景石亮c:#e3e0d2;--景門暗c:#2e2720;--景內c:#54493d;--景內暗c:#4a3f35;--景內亮c:#80705a;--景窗c:#f2ebcf;--景窗框c:#7a5b3c;--景墨c:#2c2a26;--景汙c:#4a4034;--景匾字c:#f6ecd0;--景葉1:#9a5c24;--景葉2:#cd9034;--景葉3:#e8bd5c;--景葉紅c:#b8582c;--景花c:#f3cfd0;--景枝c:#5e4a3a;--景松1:#4a5a32;--景松2:#6a7a42;--景前葉c:#a96a26;--景水a:#c8c4a0;--景水b:#8fa09a;--景水光c:#ffffff;--景浪c:#eaf4f2;--景倒c:#2a3a40;--景網c:#6b6a58;--景獸c:#4a4036;--景羊毛c:#f1ede0;--景氈c:#e4dcc6;--景布白c:#f6f1e2;--景陶c:#b96f45;--景竹c:#c9ae72;--景袋c:#d6c59c;--景蘆c:#c6b87c;--景鐵c:#555c62;--景燈c:#e9a03b;--景火c:#f0a23a;--景火芯c:#ffe08a;--景暖c:#ffb858;--景夜暖:0;--景火暈度:.16;--景田光度:.5;--景田c:#b5994f;--景禾c:#e2ba4a;--景茶田c:#a8985c;--景茶c:#5d8a4c;--景螢c:#fffbe0;--景螢暈c:#fff3a8;--景煙c:#f8f4e6;--景斑c:#fff9d8;--景斑度:.1;--景束c:#ffe2a8;--景束度:.5;--景罩a:#ffb35c;--景罩ao:.24;--景罩b:#ffd596;--景罩bo:.08;--景角c:rgba(90,66,40,.2);--景紋度:.22;--景臉c:#f3dfc4;--景頸c:#e7cfae;--景髮c:#2a2e35;--景髮白c:#e6e4de;--景偶邊c:#fbf6e6;--景衣濃:100%;--景夜染c:#10182a;--景腮c:#e8908a;--景領c:#f6efdc;--景巾c:#2e3c52;--景帽c:#2a2d33;--景笠c:#c7ad6a;--景像絹c:#f1ead6;--景像線c:#8a7656;--景被c:#a9b4b0;--景草c2:#8f7a3d;}
+
+.舞台.季-冬 {--景天a:#aab6bc;--景天b:#d9dfdf;--景天c:#eeeeea;--景日色:#fbfbf4;--景日暈:#f0f2f2;--景日顯:inline;--景月顯:none;--景月色:#fff6d8;--景月暈:#dfe8ff;--景星度:0;--景雲c:#e4e8ea;--景雲暗c:#9fb0b4;--景雲度:.85;--景山1t:#b6c2c8;--景山1b:#e1e6e6;--景山2t:#8e9ea6;--景山2b:#d0d9da;--景山3t:#6a7e88;--景山3b:#bcc8cb;--景沙1t:#c4ab78;--景沙1b:#e6d9b8;--景沙2t:#b0955f;--景沙2b:#d8c79c;--景霧c:#eef1f1;--景皴c:#46595a;--景山線c:#3b4d4d;--景雪c:#ffffff;--景地a:#eaeded;--景地b:#dde2e4;--景地c:#c4ccd0;--景地斑c:#f6f8f8;--景草c:#9aa28c;--景路c:#e3e5e3;--景影c:#3a4a60;--景影度:.15;--景沙岸c:#dfe2e0;--景牆c:#efe8d4;--景牆暗c:#d6cdb6;--景牆亮c:#fbf6e6;--景瓦c:#5a666b;--景瓦暗c:#3a464b;--景瓦亮c:#7d8b8e;--景木c:#9a7650;--景木暗c:#6c5036;--景木亮c:#bf9a6c;--景石c:#c3bfb1;--景石暗c:#9a9788;--景石亮c:#e3e0d2;--景門暗c:#2e2720;--景內c:#54493d;--景內暗c:#4a3f35;--景內亮c:#80705a;--景窗c:#f2ebcf;--景窗框c:#7a5b3c;--景墨c:#2c2a26;--景汙c:#4a4034;--景匾字c:#f6ecd0;--景葉1:#6f7a6c;--景葉2:#8d968a;--景葉3:#aab2a6;--景葉紅c:#b8582c;--景花c:#f3cfd0;--景枝c:#4a403a;--景松1:#3f5a48;--景松2:#587360;--景前葉c:#6f7a6c;--景水a:#aebfc6;--景水b:#8aa2ac;--景水光c:#ffffff;--景浪c:#eaf4f2;--景倒c:#2a3a40;--景網c:#6b6a58;--景獸c:#4a4036;--景羊毛c:#f1ede0;--景氈c:#e4dcc6;--景布白c:#f6f1e2;--景陶c:#b96f45;--景竹c:#c9ae72;--景袋c:#d6c59c;--景蘆c:#c6b87c;--景鐵c:#555c62;--景燈c:#e9a03b;--景火c:#f0a23a;--景火芯c:#ffe08a;--景暖c:#ffb858;--景夜暖:0;--景火暈度:.16;--景田光度:.5;--景田c:#e8ebeb;--景禾c:#b9a979;--景茶田c:#e1e6e6;--景茶c:#5d8a4c;--景螢c:#fffbe0;--景螢暈c:#fff3a8;--景煙c:#f8f4e6;--景斑c:#fff9d8;--景斑度:0;--景束c:#fffbe6;--景束度:0;--景罩a:#e8f0f6;--景罩ao:.22;--景罩b:#dfe8ee;--景罩bo:.16;--景角c:rgba(90,66,40,.2);--景紋度:.22;--景臉c:#f3dfc4;--景頸c:#e7cfae;--景髮c:#2a2e35;--景髮白c:#e6e4de;--景偶邊c:#fbf6e6;--景衣濃:100%;--景夜染c:#10182a;--景腮c:#e8908a;--景領c:#f6efdc;--景巾c:#2e3c52;--景帽c:#2a2d33;--景笠c:#c7ad6a;--景像絹c:#f1ead6;--景像線c:#8a7656;--景被c:#a9b4b0;}
+
+:root[data-theme="dark"] .舞台.季-春, :root[data-theme="dark"] .人像 {--景天a:#142744;--景天b:#27436c;--景天c:#516a8c;--景日顯:none;--景月顯:inline;--景星度:.95;--景月暈:#dfe8ff;--景雲c:#6f87ad;--景雲暗c:#0e1830;--景雲度:.5;--景山1t:#2e4a73;--景山1b:#47638a;--景山2t:#223c60;--景山2b:#35507a;--景山3t:#182f4d;--景山3b:#27425f;--景沙1t:#4a5570;--景沙1b:#5f6c82;--景沙2t:#3a4660;--景沙2b:#4c5a74;--景霧c:#455f82;--景皴c:#0d1a2c;--景山線c:#0a1626;--景雪c:#b4c6e4;--景地a:#27413f;--景地b:#1e3634;--景地c:#14262a;--景地斑c:#2f4c48;--景草c:#3f6b55;--景路c:#3f4a44;--景影c:#050a14;--景影度:.3;--景沙岸c:#3b4650;--景牆c:#566277;--景牆暗c:#3f4a5d;--景牆亮c:#74839b;--景瓦c:#27344a;--景瓦暗c:#192233;--景瓦亮c:#43556f;--景木c:#56402f;--景木暗c:#32261d;--景木亮c:#745a44;--景石c:#5a6474;--景石暗c:#3c4454;--景石亮c:#76829a;--景門暗c:#05080d;--景內c:#1b242f;--景內暗c:#0e141b;--景內亮c:#202a35;--景窗c:#ffd98a;--景窗框c:#2b2018;--景墨c:#050a12;--景汙c:#0a0f18;--景匾字c:#f0e2b8;--景葉1:#17342d;--景葉2:#234a3c;--景葉3:#34624b;--景葉紅c:#5a3a2a;--景花c:#bfa2b6;--景枝c:#2a2420;--景松1:#10302b;--景松2:#1b4238;--景前葉c:#0f2823;--景水a:#27517a;--景水b:#122a46;--景水光c:#d4e2ff;--景浪c:#7896c0;--景倒c:#050e1c;--景網c:#8a94a8;--景獸c:#05080e;--景羊毛c:#9aa3b4;--景氈c:#6a7488;--景布白c:#aab3c4;--景陶c:#6a402c;--景竹c:#6f6446;--景袋c:#7a7358;--景蘆c:#6d6a4a;--景鐵c:#2c333c;--景燈c:#ffc15a;--景火c:#f2a53c;--景火芯c:#ffe596;--景暖c:#ffb34d;--景夜暖:1;--景火暈度:.6;--景田光度:.15;--景田c:#303c36;--景禾c:#3f6e55;--景茶田c:#2f4a3c;--景茶c:#2a5640;--景螢c:#fff2a0;--景螢暈c:#ffe680;--景煙c:#8a9bb8;--景斑c:#9fb6e4;--景斑度:0;--景束度:0;--景罩a:#6b87c8;--景罩ao:.14;--景罩b:#2a4a8a;--景罩bo:.16;--景角c:rgba(4,8,20,.5);--景紋度:.16;--景臉c:#d4bfa2;--景頸c:#bda586;--景髮c:#0c0f14;--景髮白c:#a9abb0;--景偶邊c:#34445c;--景衣濃:64%;--景夜染c:#142038;--景腮c:#b57a76;--景領c:#b9b49e;--景巾c:#1a2536;--景帽c:#12151a;--景笠c:#8a7848;--景像絹c:#2b2c30;--景像線c:#8a7a60;--景被c:#566a74;}
+:root[data-theme="dark"] .舞台.季-夏 {--景天a:#142744;--景天b:#27436c;--景天c:#516a8c;--景日顯:none;--景月顯:inline;--景星度:.95;--景月暈:#dfe8ff;--景雲c:#6f87ad;--景雲暗c:#0e1830;--景雲度:.5;--景山1t:#2e4a73;--景山1b:#47638a;--景山2t:#223c60;--景山2b:#35507a;--景山3t:#182f4d;--景山3b:#27425f;--景沙1t:#4a5570;--景沙1b:#5f6c82;--景沙2t:#3a4660;--景沙2b:#4c5a74;--景霧c:#455f82;--景皴c:#0d1a2c;--景山線c:#0a1626;--景雪c:#b4c6e4;--景地a:#2a4a3c;--景地b:#1e3634;--景地c:#14262a;--景地斑c:#2f4c48;--景草c:#3f6b55;--景路c:#3f4a44;--景影c:#050a14;--景影度:.3;--景沙岸c:#3b4650;--景牆c:#566277;--景牆暗c:#3f4a5d;--景牆亮c:#74839b;--景瓦c:#27344a;--景瓦暗c:#192233;--景瓦亮c:#43556f;--景木c:#56402f;--景木暗c:#32261d;--景木亮c:#745a44;--景石c:#5a6474;--景石暗c:#3c4454;--景石亮c:#76829a;--景門暗c:#05080d;--景內c:#1b242f;--景內暗c:#0e141b;--景內亮c:#202a35;--景窗c:#ffd98a;--景窗框c:#2b2018;--景墨c:#050a12;--景汙c:#0a0f18;--景匾字c:#f0e2b8;--景葉1:#16382b;--景葉2:#245640;--景葉3:#38704f;--景葉紅c:#5a3a2a;--景花c:#bfa2b6;--景枝c:#2a2420;--景松1:#10302b;--景松2:#1b4238;--景前葉c:#0f2823;--景水a:#27517a;--景水b:#122a46;--景水光c:#d4e2ff;--景浪c:#7896c0;--景倒c:#050e1c;--景網c:#8a94a8;--景獸c:#05080e;--景羊毛c:#9aa3b4;--景氈c:#6a7488;--景布白c:#aab3c4;--景陶c:#6a402c;--景竹c:#6f6446;--景袋c:#7a7358;--景蘆c:#6d6a4a;--景鐵c:#2c333c;--景燈c:#ffc15a;--景火c:#f2a53c;--景火芯c:#ffe596;--景暖c:#ffb34d;--景夜暖:1;--景火暈度:.6;--景田光度:.15;--景田c:#303c36;--景禾c:#3f6e55;--景茶田c:#2f4a3c;--景茶c:#2a5640;--景螢c:#fff2a0;--景螢暈c:#ffe680;--景煙c:#8a9bb8;--景斑c:#9fb6e4;--景斑度:.0;--景束度:0;--景罩a:#6b87c8;--景罩ao:.14;--景罩b:#2a4a8a;--景罩bo:.16;--景角c:rgba(4,8,20,.5);--景紋度:.16;--景臉c:#d4bfa2;--景頸c:#bda586;--景髮c:#0c0f14;--景髮白c:#a9abb0;--景偶邊c:#34445c;--景衣濃:64%;--景夜染c:#142038;--景腮c:#b57a76;--景領c:#b9b49e;--景巾c:#1a2536;--景帽c:#12151a;--景笠c:#8a7848;--景像絹c:#2b2c30;--景像線c:#8a7a60;--景被c:#566a74;}
+:root[data-theme="dark"] .舞台.季-秋 {--景天a:#142744;--景天b:#27436c;--景天c:#516a8c;--景日顯:none;--景月顯:inline;--景星度:.95;--景月暈:#dfe8ff;--景雲c:#6f87ad;--景雲暗c:#0e1830;--景雲度:.5;--景山1t:#2e4a73;--景山1b:#47638a;--景山2t:#223c60;--景山2b:#35507a;--景山3t:#182f4d;--景山3b:#27425f;--景沙1t:#4a5570;--景沙1b:#5f6c82;--景沙2t:#3a4660;--景沙2b:#4c5a74;--景霧c:#455f82;--景皴c:#0d1a2c;--景山線c:#0a1626;--景雪c:#b4c6e4;--景地a:#3a3a2a;--景地b:#2e2e22;--景地c:#1e1e16;--景地斑c:#2f4c48;--景草c:#6b6034;--景路c:#3f4a44;--景影c:#050a14;--景影度:.3;--景沙岸c:#3b4650;--景牆c:#566277;--景牆暗c:#3f4a5d;--景牆亮c:#74839b;--景瓦c:#27344a;--景瓦暗c:#192233;--景瓦亮c:#43556f;--景木c:#56402f;--景木暗c:#32261d;--景木亮c:#745a44;--景石c:#5a6474;--景石暗c:#3c4454;--景石亮c:#76829a;--景門暗c:#05080d;--景內c:#1b242f;--景內暗c:#0e141b;--景內亮c:#202a35;--景窗c:#ffd98a;--景窗框c:#2b2018;--景墨c:#050a12;--景汙c:#0a0f18;--景匾字c:#f0e2b8;--景葉1:#4a3118;--景葉2:#6e4a20;--景葉3:#8f6a2e;--景葉紅c:#6a3622;--景花c:#bfa2b6;--景枝c:#2a2420;--景松1:#10302b;--景松2:#1b4238;--景前葉c:#4a3118;--景水a:#27517a;--景水b:#122a46;--景水光c:#d4e2ff;--景浪c:#7896c0;--景倒c:#050e1c;--景網c:#8a94a8;--景獸c:#05080e;--景羊毛c:#9aa3b4;--景氈c:#6a7488;--景布白c:#aab3c4;--景陶c:#6a402c;--景竹c:#6f6446;--景袋c:#7a7358;--景蘆c:#6d6a4a;--景鐵c:#2c333c;--景燈c:#ffc15a;--景火c:#f2a53c;--景火芯c:#ffe596;--景暖c:#ffb34d;--景夜暖:1;--景火暈度:.6;--景田光度:.15;--景田c:#4a4230;--景禾c:#7a6a34;--景茶田c:#2f4a3c;--景茶c:#2a5640;--景螢c:#fff2a0;--景螢暈c:#ffe680;--景煙c:#8a9bb8;--景斑c:#9fb6e4;--景斑度:0;--景束度:0;--景罩a:#6b87c8;--景罩ao:.14;--景罩b:#2a4a8a;--景罩bo:.16;--景角c:rgba(4,8,20,.5);--景紋度:.16;--景臉c:#d4bfa2;--景頸c:#bda586;--景髮c:#0c0f14;--景髮白c:#a9abb0;--景偶邊c:#34445c;--景衣濃:64%;--景夜染c:#142038;--景腮c:#b57a76;--景領c:#b9b49e;--景巾c:#1a2536;--景帽c:#12151a;--景笠c:#8a7848;--景像絹c:#2b2c30;--景像線c:#8a7a60;--景被c:#566a74;}
+:root[data-theme="dark"] .舞台.季-冬 {--景天a:#162538;--景天b:#2c4262;--景天c:#566e8a;--景日顯:none;--景月顯:inline;--景星度:.95;--景月暈:#dfe8ff;--景雲c:#6f87ad;--景雲暗c:#0e1830;--景雲度:.5;--景山1t:#43618a;--景山1b:#6a86ae;--景山2t:#35527a;--景山2b:#556f98;--景山3t:#27425f;--景山3b:#40597c;--景沙1t:#4a5570;--景沙1b:#5f6c82;--景沙2t:#3a4660;--景沙2b:#4c5a74;--景霧c:#455f82;--景皴c:#0d1a2c;--景山線c:#0a1626;--景雪c:#c8d6ee;--景地a:#52667c;--景地b:#42566b;--景地c:#2f4054;--景地斑c:#6a809a;--景草c:#6a7a88;--景路c:#566a80;--景影c:#08101e;--景影度:.3;--景沙岸c:#566a80;--景牆c:#566277;--景牆暗c:#3f4a5d;--景牆亮c:#74839b;--景瓦c:#27344a;--景瓦暗c:#192233;--景瓦亮c:#43556f;--景木c:#56402f;--景木暗c:#32261d;--景木亮c:#745a44;--景石c:#5a6474;--景石暗c:#3c4454;--景石亮c:#76829a;--景門暗c:#05080d;--景內c:#1b242f;--景內暗c:#0e141b;--景內亮c:#202a35;--景窗c:#ffd98a;--景窗框c:#2b2018;--景墨c:#050a12;--景汙c:#0a0f18;--景匾字c:#f0e2b8;--景葉1:#3f4a46;--景葉2:#586460;--景葉3:#74807c;--景葉紅c:#5a3a2a;--景花c:#bfa2b6;--景枝c:#2a2420;--景松1:#10302b;--景松2:#1b4238;--景前葉c:#3f4a46;--景水a:#34567a;--景水b:#1a3552;--景水光c:#d4e2ff;--景浪c:#7896c0;--景倒c:#050e1c;--景網c:#8a94a8;--景獸c:#05080e;--景羊毛c:#9aa3b4;--景氈c:#6a7488;--景布白c:#aab3c4;--景陶c:#6a402c;--景竹c:#6f6446;--景袋c:#7a7358;--景蘆c:#6d6a4a;--景鐵c:#2c333c;--景燈c:#ffc15a;--景火c:#f2a53c;--景火芯c:#ffe596;--景暖c:#ffb34d;--景夜暖:1;--景火暈度:.6;--景田光度:.15;--景田c:#5a6e84;--景禾c:#8a8a6a;--景茶田c:#586c82;--景茶c:#2a5640;--景螢c:#fff2a0;--景螢暈c:#ffe680;--景煙c:#8a9bb8;--景斑c:#9fb6e4;--景斑度:0;--景束度:0;--景罩a:#6b87c8;--景罩ao:.14;--景罩b:#2a4a8a;--景罩bo:.16;--景角c:rgba(4,8,20,.5);--景紋度:.16;--景臉c:#d4bfa2;--景頸c:#bda586;--景髮c:#0c0f14;--景髮白c:#a9abb0;--景偶邊c:#34445c;--景衣濃:64%;--景夜染c:#142038;--景腮c:#b57a76;--景領c:#b9b49e;--景巾c:#1a2536;--景帽c:#12151a;--景笠c:#8a7848;--景像絹c:#2b2c30;--景像線c:#8a7a60;--景被c:#566a74;}
+
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) .舞台.季-春, :root:not([data-theme="light"]) .人像 {--景天a:#142744;--景天b:#27436c;--景天c:#516a8c;--景日顯:none;--景月顯:inline;--景星度:.95;--景月暈:#dfe8ff;--景雲c:#6f87ad;--景雲暗c:#0e1830;--景雲度:.5;--景山1t:#2e4a73;--景山1b:#47638a;--景山2t:#223c60;--景山2b:#35507a;--景山3t:#182f4d;--景山3b:#27425f;--景沙1t:#4a5570;--景沙1b:#5f6c82;--景沙2t:#3a4660;--景沙2b:#4c5a74;--景霧c:#455f82;--景皴c:#0d1a2c;--景山線c:#0a1626;--景雪c:#b4c6e4;--景地a:#27413f;--景地b:#1e3634;--景地c:#14262a;--景地斑c:#2f4c48;--景草c:#3f6b55;--景路c:#3f4a44;--景影c:#050a14;--景影度:.3;--景沙岸c:#3b4650;--景牆c:#566277;--景牆暗c:#3f4a5d;--景牆亮c:#74839b;--景瓦c:#27344a;--景瓦暗c:#192233;--景瓦亮c:#43556f;--景木c:#56402f;--景木暗c:#32261d;--景木亮c:#745a44;--景石c:#5a6474;--景石暗c:#3c4454;--景石亮c:#76829a;--景門暗c:#05080d;--景內c:#1b242f;--景內暗c:#0e141b;--景內亮c:#202a35;--景窗c:#ffd98a;--景窗框c:#2b2018;--景墨c:#050a12;--景汙c:#0a0f18;--景匾字c:#f0e2b8;--景葉1:#17342d;--景葉2:#234a3c;--景葉3:#34624b;--景葉紅c:#5a3a2a;--景花c:#bfa2b6;--景枝c:#2a2420;--景松1:#10302b;--景松2:#1b4238;--景前葉c:#0f2823;--景水a:#27517a;--景水b:#122a46;--景水光c:#d4e2ff;--景浪c:#7896c0;--景倒c:#050e1c;--景網c:#8a94a8;--景獸c:#05080e;--景羊毛c:#9aa3b4;--景氈c:#6a7488;--景布白c:#aab3c4;--景陶c:#6a402c;--景竹c:#6f6446;--景袋c:#7a7358;--景蘆c:#6d6a4a;--景鐵c:#2c333c;--景燈c:#ffc15a;--景火c:#f2a53c;--景火芯c:#ffe596;--景暖c:#ffb34d;--景夜暖:1;--景火暈度:.6;--景田光度:.15;--景田c:#303c36;--景禾c:#3f6e55;--景茶田c:#2f4a3c;--景茶c:#2a5640;--景螢c:#fff2a0;--景螢暈c:#ffe680;--景煙c:#8a9bb8;--景斑c:#9fb6e4;--景斑度:0;--景束度:0;--景罩a:#6b87c8;--景罩ao:.14;--景罩b:#2a4a8a;--景罩bo:.16;--景角c:rgba(4,8,20,.5);--景紋度:.16;--景臉c:#d4bfa2;--景頸c:#bda586;--景髮c:#0c0f14;--景髮白c:#a9abb0;--景偶邊c:#34445c;--景衣濃:64%;--景夜染c:#142038;--景腮c:#b57a76;--景領c:#b9b49e;--景巾c:#1a2536;--景帽c:#12151a;--景笠c:#8a7848;--景像絹c:#2b2c30;--景像線c:#8a7a60;--景被c:#566a74;}
+:root:not([data-theme="light"]) .舞台.季-夏 {--景天a:#142744;--景天b:#27436c;--景天c:#516a8c;--景日顯:none;--景月顯:inline;--景星度:.95;--景月暈:#dfe8ff;--景雲c:#6f87ad;--景雲暗c:#0e1830;--景雲度:.5;--景山1t:#2e4a73;--景山1b:#47638a;--景山2t:#223c60;--景山2b:#35507a;--景山3t:#182f4d;--景山3b:#27425f;--景沙1t:#4a5570;--景沙1b:#5f6c82;--景沙2t:#3a4660;--景沙2b:#4c5a74;--景霧c:#455f82;--景皴c:#0d1a2c;--景山線c:#0a1626;--景雪c:#b4c6e4;--景地a:#2a4a3c;--景地b:#1e3634;--景地c:#14262a;--景地斑c:#2f4c48;--景草c:#3f6b55;--景路c:#3f4a44;--景影c:#050a14;--景影度:.3;--景沙岸c:#3b4650;--景牆c:#566277;--景牆暗c:#3f4a5d;--景牆亮c:#74839b;--景瓦c:#27344a;--景瓦暗c:#192233;--景瓦亮c:#43556f;--景木c:#56402f;--景木暗c:#32261d;--景木亮c:#745a44;--景石c:#5a6474;--景石暗c:#3c4454;--景石亮c:#76829a;--景門暗c:#05080d;--景內c:#1b242f;--景內暗c:#0e141b;--景內亮c:#202a35;--景窗c:#ffd98a;--景窗框c:#2b2018;--景墨c:#050a12;--景汙c:#0a0f18;--景匾字c:#f0e2b8;--景葉1:#16382b;--景葉2:#245640;--景葉3:#38704f;--景葉紅c:#5a3a2a;--景花c:#bfa2b6;--景枝c:#2a2420;--景松1:#10302b;--景松2:#1b4238;--景前葉c:#0f2823;--景水a:#27517a;--景水b:#122a46;--景水光c:#d4e2ff;--景浪c:#7896c0;--景倒c:#050e1c;--景網c:#8a94a8;--景獸c:#05080e;--景羊毛c:#9aa3b4;--景氈c:#6a7488;--景布白c:#aab3c4;--景陶c:#6a402c;--景竹c:#6f6446;--景袋c:#7a7358;--景蘆c:#6d6a4a;--景鐵c:#2c333c;--景燈c:#ffc15a;--景火c:#f2a53c;--景火芯c:#ffe596;--景暖c:#ffb34d;--景夜暖:1;--景火暈度:.6;--景田光度:.15;--景田c:#303c36;--景禾c:#3f6e55;--景茶田c:#2f4a3c;--景茶c:#2a5640;--景螢c:#fff2a0;--景螢暈c:#ffe680;--景煙c:#8a9bb8;--景斑c:#9fb6e4;--景斑度:.0;--景束度:0;--景罩a:#6b87c8;--景罩ao:.14;--景罩b:#2a4a8a;--景罩bo:.16;--景角c:rgba(4,8,20,.5);--景紋度:.16;--景臉c:#d4bfa2;--景頸c:#bda586;--景髮c:#0c0f14;--景髮白c:#a9abb0;--景偶邊c:#34445c;--景衣濃:64%;--景夜染c:#142038;--景腮c:#b57a76;--景領c:#b9b49e;--景巾c:#1a2536;--景帽c:#12151a;--景笠c:#8a7848;--景像絹c:#2b2c30;--景像線c:#8a7a60;--景被c:#566a74;}
+:root:not([data-theme="light"]) .舞台.季-秋 {--景天a:#142744;--景天b:#27436c;--景天c:#516a8c;--景日顯:none;--景月顯:inline;--景星度:.95;--景月暈:#dfe8ff;--景雲c:#6f87ad;--景雲暗c:#0e1830;--景雲度:.5;--景山1t:#2e4a73;--景山1b:#47638a;--景山2t:#223c60;--景山2b:#35507a;--景山3t:#182f4d;--景山3b:#27425f;--景沙1t:#4a5570;--景沙1b:#5f6c82;--景沙2t:#3a4660;--景沙2b:#4c5a74;--景霧c:#455f82;--景皴c:#0d1a2c;--景山線c:#0a1626;--景雪c:#b4c6e4;--景地a:#3a3a2a;--景地b:#2e2e22;--景地c:#1e1e16;--景地斑c:#2f4c48;--景草c:#6b6034;--景路c:#3f4a44;--景影c:#050a14;--景影度:.3;--景沙岸c:#3b4650;--景牆c:#566277;--景牆暗c:#3f4a5d;--景牆亮c:#74839b;--景瓦c:#27344a;--景瓦暗c:#192233;--景瓦亮c:#43556f;--景木c:#56402f;--景木暗c:#32261d;--景木亮c:#745a44;--景石c:#5a6474;--景石暗c:#3c4454;--景石亮c:#76829a;--景門暗c:#05080d;--景內c:#1b242f;--景內暗c:#0e141b;--景內亮c:#202a35;--景窗c:#ffd98a;--景窗框c:#2b2018;--景墨c:#050a12;--景汙c:#0a0f18;--景匾字c:#f0e2b8;--景葉1:#4a3118;--景葉2:#6e4a20;--景葉3:#8f6a2e;--景葉紅c:#6a3622;--景花c:#bfa2b6;--景枝c:#2a2420;--景松1:#10302b;--景松2:#1b4238;--景前葉c:#4a3118;--景水a:#27517a;--景水b:#122a46;--景水光c:#d4e2ff;--景浪c:#7896c0;--景倒c:#050e1c;--景網c:#8a94a8;--景獸c:#05080e;--景羊毛c:#9aa3b4;--景氈c:#6a7488;--景布白c:#aab3c4;--景陶c:#6a402c;--景竹c:#6f6446;--景袋c:#7a7358;--景蘆c:#6d6a4a;--景鐵c:#2c333c;--景燈c:#ffc15a;--景火c:#f2a53c;--景火芯c:#ffe596;--景暖c:#ffb34d;--景夜暖:1;--景火暈度:.6;--景田光度:.15;--景田c:#4a4230;--景禾c:#7a6a34;--景茶田c:#2f4a3c;--景茶c:#2a5640;--景螢c:#fff2a0;--景螢暈c:#ffe680;--景煙c:#8a9bb8;--景斑c:#9fb6e4;--景斑度:0;--景束度:0;--景罩a:#6b87c8;--景罩ao:.14;--景罩b:#2a4a8a;--景罩bo:.16;--景角c:rgba(4,8,20,.5);--景紋度:.16;--景臉c:#d4bfa2;--景頸c:#bda586;--景髮c:#0c0f14;--景髮白c:#a9abb0;--景偶邊c:#34445c;--景衣濃:64%;--景夜染c:#142038;--景腮c:#b57a76;--景領c:#b9b49e;--景巾c:#1a2536;--景帽c:#12151a;--景笠c:#8a7848;--景像絹c:#2b2c30;--景像線c:#8a7a60;--景被c:#566a74;}
+:root:not([data-theme="light"]) .舞台.季-冬 {--景天a:#162538;--景天b:#2c4262;--景天c:#566e8a;--景日顯:none;--景月顯:inline;--景星度:.95;--景月暈:#dfe8ff;--景雲c:#6f87ad;--景雲暗c:#0e1830;--景雲度:.5;--景山1t:#43618a;--景山1b:#6a86ae;--景山2t:#35527a;--景山2b:#556f98;--景山3t:#27425f;--景山3b:#40597c;--景沙1t:#4a5570;--景沙1b:#5f6c82;--景沙2t:#3a4660;--景沙2b:#4c5a74;--景霧c:#455f82;--景皴c:#0d1a2c;--景山線c:#0a1626;--景雪c:#c8d6ee;--景地a:#52667c;--景地b:#42566b;--景地c:#2f4054;--景地斑c:#6a809a;--景草c:#6a7a88;--景路c:#566a80;--景影c:#08101e;--景影度:.3;--景沙岸c:#566a80;--景牆c:#566277;--景牆暗c:#3f4a5d;--景牆亮c:#74839b;--景瓦c:#27344a;--景瓦暗c:#192233;--景瓦亮c:#43556f;--景木c:#56402f;--景木暗c:#32261d;--景木亮c:#745a44;--景石c:#5a6474;--景石暗c:#3c4454;--景石亮c:#76829a;--景門暗c:#05080d;--景內c:#1b242f;--景內暗c:#0e141b;--景內亮c:#202a35;--景窗c:#ffd98a;--景窗框c:#2b2018;--景墨c:#050a12;--景汙c:#0a0f18;--景匾字c:#f0e2b8;--景葉1:#3f4a46;--景葉2:#586460;--景葉3:#74807c;--景葉紅c:#5a3a2a;--景花c:#bfa2b6;--景枝c:#2a2420;--景松1:#10302b;--景松2:#1b4238;--景前葉c:#3f4a46;--景水a:#34567a;--景水b:#1a3552;--景水光c:#d4e2ff;--景浪c:#7896c0;--景倒c:#050e1c;--景網c:#8a94a8;--景獸c:#05080e;--景羊毛c:#9aa3b4;--景氈c:#6a7488;--景布白c:#aab3c4;--景陶c:#6a402c;--景竹c:#6f6446;--景袋c:#7a7358;--景蘆c:#6d6a4a;--景鐵c:#2c333c;--景燈c:#ffc15a;--景火c:#f2a53c;--景火芯c:#ffe596;--景暖c:#ffb34d;--景夜暖:1;--景火暈度:.6;--景田光度:.15;--景田c:#5a6e84;--景禾c:#8a8a6a;--景茶田c:#586c82;--景茶c:#2a5640;--景螢c:#fff2a0;--景螢暈c:#ffe680;--景煙c:#8a9bb8;--景斑c:#9fb6e4;--景斑度:0;--景束度:0;--景罩a:#6b87c8;--景罩ao:.14;--景罩b:#2a4a8a;--景罩bo:.16;--景角c:rgba(4,8,20,.5);--景紋度:.16;--景臉c:#d4bfa2;--景頸c:#bda586;--景髮c:#0c0f14;--景髮白c:#a9abb0;--景偶邊c:#34445c;--景衣濃:64%;--景夜染c:#142038;--景腮c:#b57a76;--景領c:#b9b49e;--景巾c:#1a2536;--景帽c:#12151a;--景笠c:#8a7848;--景像絹c:#2b2c30;--景像線c:#8a7a60;--景被c:#566a74;}
+}
+
+
+.舞台 { background: var(--景天b); }
+.舞台 .景圖 { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.舞台 .前圖, .舞台 .粒圖 { z-index: 2; }
+.舞台::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 50% 58%, transparent 52%, var(--景角c) 100%); }
+.舞台::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: multiply; opacity: var(--景紋度); background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .42  0 0 0 0 .3  0 0 0 .9 -.12'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 160px 160px; }
+.舞台 .台牌 { box-shadow: 0 1px 3px rgba(40, 30, 20, 0.2); background: color-mix(in srgb, var(--紙二) 96%, transparent); z-index: 3; }
+.舞台 .室影 { fill: var(--景墨c); opacity: calc(var(--景夜暖) * 0.8); }
+/* 天 */
+.舞台 .日, .舞台 .日暈 { display: var(--景日顯); } .舞台 .日 { fill: var(--景日色); } .舞台 .月, .舞台 .月暈, .舞台 .月影, .舞台 .星 { display: var(--景月顯); }
+.舞台 .月 { fill: var(--景月色); } .舞台 .月影 { fill: #b9b59c; opacity: 0.4; }
+.舞台 .星 { fill: none; stroke: #fff; stroke-width: 1.3; stroke-linecap: round; opacity: var(--景星度); animation: 星閃 5s ease-in-out infinite alternate; }
+@keyframes 星閃 { from { opacity: calc(var(--景星度) * 0.55); } to { opacity: var(--景星度); } }
+.舞台 .雲 { opacity: var(--景雲度); animation: 雲漂 120s ease-in-out infinite alternate; } .舞台 .雲1 { animation-duration: 160s; animation-direction: alternate-reverse; } .舞台 .雲2 { animation-duration: 95s; }
+@keyframes 雲漂 { from { transform: translateX(-26px); } to { transform: translateX(32px); } }
+.舞台 .束 { opacity: var(--景束度); }
+/* 山 */
+.舞台 .皴 { fill: none; stroke: var(--景皴c); stroke-width: 0.55; stroke-linecap: round; } .舞台 .皴1 { opacity: 0.28; } .舞台 .皴2 { opacity: 0.4; } .舞台 .皴3 { opacity: 0.5; }
+.舞台 .山線 { fill: var(--景山線c); } .舞台 .山線1 { opacity: 0.3; } .舞台 .山線2 { opacity: 0.42; } .舞台 .山線3 { opacity: 0.55; }
+.舞台 .雪頂 { fill: var(--景雪c); opacity: 0.92; } .舞台 .遠樹 { fill: var(--景山線c); opacity: 0.38; } .舞台 .遠塔 { fill: var(--景山線c); opacity: 0.32; }
+.舞台 .帆 { fill: var(--景雪c); stroke: var(--景山線c); stroke-width: 0.3; } .舞台 .水光線 { fill: none; stroke: var(--景雲c); opacity: 0.55; stroke-width: 0.9; stroke-linecap: round; }
+.舞台 .風沙 { fill: none; stroke: var(--景沙1b); opacity: 0.7; stroke-width: 1; stroke-linecap: round; stroke-dasharray: 14 20; animation: 風沙 12s linear infinite; } @keyframes 風沙 { to { stroke-dashoffset: -68; } }
+.舞台 .倒山 { fill: var(--景山1t); opacity: 0.28; }
+/* 地 */
+.舞台 .地斑 { fill: var(--景地斑c); opacity: 0.6; } .舞台 .草簇 { fill: none; stroke: var(--景草c); stroke-width: 0.7; stroke-linecap: round; opacity: 0.7; } .舞台 .草大 { stroke-width: 1; opacity: 0.9; }
+.舞台 .碎石 { fill: var(--景石暗c); opacity: 0.45; } .舞台 .地花 { fill: none; stroke: var(--景花c); stroke-width: 1.6; stroke-linecap: round; } .舞台 .地葉 { fill: var(--景葉2); opacity: 0.8; } .舞台 .地雪 { fill: #fff; opacity: 0.7; }
+.舞台 .路面 { fill: var(--景路c); } .舞台 .車轍 { fill: none; stroke: var(--景石暗c); opacity: 0.32; stroke-width: 0.8; }
+.舞台 .影塊 { fill: var(--景影c); opacity: var(--景影度); } .舞台 .光斑 { fill: var(--景斑c); opacity: var(--景斑度); }
+.舞台 .沙岸 { fill: var(--景沙岸c); } .舞台 .遠水 { opacity: 0.95; }
+.舞台 .水紋 { fill: none; stroke: var(--景浪c); stroke-width: 0.9; opacity: 0.55; stroke-linecap: round; animation: 水移 7s ease-in-out infinite alternate; } @keyframes 水移 { from { transform: translateX(-4px); } to { transform: translateX(5px); } }
+.舞台 .水光 { fill: none; stroke: var(--景水光c); stroke-width: 1.2; stroke-linecap: round; animation: 閃 3.6s ease-in-out infinite alternate; } @keyframes 閃 { from { opacity: 0.15; } to { opacity: 0.65; } }
+.舞台 .倒影 { fill: var(--景倒c); }
+/* 屋與物 */
+.舞台 .牆面平 { fill: var(--景牆c); } .舞台 .汙 { fill: var(--景汙c); opacity: 0.16; } .舞台 .牆根 { fill: var(--景石c); } .舞台 .牆亮邊 { fill: #fff; opacity: 0.26; } .舞台 .牆暗 { fill: #000; opacity: 0.12; }
+.舞台 .柱 { fill: var(--景木c); } .舞台 .木紋 { fill: none; stroke: var(--景木暗c); stroke-width: 0.5; opacity: 0.55; stroke-linecap: round; }
+.舞台 .門框 { fill: var(--景木暗c); } .舞台 .門扇 { fill: var(--景木c); } .舞台 .內物 { fill: var(--景門暗c); opacity: 0.85; } .舞台 .廳光 { opacity: calc(var(--景夜暖) * 0.95); } .舞台 .暖欞 { fill: none; stroke: var(--景窗框c); stroke-width: 0.7; opacity: 0.8; } .舞台 .地叢 { fill: var(--景葉1); opacity: 0.32; } .舞台 .地筆 { fill: none; stroke: var(--景地c); opacity: 0.3; stroke-width: 0.9; stroke-linecap: round; } .舞台 .石階 { fill: var(--景石c); }
+.舞台 .窗框 { fill: var(--景窗框c); } .舞台 .窗紙 { fill: var(--景窗c); } .舞台 .窗欞 { fill: none; stroke: var(--景窗框c); stroke-width: 0.7; }
+.舞台 .窗光 { fill: var(--景暖c); opacity: var(--景夜暖); } .舞台 .暈 { opacity: calc(var(--景夜暖) * var(--強, 0.8)); }
+.舞台 .瓦邊 { fill: none; stroke: var(--景瓦暗c); stroke-width: 2.2; stroke-linecap: round; } .舞台 .脊瓦 { fill: var(--景瓦暗c); } .舞台 .雪蓋 { fill: var(--景雪c); opacity: 0.96; }
+.舞台 .匾板 { fill: var(--景木暗c); } .舞台 .匾框 { fill: none; stroke: var(--金); stroke-width: 0.7; } .舞台 .匾墨字 { fill: var(--景匾字c); font: 700 9.5px var(--字-題); text-anchor: middle; letter-spacing: 1px; }
+.舞台 .繩 { fill: none; stroke: var(--景木暗c); stroke-width: 0.6; opacity: 0.85; } .舞台 .磚面 { fill: var(--景石暗c); }
+.舞台 .石材 { fill: var(--景石c); } .舞台 .石亮 { fill: var(--景石亮c); opacity: 0.7; } .舞台 .石裂 { fill: none; stroke: var(--景石暗c); stroke-width: 0.6; } .舞台 .石線 { fill: none; stroke: var(--景石暗c); stroke-width: 1.6; }
+.舞台 .木材 { fill: var(--景木c); } .舞台 .木深 { fill: var(--景木暗c); } .舞台 .木亮 { fill: var(--景木亮c); opacity: 0.8; } .舞台 .木心 { fill: var(--景木亮c); }
+.舞台 .鐵器 { fill: var(--景鐵c); } .舞台 .鐵亮 { fill: #fff; opacity: 0.25; } .舞台 .陶器 { fill: var(--景陶c); } .舞台 .陶亮 { fill: none; stroke: #fff; opacity: 0.35; stroke-width: 0.8; }
+.舞台 .竹器 { fill: var(--景竹c); } .舞台 .麻袋 { fill: var(--景袋c); } .舞台 .麻影 { fill: none; stroke: var(--景木暗c); stroke-width: 0.5; opacity: 0.5; }
+.舞台 .布朱 { fill: var(--朱); } .舞台 .布青 { fill: var(--青); } .舞台 .布白 { fill: var(--景布白c); } .舞台 .布褶 { fill: none; stroke: #000; opacity: 0.2; stroke-width: 0.7; }
+.舞台 .幌布 { fill: var(--青); } .舞台 .幌墨 { fill: #fbf7ea; font: 700 9.5px var(--字-題); text-anchor: middle; } .舞台 .竿 { fill: var(--景木暗c); }
+.舞台 .果紅 { fill: #c4452e; } .舞台 .果黃 { fill: #e0a73a; } .舞台 .乾貨 { fill: var(--景木c); }
+.舞台 .船身 { fill: var(--景木c); } .舞台 .船板 { fill: none; stroke: var(--景木暗c); stroke-width: 0.7; } .舞台 .船篷 { fill: var(--景竹c); stroke: var(--景木暗c); stroke-width: 0.5; } .舞台 .篷骨 { fill: none; stroke: var(--景木暗c); stroke-width: 0.5; } .舞台 .船痕 { fill: none; stroke: var(--景浪c); stroke-width: 1.1; opacity: 0.7; }
+.舞台 .魚乾 { fill: var(--景石c); } .舞台 .網線 { fill: none; stroke: var(--景網c); stroke-width: 0.7; } .舞台 .茅頂 { fill: var(--景蘆c); stroke: var(--景木暗c); stroke-width: 0.4; } .舞台 .茅絲 { fill: none; stroke: var(--景木暗c); stroke-width: 0.5; }
+.舞台 .火焰 { fill: var(--景火c); transform-box: fill-box; transform-origin: 50% 100%; animation: 焰 0.55s ease-in-out infinite alternate; } .舞台 .火芯 { fill: var(--景火芯c); transform-box: fill-box; transform-origin: 50% 100%; animation: 焰 0.4s ease-in-out infinite alternate; }
+.舞台 .火暈 { fill: var(--景暖c); opacity: var(--景火暈度); animation: 暈動 1.6s ease-in-out infinite alternate; } @keyframes 暈動 { from { transform: scale(0.94); } to { transform: scale(1.06); } } .舞台 .火暈 { transform-box: fill-box; transform-origin: 50% 80%; }
+@keyframes 焰 { from { transform: scale(1, 0.84) skewX(-3deg); } to { transform: scale(0.92, 1.1) skewX(3deg); } }
+.舞台 .燈身 { fill: var(--景燈c); stroke: var(--朱); stroke-width: 0.5; } .舞台 .燈骨 { fill: none; stroke: var(--朱); stroke-width: 0.4; opacity: 0.7; } .舞台 .燈蓋 { fill: var(--景木暗c); } .舞台 .燈穗 { stroke: var(--朱); stroke-width: 0.8; }
+.舞台 .擺 { transform-box: fill-box; transform-origin: 50% 0; animation: 擺 4.4s ease-in-out infinite alternate; } .舞台 .擺1 { animation-duration: 5.3s; animation-delay: -1.5s; } .舞台 .擺2 { animation-duration: 3.9s; animation-delay: -2.4s; }
+@keyframes 擺 { from { transform: rotate(-2.4deg); } to { transform: rotate(2.4deg); } }
+.舞台 .煙團 { fill: var(--景煙c); opacity: 0; transform-box: fill-box; transform-origin: center; animation: 煙 7s ease-out infinite; } .舞台 .煙1 { animation-delay: -2.3s; } .舞台 .煙2 { animation-delay: -4.6s; }
+@keyframes 煙 { 0% { opacity: 0; transform: translate(0, 0) scale(0.5); } 18% { opacity: 0.5; } 100% { opacity: 0; transform: translate(-9px, -30px) scale(2.6); } }
+.舞台 .旗搖 { transform-box: fill-box; transform-origin: 0 50%; animation: 旗 2.6s ease-in-out infinite alternate; } @keyframes 旗 { from { transform: skewY(-5deg) scaleX(1); } to { transform: skewY(4deg) scaleX(0.9); } }
+.舞台 .幌搖 { transform-box: fill-box; transform-origin: 50% 0; animation: 幌 4.4s ease-in-out infinite alternate; } @keyframes 幌 { from { transform: skewX(-2.4deg); } to { transform: skewX(2.4deg); } }
+.舞台 .搖柳 { transform-box: fill-box; transform-origin: 50% 0; animation: 幌 6.6s ease-in-out infinite alternate; }
+.舞台 .柳絲 { fill: none; stroke: var(--景葉3); stroke-width: 0.9; stroke-linecap: round; opacity: 0.9; } .舞台 .柳暗 { fill: none; stroke: var(--景葉1); stroke-width: 0.8; stroke-linecap: round; opacity: 0.8; }
+.舞台 .樹幹 { fill: var(--景枝c); } .舞台 .樹皮 { fill: none; stroke: #000; opacity: 0.3; stroke-width: 0.6; } .舞台 .枝線 { fill: none; stroke: var(--景枝c); stroke-width: 1.4; stroke-linecap: round; } .舞台 .枝絲 { fill: none; stroke: var(--景枝c); stroke-width: 0.6; stroke-linecap: round; } .舞台 .雪枝 { fill: none; stroke: var(--景雪c); stroke-width: 1.8; stroke-linecap: round; }
+.舞台 .葉暗 { fill: var(--景葉1); } .舞台 .葉中 { fill: var(--景葉2); } .舞台 .葉亮 { fill: var(--景葉3); opacity: 0.9; } .舞台 .葉點 { fill: none; stroke: var(--景葉1); stroke-width: 1.1; stroke-linecap: round; opacity: 0.55; } .舞台 .花叢 { fill: var(--景花c); opacity: 0.92; } .舞台 .葉紅 { fill: var(--景葉紅c); opacity: 0.9; }
+.舞台 .松暗 { fill: var(--景松1); } .舞台 .松亮 { fill: var(--景松2); }
+.舞台 .田面 { fill: var(--景田c); } .舞台 .茶田 { fill: var(--景茶田c); } .舞台 .田光 { fill: none; stroke: var(--景水光c); opacity: var(--景田光度); stroke-width: 1.6; stroke-linecap: round; } .舞台 .壟線 { fill: none; stroke: var(--景木暗c); stroke-width: 0.6; opacity: 0.35; } .舞台 .禾 { fill: none; stroke: var(--景禾c); stroke-width: 0.9; stroke-linecap: round; } .舞台 .田埂 { fill: var(--景牆c); opacity: 0.5; } .舞台 .茶叢 { fill: var(--景茶c); }
+.舞台 .獸身, .舞台 .獸身 path { fill: var(--景獸c); } .舞台 .獸淺, .舞台 .獸淺 path { fill: var(--景木c); } .舞台 .獸亮 { fill: none; stroke: #fff; opacity: 0.2; stroke-width: 0.8; } .舞台 .獸腿 { fill: none; stroke: var(--景獸c); stroke-width: 1.4; stroke-linecap: round; }
+.舞台 .羊毛 { fill: var(--景羊毛c); stroke: var(--景石暗c); stroke-width: 0.4; } .舞台 .羊毛亮 { fill: #fff; opacity: 0.55; } .舞台 .獸暗 { fill: var(--景獸c); opacity: 0.92; } .舞台 .獸眼 { fill: none; stroke: var(--景燈c); stroke-width: 1.6; stroke-linecap: round; }
+.舞台 .氈 { fill: var(--景氈c); } .舞台 .氈暗 { fill: #000; opacity: 0.12; }
+.舞台 .榜面 { fill: #f4ecd4; stroke: var(--景木暗c); stroke-width: 0.5; } .舞台 .榜朱 { fill: var(--朱); } .舞台 .榜角 { fill: #000; opacity: 0.12; } .舞台 .榜墨 { fill: none; stroke: #3b332b; stroke-width: 1.3; opacity: 0.55; stroke-dasharray: 3 2; }
+.舞台 .朱柱 { fill: var(--朱); } .舞台 .書面 { fill: #f4ecd4; } .舞台 .貝 { fill: none; stroke: var(--景石亮c); stroke-width: 0.8; } .舞台 .算盤 { fill: none; stroke: var(--景木暗c); stroke-width: 0.8; }
+.舞台 .屜 { fill: var(--景木亮c); stroke: var(--景木暗c); stroke-width: 0.3; } .舞台 .籤 { fill: none; stroke: var(--景墨c); stroke-width: 0.8; opacity: 0.5; } .舞台 .銅釘 { fill: none; stroke: #c8a050; stroke-width: 1; stroke-linecap: round; }
+.舞台 .葫蘆 { fill: #c78a3a; stroke: var(--景木暗c); stroke-width: 0.4; } .舞台 .鼓面 { fill: #e8d3a8; } .舞台 .燈室 { fill: var(--景窗框c); } .舞台 .燈核 { fill: var(--景燈c); }
+.舞台 .燈光束 { opacity: var(--景夜暖); animation: 燈束閃 4s ease-in-out infinite alternate; }
+@keyframes 燈束閃 { from { opacity: calc(var(--景夜暖) * 0.6); } to { opacity: var(--景夜暖); } }
+.舞台 .燈束內, .舞台 .燈束中, .舞台 .燈束外 { stop-color: var(--景暖c); } .舞台 .燈束內 { stop-opacity: .42; } .舞台 .燈束中 { stop-opacity: .16; } .舞台 .燈束外 { stop-opacity: 0; }
+.舞台 .律圈 { fill: none; stroke: var(--律, #d0552f); stroke-width: 1.2; opacity: 0.85; transform-box: fill-box; transform-origin: center; animation: 轉 12s linear infinite; } @keyframes 轉 { to { transform: rotate(360deg); } }
+/* 前景與粒子 */
+.舞台 .前組 { opacity: 0.62; } .舞台 .前枝 { fill: var(--景枝c); } .舞台 .前葉 { fill: var(--景前葉c); } .舞台 .前葉亮 { fill: var(--景葉3); opacity: 0.7; } .舞台 .前花 { fill: var(--景花c); } .舞台 .前枝絲 { fill: none; stroke: var(--景枝c); stroke-width: 1; stroke-linecap: round; } .舞台 .前雪 { fill: none; stroke: var(--景雪c); stroke-width: 2.4; stroke-linecap: round; }
+.舞台 .前草 { fill: var(--景蘆c); opacity: 0.9; } .舞台 .前穗 { fill: var(--景枝c); } .舞台 .前石 { fill: var(--景石暗c); } .舞台 .前石亮 { fill: var(--景石c); opacity: 0.5; }
+.舞台 .粒 { transform-box: fill-box; transform-origin: center; }
+.舞台 .瓣 { fill: var(--景花c); opacity: 0.95; animation: 落瓣 15s linear infinite; } .舞台 .落葉片 { fill: var(--景葉2); animation: 落葉 13s linear infinite; } .舞台 .雪粒 { fill: #fff; opacity: 0.9; animation: 落雪 16s linear infinite; }
+.舞台 .螢 { fill: var(--景螢c); opacity: 0; animation: 螢 9s ease-in-out infinite; } .舞台 .螢暈 { fill: var(--景螢暈c); opacity: 0; animation: 螢暈動 9s ease-in-out infinite; }
+.舞台 .粒圖 .粒:nth-child(7n+2) { animation-delay: -2.5s; } .舞台 .粒圖 .粒:nth-child(7n+3) { animation-delay: -5s; } .舞台 .粒圖 .粒:nth-child(7n+4) { animation-delay: -7.5s; animation-duration: 18s; } .舞台 .粒圖 .粒:nth-child(7n+5) { animation-delay: -10s; } .舞台 .粒圖 .粒:nth-child(7n+6) { animation-delay: -12.5s; animation-duration: 12s; } .舞台 .粒圖 .粒:nth-child(7n) { animation-delay: -14s; }
+.舞台 .螢暈:nth-child(4n+1), .舞台 .螢:nth-child(4n+2) { animation-delay: -1s; } .舞台 .螢暈:nth-child(4n+3), .舞台 .螢:nth-child(4n) { animation-delay: -5s; }
+@keyframes 落瓣 { 0% { transform: translate(0, -10px) rotate(0); opacity: 0; } 8% { opacity: 0.95; } 25% { transform: translate(-14px, 38px) rotate(80deg); } 50% { transform: translate(8px, 84px) rotate(160deg); } 75% { transform: translate(-12px, 128px) rotate(240deg); opacity: 0.9; } 100% { transform: translate(-6px, 176px) rotate(320deg); opacity: 0; } }
+@keyframes 落葉 { 0% { transform: translate(0, -10px) rotate(0); opacity: 0; } 8% { opacity: 0.95; } 25% { transform: translate(-22px, 36px) rotate(120deg); } 50% { transform: translate(10px, 82px) rotate(-60deg); } 75% { transform: translate(-26px, 126px) rotate(160deg); opacity: 0.9; } 100% { transform: translate(-8px, 176px) rotate(-30deg); opacity: 0; } }
+@keyframes 落雪 { 0% { transform: translate(0, -10px); opacity: 0; } 8% { opacity: 0.9; } 33% { transform: translate(-7px, 52px); } 66% { transform: translate(5px, 108px); } 100% { transform: translate(-6px, 176px); opacity: 0; } }
+@keyframes 螢暈動 { 0% { transform: translate(0, 0); opacity: 0; } 20% { opacity: calc(var(--景夜暖) * 0.35); } 45% { transform: translate(14px, -9px); opacity: calc(var(--景夜暖) * 0.12); } 70% { transform: translate(5px, 6px); opacity: calc(var(--景夜暖) * 0.4); } 100% { transform: translate(-8px, -4px); opacity: 0; } }
+@keyframes 螢 { 0% { transform: translate(0, 0); opacity: 0; } 20% { opacity: 0.85; } 45% { transform: translate(14px, -9px); opacity: 0.3; } 70% { transform: translate(5px, 6px); opacity: 0.9; } 100% { transform: translate(-8px, -4px); opacity: 0; } }
+/* 紙偶：舞台上的和名單上的人像共用（人像在舞台外，所以兩邊都寫） */
+.偶影 { fill: var(--景影c); opacity: 0.34; } .舞台 .我偶 .偶影 { fill: var(--朱); opacity: 0.3; }
+.偶邊 { fill: var(--景偶邊c); stroke: var(--景偶邊c); stroke-width: 2.4; stroke-linejoin: round; }
+.偶 .袍, .人像 .袍, .搖籃圖 .袍 { fill: color-mix(in srgb, var(--衣) var(--景衣濃), var(--景夜染c)); }
+.偶 .袖片 { fill: color-mix(in srgb, color-mix(in srgb, var(--衣) var(--景衣濃), var(--景夜染c)) 86%, #000); }
+.偶 .袍緣, .偶 .袖口, .人像 .袍緣 { fill: color-mix(in srgb, color-mix(in srgb, var(--衣) var(--景衣濃), var(--景夜染c)) 58%, var(--景領c)); }
+.偶 .腰帶 { fill: color-mix(in srgb, color-mix(in srgb, var(--衣) var(--景衣濃), var(--景夜染c)) 42%, #2b241e); } .偶 .帶穗 { fill: none; stroke: color-mix(in srgb, color-mix(in srgb, var(--衣) var(--景衣濃), var(--景夜染c)) 42%, #2b241e); stroke-width: 1; stroke-linecap: round; }
+.偶 .袍暗, .人像 .袍暗, .搖籃圖 .袍暗 { fill: #14100c; opacity: 0.16; } .偶 .袍亮 { fill: #fff; opacity: 0.16; } .偶 .袍褶 { fill: none; stroke: #000; opacity: 0.22; stroke-width: 0.6; stroke-linecap: round; }
+.偶 .紋樣 { fill: none; stroke: var(--景領c); opacity: 0.6; stroke-width: 0.7; } .偶 .鞋 { fill: #2a2420; } .偶 .手, .人像 .手, .搖籃圖 .手 { fill: var(--景臉c); } .偶 .領, .人像 .領, .搖籃圖 .領 { fill: none; stroke: var(--景領c); stroke-width: 1.5; stroke-linecap: round; } .偶 .領裡 { fill: var(--景領c); } .偶 .頸, .人像 .頸, .搖籃圖 .頸 { fill: var(--景頸c); }
+.偶 .髮黑, .人像 .髮黑, .搖籃圖 .髮黑 { fill: var(--景髮c); } .偶 .髮白, .人像 .髮白, .搖籃圖 .髮白 { fill: var(--景髮白c); stroke: var(--景石暗c); stroke-width: 0.3; } .偶 .髮線, .人像 .髮線, .搖籃圖 .髮線 { fill: none; stroke: var(--景髮c); stroke-width: 0.5; opacity: 0.55; }
+.偶 .簪, .人像 .簪, .搖籃圖 .簪 { fill: none; stroke: #c9a24a; stroke-width: 0.9; stroke-linecap: round; } .偶 .朱細, .人像 .朱細, .搖籃圖 .朱細 { fill: none; stroke: var(--朱); stroke-width: 1; stroke-linecap: round; } .偶 .朱點, .人像 .朱點, .搖籃圖 .朱點 { fill: var(--朱); }
+.偶 .巾色, .人像 .巾色, .搖籃圖 .巾色 { fill: var(--景巾c); } .偶 .巾線, .人像 .巾線, .搖籃圖 .巾線 { fill: none; stroke: #fff; opacity: 0.25; stroke-width: 0.5; } .偶 .帽色, .人像 .帽色, .搖籃圖 .帽色 { fill: var(--景帽c); } .偶 .帽白, .人像 .帽白, .搖籃圖 .帽白 { fill: var(--景領c); stroke: var(--景石暗c); stroke-width: 0.3; }
+.偶 .笠帽 { fill: var(--景笠c); stroke: var(--景木暗c); stroke-width: 0.4; } .偶 .笠紋 { fill: none; stroke: var(--景木暗c); opacity: 0.5; stroke-width: 0.4; }
+.偶 .面, .人像 .面, .搖籃圖 .面 { fill: var(--景臉c); } .偶 .腮, .人像 .腮, .搖籃圖 .腮 { fill: var(--景腮c); opacity: 0.5; } .偶 .眉, .人像 .眉, .搖籃圖 .眉 { fill: none; stroke: var(--景髮c); stroke-width: 0.6; stroke-linecap: round; } .偶 .眉白, .人像 .眉白, .搖籃圖 .眉白 { fill: none; stroke: var(--景髮白c); stroke-width: 0.7; stroke-linecap: round; }
+.偶 .目, .人像 .目, .搖籃圖 .目 { fill: var(--景髮c); transform-box: fill-box; transform-origin: center; animation: 眨 6s infinite; } @keyframes 眨 { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+.偶 .口, .人像 .口, .搖籃圖 .口 { fill: none; stroke: var(--朱); stroke-width: 0.6; opacity: 0.8; stroke-linecap: round; } .偶 .皺, .人像 .皺, .搖籃圖 .皺 { fill: none; stroke: var(--景髮c); opacity: 0.3; stroke-width: 0.4; } .偶 .巾白, .人像 .巾白, .搖籃圖 .巾白 { fill: #f6f2e6; opacity: 0.92; } .人像 .病暈 { stroke: var(--景髮c); opacity: 0.2; stroke-width: 0.7; fill: none; }
+.人像.病 .面 { fill: color-mix(in srgb, var(--景臉c) 58%, #eceae0); } .人像.病 .手 { fill: color-mix(in srgb, var(--景臉c) 58%, #eceae0); }
+.人像 .目 { animation: none; }
+.人像 { display: block; width: 100%; height: 100%; } .人像 .像底 { fill: var(--景像絹c); } .人像 .像霧 { fill: var(--景領c); opacity: 0.3; } .人像 .像邊 { fill: none; stroke: var(--景像線c); stroke-width: 0.8; opacity: 0.55; }
+.人像 .被 { fill: var(--景被c); } .人像 .被紋 { fill: none; stroke: var(--景領c); opacity: 0.4; stroke-width: 0.6; stroke-dasharray: 2 2; }
+.偶 .紙卷, .偶 .書面 { fill: #f4ecd4; stroke: var(--景木暗c); stroke-width: 0.4; } .偶 .書皮 { fill: #6b5a46; } .偶 .持木 { fill: none; stroke: var(--景木c); stroke-width: 1.5; stroke-linecap: round; } .偶 .持木.粗 { stroke-width: 2.2; }
+.偶 .墨細 { fill: none; stroke: var(--景墨c); stroke-width: 0.4; opacity: 0.6; } .偶 .珠 { fill: none; stroke: var(--景陶c); stroke-width: 1.4; stroke-linecap: round; } .偶 .紅纓 { fill: var(--朱); } .偶 .墨筆 { fill: var(--景墨c); } .偶 .碗 { fill: #efe9dc; stroke: var(--景木暗c); stroke-width: 0.4; }
+.偶 .木材 { fill: var(--景木c); } .偶 .鐵器 { fill: var(--景鐵c); } .偶 .鐵亮 { fill: #fff; opacity: 0.25; } .偶 .竹器 { fill: var(--景竹c); } .偶 .繩 { fill: none; stroke: var(--景木暗c); stroke-width: 0.6; } .偶 .陶亮 { fill: none; stroke: #fff; opacity: 0.35; stroke-width: 0.8; }
+.舞台 .我 .持 { transform-box: fill-box; transform-origin: 20% 90%; }
+.舞台 .偶.小 .身, .舞台 .偶.幼 .身 { transform-origin: 50% 100%; }
+.舞台 .搖籃圖 .布白 { fill: var(--景布白c); } .舞台 .搖籃圖 .布褶 { fill: none; stroke: #000; opacity: 0.2; stroke-width: 0.6; }
+@media (prefers-reduced-motion: reduce) { .舞台 *, .舞台 *::before, .舞台 *::after { animation: none !important; } }
+html.靜 .舞台 *, html.靜 .舞台 *::before, html.靜 .舞台 *::after { animation: none !important; }
+/* 六洲示意圖：絹上淡墨的小地圖 */
+.六洲圖 .洲海 { fill: #dfe6e0; stroke: var(--線); stroke-width: 1; } :root[data-theme="dark"] .六洲圖 .洲海 { fill: #1b2a30; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .六洲圖 .洲海 { fill: #1b2a30; } }
+.六洲圖 .洲浪 { fill: none; stroke: var(--淡); stroke-width: 0.9; opacity: 0.4; stroke-linecap: round; } .六洲圖 .洲影 { fill: #000; opacity: 0.1; }
+.六洲圖 .陸 { fill: var(--紙二); stroke: var(--墨); stroke-width: 1.3; stroke-opacity: 0.55; } .六洲圖 .洲標 { fill: none; stroke: var(--淡); stroke-width: 1.1; opacity: 0.65; stroke-linecap: round; stroke-linejoin: round; } .六洲圖 .洲水 { fill: var(--青淡); } .六洲圖 .洲雪 { fill: var(--紙); stroke: var(--淡); stroke-width: 1; opacity: 0.9; stroke-linejoin: round; }
+.六洲圖 .羅盤 circle, .六洲圖 .羅盤 path { fill: none; stroke: var(--淡); stroke-width: 1; } .六洲圖 .羅盤 path { fill: var(--朱); stroke: none; } .六洲圖 .羅盤 text { font: 400 9px var(--字-題); fill: var(--淡); text-anchor: middle; }
+/* 墓碑 */
+.墓碑 .碑影 { fill: #000; opacity: 0.16; } .墓碑 .碑身 { fill: var(--紙三); } .墓碑 .碑暗 { fill: #000; opacity: 0.1; } .墓碑 .碑亮 { fill: #fff; opacity: 0.22; }
+.墓碑 .碑紋 { fill: none; stroke: var(--淡); stroke-width: 0.8; opacity: 0.55; stroke-linecap: round; } .墓碑 .碑苔 { fill: #6f8f5c; opacity: 0.55; } .墓碑 .碑草 { fill: none; stroke: #6f8f5c; stroke-width: 1.2; stroke-linecap: round; opacity: 0.8; }
 </style>
 <script>// 環澤・一生｜事件庫（不用 Claude 也能玩完一生的部分）
 // 一年一則。條件：齡[起,迄]、要{屬:至少}、低{屬:至多}、家[]、洲[]、勢[]、旗[]（都要有）、無[]（都不能有）、職[]、律（true 或某一律）、性。
@@ -937,226 +1085,553 @@ const 救辭 = {
 };
 </script>
 <script>// 環澤一生｜舞台
-// 這一回你在哪裡、在做什麼：景是積木拼的，人是紙偶。積木和紙偶從《環澤七州》養成版的舞台改過來。
-// 這個檔只管畫（回傳 HTML／SVG 字串），不碰引擎；頁面決定什麼時候畫、畫哪一個地方。
+// 這一回你在哪裡、在做什麼：一幅水墨淡彩的絹本小畫，景用程式碼一筆一筆畫，人是剪紙偶。純 SVG／CSS，不用圖檔、字型、套件。
+// 顏色全走 CSS 變數（舞台樣.css）：亮暗和四季只換變數。隨機一律用種子（地方＋洲＋地名），同一處重畫不會跳；算好的字串有快取。
+// 只管畫（回傳 HTML／SVG 字串），不碰引擎。光從右上來，所有影子都往左下。
 const 一生舞台 = (function () {
   "use strict";
   const esc = (x) => String(x == null ? "" : x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const G = 140;                                   // 地線。景圖是 400 寬，看得到的是 y 30～180（地線在下面四分之一）
+  const G = 140;                                   // 地線。viewBox 是 400×150（y 30～180）
   const r1 = (n) => Math.round(n * 10) / 10;
+  const 點 = (...a) => a.map(r1).join(" ");
   const 雜 = (s) => { let h = 7; for (const c of String(s)) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0; return h; };
+  let R = Math.random, C = null;                   // R：這一景的種子亂數；C：這一景的暫存（影子、發光、動的東西）
+  const 亂數 = (s) => { let a = 雜(s) || 1; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  const 範 = (a, b) => a + (b - a) * R(), 整 = (a, b) => Math.floor(範(a, b + 1)), 取 = (a) => a[Math.floor(R() * a.length)];
+  const 光 = (a, b, t) => a + (b - a) * t;
+  const 波 = () => { const p = [範(0, 6.3), 範(0, 6.3), 範(0, 6.3)], k = [範(0.012, 0.019), 範(0.03, 0.045), 範(0.07, 0.11)]; return (x) => (Math.sin(x * k[0] + p[0]) + 0.5 * Math.sin(x * k[1] + p[1]) + 0.22 * Math.sin(x * k[2] + p[2])) / 1.72; };
 
-  // ---------- 積木（多半照七州） ----------
-  const 頂 = (x, y, w, 簷, 高) => {
-    簷 = 簷 == null ? 9 : 簷; 高 = 高 || 14;
-    return `<path class="屋頂" d="M${x - 簷} ${y} C${r1(x - 簷 * 0.2)} ${y - 1} ${r1(x + 簷 * 0.4)} ${r1(y - 高 * 0.5)} ${x + 簷} ${y - 高} L${x + w - 簷} ${y - 高} C${r1(x + w - 簷 * 0.4)} ${r1(y - 高 * 0.5)} ${r1(x + w + 簷 * 0.2)} ${y - 1} ${x + w + 簷} ${y} Z"/><rect class="脊" x="${x + 簷 - 2}" y="${y - 高 - 3}" width="${w - 簷 * 2 + 4}" height="3.4" rx="1"/>`;
-  };
-  const 匾 = (cx, y, 字) => { const w = 字.length * 11 + 8; return `<rect class="匾" x="${r1(cx - w / 2)}" y="${y}" width="${w}" height="13" rx="1.5"/><text class="匾字" x="${cx}" y="${y + 10}">${esc(字)}<\/text>`; };
-  function 屋(x, w, h, o) {
-    o = o || {};
-    const y = G - h, 窗y = y + Math.min(14, h * 0.28);
-    let s = `<rect class="牆" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
-    if (o.開) s += `<rect class="暗" x="${x + 8}" y="${y + 10}" width="${w - 16}" height="${h - 10}"/>`;
-    if (o.柱) for (let i = 0; i <= o.柱; i++) s += `<rect class="木" x="${r1(x + (w - 4) * i / o.柱)}" y="${y}" width="4" height="${h}"/>`;
-    if (o.門) s += `<rect class="門" x="${r1(x + w / 2 - 9)}" y="${G - 28}" width="18" height="28"/><path class="格" d="M${r1(x + w / 2)} ${G - 28} v28"/>`;
-    for (const wx of o.窗 || []) s += `<rect class="窗" x="${x + wx}" y="${r1(窗y)}" width="16" height="14"/><path class="格" d="M${x + wx + 8} ${r1(窗y)} v14 M${x + wx} ${r1(窗y + 7)} h16"/>`;
-    s += 頂(x, y, w, o.簷, o.脊 || Math.max(12, w * 0.09));
-    if (o.匾) s += 匾(x + w / 2, y + 3, o.匾);
-    return s;
+  // ---------- 筆法 ----------
+  // 帶：沿折線畫一筆粗細有變化的墨線（填色的細長形狀，不是均一的 stroke）
+  function 帶(pts, 粗, 變) {
+    const 上 = [], 下 = []; 變 = 變 || 0;
+    pts.forEach(([x, y], i) => { const t = 粗 * (0.35 + 0.9 * Math.abs(Math.sin(i * 0.83 + 變))); 上.push(點(x, y - t * 0.45)); 下.push(點(x, y + t * 0.55)); });
+    return "M" + 上.join("L") + "L" + 下.reverse().join("L") + "Z";
   }
-  const 圍牆 = (x, w, h) => `<rect class="牆" x="${x}" y="${G - (h || 22)}" width="${w}" height="${h || 22}"/><rect class="脊" x="${x}" y="${G - (h || 22) - 3}" width="${w}" height="3.4"/>`;
-  const 幌 = (x, 字, h) => { h = h || 70; return `<path class="木線" d="M${x} ${G} V${G - h}"/><rect class="幌" x="${x + 1}" y="${G - h + 2}" width="13" height="${字.length * 12 + 6}"/>${[...字].map((c, i) => `<text class="幌字" x="${x + 7.5}" y="${G - h + 14 + i * 12}">${esc(c)}<\/text>`).join("")}`; };
-  function 城牆(x, w, h, 門) {
-    let s = `<rect class="城" x="${x}" y="${G - h}" width="${w}" height="${h}"/>`;
-    for (let i = x; i < x + w - 4; i += 12) s += `<rect class="城" x="${i}" y="${G - h - 5}" width="7" height="5"/>`;
-    for (let j = G - h + 12; j < G - 4; j += 12) s += `<path class="磚" d="M${x} ${j} h${w}"/>`;
-    if (門 != null) s += `<path class="門洞" d="M${門 - 20} ${G} V${G - 34} a20 20 0 0 1 40 0 V${G} Z"/>`;
-    return s;
+  // 團：一叢葉／一塊墨，輪廓不規則的圓
+  function 團(cx, cy, rx, ry, n) {
+    n = n || 7; const p = [];
+    for (let i = 0; i < n; i++) { const a = (i / n) * 6.2832 + 0.4, k = 0.8 + R() * 0.35; p.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]); }
+    const m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    let d = `M${點(...m(p[n - 1], p[0]))}`;
+    for (let i = 0; i < n; i++) d += `Q${點(p[i][0], p[i][1], ...m(p[i], p[(i + 1) % n]))}`;
+    return d + "Z";
   }
-  const 攤 = (x, w, 色) => `<path class="木線" d="M${x + 3} ${G} V${G - 40} M${x + w - 3} ${G} V${G - 40}"/><path class="篷 ${色 || ""}" d="M${x - 4} ${G - 36} L${x + 6} ${G - 50} H${x + w - 6} L${x + w + 4} ${G - 36} Z"/><rect class="木" x="${x}" y="${G - 16}" width="${w}" height="5"/><path class="木線" d="M${x + 4} ${G - 11} V${G} M${x + w - 4} ${G - 11} V${G}"/>`;
-  const 袋堆 = (x, n, y) => { y = y == null ? G : y; let s = ""; const 列 = [[0, 0], [15, 0], [30, 0], [7, -10], [22, -10], [14, -20]]; for (let i = 0; i < Math.min(n, 6); i++) s += `<rect class="袋" x="${x + 列[i][0]}" y="${y - 10 + 列[i][1]}" width="15" height="10" rx="3"/>`; return s; };
-  const 箱 = (x, w, h, y) => { w = w || 16; h = h || 12; y = y == null ? G : y; return `<rect class="木" x="${x}" y="${y - h}" width="${w}" height="${h}"/><path class="格" d="M${x} ${r1(y - h / 2)} h${w}"/>`; };
-  const 船 = (x, w, y, 篷) => { y = y == null ? G + 16 : y; return `<path class="船" d="M${x} ${y - 8} Q${r1(x + w / 2)} ${y + 6} ${x + w} ${y - 8} L${x + w - 8} ${y} H${x + 8} Z"/>${篷 === false ? "" : `<path class="篷" d="M${r1(x + w * 0.3)} ${y - 8} q${r1(w * 0.2)} -14 ${r1(w * 0.4)} 0 Z"/>`}`; };
-  const 樹 = (x, h, 松) => { h = h || 46; return 松
-    ? `<path class="木線 粗" d="M${x} ${G} V${G - h}"/><path class="葉" d="M${x - 14} ${r1(G - h * 0.45)} L${x} ${r1(G - h * 0.8)} L${x + 14} ${r1(G - h * 0.45)} Z M${x - 11} ${r1(G - h * 0.7)} L${x} ${G - h - 6} L${x + 11} ${r1(G - h * 0.7)} Z"/>`
-    : `<path class="木線 粗" d="M${x} ${G} V${r1(G - h * 0.6)}"/><ellipse class="葉" cx="${x}" cy="${r1(G - h * 0.75)}" rx="${r1(h * 0.32)}" ry="${r1(h * 0.3)}"/><ellipse class="葉 淺" cx="${r1(x - h * 0.16)}" cy="${r1(G - h * 0.82)}" rx="${r1(h * 0.16)}" ry="${r1(h * 0.14)}"/>`; };
-  const 棚 = (x, w, h) => { h = h || 34; return `<path class="木線" d="M${x + 3} ${G} V${G - h} M${x + w - 3} ${G} V${G - h + 6}"/><path class="蘆頂" d="M${x - 5} ${G - h + 2} L${r1(x + w * 0.3)} ${G - h - 9} L${x + w + 5} ${G - h + 8} Z"/>`; };
-  function 櫃(x, w, h, 欄, 列) {
-    let s = `<rect class="木" x="${x}" y="${G - h}" width="${w}" height="${h}"/>`;
-    const cw = w / 欄, ch = (h - 4) / 列;
-    for (let i = 0; i < 欄; i++) for (let j = 0; j < 列; j++) s += `<rect class="屜" x="${r1(x + i * cw + 1.2)}" y="${r1(G - h + 3 + j * ch)}" width="${r1(cw - 2.4)}" height="${r1(ch - 2)}"/>`;
-    return s;
+  const 橢 = (cx, cy, rx, ry) => `M${點(cx - rx, cy)}a${點(rx, ry)} 0 1 0 ${r1(2 * rx)} 0a${點(rx, ry)} 0 1 0 ${r1(-2 * rx)} 0Z`;
+  // 影子：往左下
+  const 影 = (x, w, h, 長) => { const L = r1(h * C.影長 * (長 == null ? 1 : 長)); C.影.push(`M${x} ${G - 1}H${x + w}L${r1(x + w - L)} ${G + 3.6}H${r1(x - L)}Z`); };
+  const 影圓 = (cx, rx, ry, 高) => C.影.push(橢(cx - (高 || 20) * C.影長 * 0.55, G + 3, rx, ry));
+  const 暈 = (x, y, rx, ry, 強) => C.暖.push(`<ellipse class="暈" fill="url(#${C.p}暈) none" cx="${r1(x)}" cy="${r1(y)}" rx="${r1(rx)}" ry="${r1(ry)}"${強 ? ` style="--強:${強}"` : ""}/>`);
+
+  // ---------- 定義（漸層、紋、兩個濾鏡）：所有顏色都是 CSS 變數 ----------
+  const 縱 = 'x1="0" y1="0" x2="0" y2="1"', 橫 = 'x1="0" y1="0" x2="1" y2="0"';
+  // 定義：每一層 SVG 各管各的（天圖、景層、前圖），id 帶場景代號，不靠別的 svg
+  function 定義(層) {
+    const p = C.p, 止 = (o, v, a) => `<stop offset="${o}" style="stop-color:var(--景${v})${a != null ? `;stop-opacity:${a}` : ""}"/>`;
+    const 線 = (id, 向, 停) => `<linearGradient id="${p}${id}" ${向}>${停.map((s) => 止(...s)).join("")}<\/linearGradient>`;
+    const 放 = (id, 停) => `<radialGradient id="${p}${id}">${停.map((s) => 止(...s)).join("")}<\/radialGradient>`;
+    const 瓦 = (前) => `${線(前 + "瓦", 橫, [[0, "瓦暗c"], [0.6, "瓦c"], [1, "瓦亮c"]])}<pattern id="${p}${前}瓦紋" width="7" height="10" patternUnits="userSpaceOnUse"><path d="M0 5q3.5-4.4 7 0M-3.5 10q3.5-4.4 7 0M3.5 10q3.5-4.4 7 0" fill="none" style="stroke:var(--景瓦暗c);stroke-width:.6;opacity:.75"/><\/pattern>`;
+    if (層 === "天") return `<defs>${線("天", 縱, [[0, "天a"], [0.6, "天b"], [1, "天c"]])}${放("日", [[0, "日暈", 0.9], [0.4, "日暈", 0.3], [1, "日暈", 0]])}${放("月", [[0, "月暈", 0.6], [1, "月暈", 0]])}${線("雲", 縱, [[0, "雲c", 0.95], [0.7, "雲c", 0.35], [1, "雲暗c", 0.08]])}${線("束", 縱, [[0, "束c", 0.55], [1, "束c", 0]])}<\/defs>`;
+    if (層 === "前") return `<defs>${瓦("前")}<filter id="${p}虛" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="1.25"/><\/filter><\/defs>`;
+    return `<defs>${線("山1", 縱, [[0, "山1t"], [1, "山1b"]])}${線("山2", 縱, [[0, "山2t"], [1, "山2b"]])}${線("山3", 縱, [[0, "山3t"], [1, "山3b"]])}${線("沙1", 縱, [[0, "沙1t"], [1, "沙1b"]])}${線("沙2", 縱, [[0, "沙2t"], [1, "沙2b"]])}${線("沙3", 縱, [[0, "沙2t"], [1, "沙1b"]])}
+${線("霧", 縱, [[0, "霧c", 0], [0.7, "霧c", 0.75], [1, "霧c", 0.95]])}${線("地", 縱, [[0, "地a"], [0.5, "地b"], [1, "地c"]])}${線("水", 縱, [[0, "水a"], [1, "水b"]])}${線("罩", 'x1="1" y1="0" x2="0" y2="1"', [[0, "罩a", "var(--景罩ao)"], [1, "罩b", "var(--景罩bo)"]])}
+${線("簷", 縱, [[0, "墨c", 0.5], [1, "墨c", 0]])}${線("牆", 橫, [[0, "牆暗c"], [0.55, "牆c"], [1, "牆亮c"]])}${瓦("")}
+${放("暈", [[0, "暖c", 0.85], [0.45, "暖c", 0.3], [1, "暖c", 0]])}${線("門", 縱, [[0, "內暗c"], [1, "內亮c"]])}
+<pattern id="${p}磚紋" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M0 .3H12M0 4.3H12M6 .3V4.3M0 4.3V8.3" fill="none" style="stroke:var(--景墨c);stroke-width:.5;opacity:.28"/><\/pattern>
+<filter id="${p}墨" x="-2%" y="-8%" width="104%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="${C.種 % 40 + 1}"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/><\/filter><\/defs>`;
   }
-  const 燈籠 = (x, y) => `<path class="木線" d="M${x} ${y - 8} V${y}"/><ellipse class="燈" cx="${x}" cy="${y + 6}" rx="5" ry="6.5"/><path class="木線" d="M${x} ${y + 12.5} v4"/>`;
-  const 井 = (x) => `<rect class="石" x="${x}" y="${G - 10}" width="20" height="10" rx="1"/><path class="木線" d="M${x + 2} ${G - 10} V${G - 26} H${x + 18} V${G - 10}"/>`;
-  const 石獅 = (x) => `<rect class="石" x="${x}" y="${G - 8}" width="14" height="8"/><path class="石" d="M${x + 2} ${G - 8} v-9 a5 5 0 0 1 10 0 v9 Z"/><circle class="石" cx="${x + 7}" cy="${G - 20}" r="4.2"/>`;
-  const 桌 = (x, w, h) => { h = h || 12; return `<rect class="木" x="${x}" y="${G - h}" width="${w}" height="3.5"/><path class="木線" d="M${x + 3} ${G - h + 3} V${G} M${x + w - 3} ${G - h + 3} V${G}"/>`; };
-  const 煙 = (x, y) => `<path class="煙" d="M${x} ${y} q-5 -8 0 -15 q5 -7 0 -15"/><path class="煙 慢" d="M${x + 6} ${y - 2} q-4 -7 0 -13 q4 -6 0 -12"/>`;
-  const 爐 = (x) => `<path class="鐵" d="M${x} ${G} l2 -12 h14 l2 12 Z"/><rect class="鐵" x="${x + 3}" y="${G - 17}" width="12" height="5" rx="2"/>${煙(x + 9, G - 18)}`;
-  const 水面 = (x1, x2, y) => { y = y == null ? G : y; const n = Math.max(1, Math.floor((x2 - x1 - 24) / 16));
-    return `<rect class="水" x="${x1}" y="${y}" width="${x2 - x1}" height="${200 - y}"/>${[9, 22, 38].map((d, i) => `<path class="浪 浪${i}" d="M${x1 + 6 + i * 7} ${y + d} ${Array.from({ length: Math.max(1, n - i) }, () => "q4 -3 8 0 t8 0").join(" ")}"/>`).join("")}`; };
-  const 棧 = (x, w, y) => { y = y == null ? G : y; let s = `<rect class="木" x="${x}" y="${y - 3}" width="${w}" height="5"/>`; for (let i = x + 6; i < x + w; i += 22) s += `<path class="木線 粗" d="M${i} ${y + 2} V${y + 26}"/>`; return s; };
-  const 階 = (x, w, n) => { n = n || 3; let s = ""; for (let i = 0; i < n; i++) s += `<rect class="石" x="${x - i * 5}" y="${G - (n - i) * 4}" width="${w + i * 10}" height="4"/>`; return s; };
-  const 山 = (pts, cls) => `<path class="${cls || "遠"}" d="M0 ${G} ${pts.map(([x, y]) => `L${x} ${y}`).join(" ")} L400 ${G} Z"/>`;
-  const 柵 = (x, w) => { let s = `<path class="木線" d="M${x} ${G - 9} h${w} M${x} ${G - 4} h${w}"/>`; for (let i = x; i <= x + w; i += 9) s += `<path class="木線" d="M${i} ${G} v-13"/>`; return s; };
-  const 牌坊 = (x, w) => `<path class="朱線 粗" d="M${x + 4} ${G} V${G - 62} M${r1(x + w * 0.3)} ${G} V${G - 72} M${r1(x + w * 0.7)} ${G} V${G - 72} M${x + w - 4} ${G} V${G - 62}"/><rect class="朱柱" x="${x}" y="${G - 76}" width="${w}" height="6"/>${頂(x + 4, G - 76, w - 8, 10, 10)}`;
-  const 帳 = (x, w, h, 帶) => `<path class="帳布" d="M${x} ${G} V${r1(G - h * 0.5)} Q${r1(x + w * 0.5)} ${r1(G - h * 1.25)} ${x + w} ${r1(G - h * 0.5)} V${G} Z"/><path class="帳帶${帶 ? " " + 帶 : ""}" d="M${x} ${r1(G - h * 0.5)} Q${r1(x + w * 0.5)} ${r1(G - h * 1.25)} ${x + w} ${r1(G - h * 0.5)} v5 Q${r1(x + w * 0.5)} ${r1(G - h * 1.25 + 5)} ${x} ${r1(G - h * 0.5 + 5)} Z"/><path class="暗" d="M${r1(x + w / 2 - 8)} ${G} V${G - 18} q8 -8 16 0 V${G} Z"/>`;
-  const 高爐 = (x, w) => { w = w || 44; return `<path class="石" d="M${x} ${G} l5 -46 h${w - 10} l5 46 Z"/><rect class="鐵" x="${r1(x + w / 2 - 6)}" y="${G - 66}" width="12" height="22"/><path class="暗" d="M${r1(x + w / 2 - 8)} ${G} v-14 a8 8 0 0 1 16 0 v14 Z"/><path class="火" d="M${r1(x + w / 2 - 5)} ${G - 2} q-1 -8 5 -12 q6 4 5 12 Z"/>${煙(r1(x + w / 2), G - 68)}`; };
-  const 砧 = (x) => `<path class="鐵" d="M${x} ${G - 12} h20 l4 -3 v6 h-8 v5 h4 v4 h-16 v-4 h4 v-5 h-8 Z"/>`;
-  const 罐 = (x, n) => { let t = ""; for (let i = 0; i < (n || 3); i++) t += `<path class="陶" d="M${x + i * 13 + 3} ${G} q-5 -7 0 -12 h1 v-3 h5 v3 h1 q5 5 0 12 Z"/>`; return t; };
-  const 馬 = (x, 淺) => `<g class="馬${淺 ? " 淺馬" : ""}"><ellipse cx="${x + 18}" cy="${G - 20}" rx="14" ry="7.5"/><path d="M${x + 28} ${G - 23} l8 -13 l5 1 l1 6 l-5 1 l-4 9 Z"/><path class="馬腿" d="M${x + 8} ${G - 15} v15 M${x + 13} ${G - 15} v15 M${x + 23} ${G - 15} v15 M${x + 28} ${G - 15} v15"/><path class="馬腿" d="M${x + 4} ${G - 22} q-5 4 -4 10"/><\/g>`;
-  const 羊 = (x) => `<g class="羊"><ellipse cx="${x + 9}" cy="${G - 8}" rx="9" ry="5.5"/><circle cx="${x + 18}" cy="${G - 11}" r="3"/><path class="馬腿" d="M${x + 4} ${G - 4} v4 M${x + 13} ${G - 4} v4"/><\/g>`;
-  const 魚架 = (x, w) => { let t = `<path class="木線" d="M${x} ${G} V${G - 40} M${x + w} ${G} V${G - 40} M${x - 3} ${G - 38} H${x + w + 3}"/>`; for (let i = x + 8; i < x + w - 4; i += 11) t += `<path class="魚" d="M${i} ${G - 37} q3 6 0 16 q-3 -10 0 -16 Z"/>`; return t; };
-  function 梯田(x, w, 層) {
-    let t = "";
-    for (let i = 0; i < 層; i++) {
-      const y = G - i * 15, x1 = x + i * (w / 層) * 0.55, x2 = x + w;
-      t += `<path class="田土" d="M${r1(x1)} ${y} H${x2} V${y - 15} H${r1(x1 + (w / 層) * 0.55)} Z"/>`;
-      for (let k = r1(x1 + 14); k < x2 - 4; k += 12) t += `<path class="草" d="M${r1(k + i * 3)} ${y - 1} v-6 M${r1(k + i * 3 - 2)} ${y - 4} l2 -3 l2 3"/>`;
+
+  // ---------- 天：天色、日月、星、雲氣、光束 ----------
+  function 天() {
+    const p = C.p, 季 = C.季, [sx, sy, sr] = { 春: [322, 64, 9], 夏: [338, 46, 8], 秋: [350, 98, 12], 冬: [328, 72, 7.5] }[季];
+    C.日 = [sx, sy];
+    let s = `<rect x="-8" y="30" width="416" height="152" fill="url(#${p}天)"/>`;
+    let 星 = ""; for (let i = 0; i < 26; i++) 星 += `M${點(範(4, 396), 範(32, 100))}h.01`;
+    s += `<path class="星" d="${星}"/>`;
+    s += `<circle class="日暈" cx="${sx}" cy="${sy}" r="${sr * 4.2}" fill="url(#${p}日)"/><circle class="日" cx="${sx}" cy="${sy}" r="${sr}"/>`;
+    s += `<circle class="月暈" cx="322" cy="58" r="40" fill="url(#${p}月)"/><circle class="月" cx="322" cy="58" r="8.6"/><path class="月影" d="M318 54a2 2 0 1 0 .1 0M327 61a1.4 1.4 0 1 0 .1 0M320 63a1 1 0 1 0 .1 0"/>`;
+    if (季 === "春" || 季 === "秋") for (let i = 0; i < 3; i++) { const x = sx - 28 - i * 38 - 範(0, 10); s += `<path class="束" d="M${點(x, 32)}h${r1(範(7, 13))}L${點(x - 120, 150)}h${r1(範(18, 30))}Z" fill="url(#${p}束)"/>`; }
+    // 雲：幾道橫長的淡墨，各自慢慢飄
+    let 雲 = "";
+    [[範(30, 90), 範(50, 62)], [範(190, 250), 範(40, 52)], [範(300, 360), 範(66, 78)]].forEach(([cx, cy], k) => {
+      let d = ""; const w = 範(60, 96) * (k === 2 ? 0.8 : 1), n = 整(3, 4);
+      for (let i = 0; i < n; i++) d += 橢(cx + (i - n / 2) * w / n * 0.8, cy + 範(-2, 2), w / n * 0.9, 範(3, 5.6) * (i === 1 ? 1.4 : 1));
+      d += 橢(cx, cy + 3, w * 0.58, 2.2);
+      雲 += `<path class="雲 雲${k}" d="${d}" fill="url(#${p}雲)"/>`;
+    });
+    return s + 雲;
+  }
+
+  // ---------- 山 ----------
+  // 層：k 1遠 2中 3近；o：{基 幅 型(丘 峰 台) 範[x0,x1] 皴 雪 樹 沙}
+  function 山層(k, o) {
+    const n = 波(), 窗 = o.範 ? (x) => { const [a, b] = o.範, e = (b - a) * 0.45, t = Math.max(0, Math.min(1, (x - a) / e, (b - x) / e)); return t * t * (3 - 2 * t); } : () => 1;
+    const 列 = [];
+    for (let x = -8; x <= 408; x += 6) {
+      const v = n(x); let h;
+      if (o.型 === "峰") h = Math.pow(Math.max(0, 1 - Math.abs(v) * 1.1), 1.5);
+      else if (o.型 === "台") { const t = (v + 1) * 1.45, s = Math.floor(t), q = t - s; h = (s + Math.max(0, Math.min(1, (q - 0.8) / 0.2))) / 2.9; }
+      else h = 0.5 + 0.5 * v;
+      const w = 窗(x); if (o.範 && w <= 0.02) { if (列.length && 列[列.length - 1][2]) 列.push([x, o.基, 0]); continue; }
+      列.push([x, o.基 - o.幅 * h * w, 1]);
     }
-    return t;
+    const 有 = o.範 ? 列.filter((q) => q[2] || true) : 列; if (!有.length) return "";
+    const x0 = 有[0][0], x1 = 有[有.length - 1][0];
+    let s = `<path fill="url(#${C.p}${o.沙 ? "沙" : "山"}${k})" d="M${x0} 152${有.map(([x, y]) => `L${x} ${r1(y)}`).join("")}L${x1} 152Z"/>`;
+    let 皴 = "";
+    for (let i = 0; i < (o.皴 || 0); i++) {
+      const j = 整(2, 有.length - 3), [x, y] = 有[j]; if (y > o.基 - 3) continue;
+      const m = 有[j + 1][1] - 有[j - 1][1], dir = m > 0 ? 1 : -1, L = 範(5, 12), dy = L * (0.25 + Math.min(0.7, Math.abs(m) / 9));
+      皴 += `M${點(x + 範(-3, 3), y + 範(2.5, o.幅 * 0.55))}q${點(dir * L * 0.45, dy * 0.2, dir * L, dy)}`;
+    }
+    if (皴) s += `<path class="皴 皴${k}" d="${皴}"/>`;
+    if (o.雪) {
+      let d = "";
+      for (let j = 3; j < 有.length - 3; j++) if (有[j][1] < o.基 - o.幅 * 0.55 && 有[j][1] <= 有[j - 1][1] && 有[j][1] <= 有[j + 1][1]) {
+        const dep = 範(9, 16), 上 = 有.slice(j - 3, j + 4);
+        d += "M" + 上.map(([x, y]) => 點(x, y)).join("L") + 上.slice().reverse().map(([x, y], i) => `L${點(x, y + dep * (i === 0 || i === 6 ? 0.1 : i % 2 ? 0.55 : 0.85))}`).join("") + "Z";
+      }
+      if (d) s += `<path class="雪頂" d="${d}"/>`;
+    }
+    s += `<path class="山線 山線${k}" d="${帶(有.map(([x, y]) => [x, y]), 1.7, k)}"/>`;
+    if (o.樹) {
+      let d = ""; for (let i = 0; i < 20; i++) { const [x, y] = 有[整(1, 有.length - 2)]; if (y > o.基 - 3) continue; d += o.樹 === "松" ? `M${點(x - 2.2, y + 4)}l2.2 -6.5l2.2 6.5Z` : 團(x, y + 1, 範(2, 3.4), 範(1.4, 2.2), 5); }
+      s += `<path class="遠樹 遠樹${k}" d="${d}"/>`;
+    }
+    s += `<rect x="-8" y="${o.基 - 18}" width="416" height="30" fill="url(#${C.p}霧)"/>`;
+    return s;
   }
-  const 旗 = (x, h, cls) => `<path class="木線" d="M${x} ${G} V${G - h}"/><path class="旗 ${cls || ""}" d="M${x} ${G - h} l18 5 l-18 6 Z"/>`;
-  const 牆旗 = (x, y, cls) => `<path class="木線" d="M${x} ${y} v-18"/><path class="旗 ${cls || ""}" d="M${x} ${y - 18} l14 4 l-14 5 Z"/>`;
-  const 田 = (x, w) => { let t = ""; for (let i = 0; i < 5; i++) t += `<path class="田壟" d="M${x} ${G + 8 + i * 10} H${x + w}"/>`; for (let k = x + 8; k < x + w; k += 14) t += `<path class="草" d="M${k} ${G + 8} v-5 M${k + 4} ${G + 18} v-5 M${k + 2} ${G + 28} v-5"/>`; return t; };
-  const 網 = (x, w) => `<path class="木線" d="M${x} ${G} V${G - 36} M${x + w} ${G} V${G - 30}"/><path class="網線" d="M${x} ${G - 34} Q${r1(x + w / 2)} ${G - 8} ${x + w} ${G - 28} M${x} ${G - 26} Q${r1(x + w / 2)} ${G - 2} ${x + w} ${G - 20}"/>`;
-  const 界石 = (x) => `<path class="石" d="M${x} ${G} v-14 q6 -5 12 0 v14 Z"/><path class="字痕" d="M${x + 3} ${G - 9} h6"/>`;
-  const 床 = (x) => `<rect class="木" x="${x}" y="${G - 9}" width="40" height="4"/><path class="木線" d="M${x + 2} ${G - 5} V${G} M${x + 38} ${G - 5} V${G}"/><rect class="紙片" x="${x + 2}" y="${G - 14}" width="30" height="5" rx="2"/>`;
-  const 晾布 = (x, w) => `<path class="木線" d="M${x} ${G} V${G - 40} M${x + w} ${G} V${G - 40} M${x} ${G - 38} Q${r1(x + w / 2)} ${G - 33} ${x + w} ${G - 38}"/>${[0.2, 0.5, 0.78].map((k) => `<rect class="紙片" x="${r1(x + w * k - 6)}" y="${G - 36}" width="12" height="18"/>`).join("")}`;
-  const 草叢 = (x, n) => { let t = ""; for (let i = 0; i < (n || 6); i++) t += `<path class="草" d="M${x + i * 9} ${G + 4 + (i % 3) * 14} l-2 -6 M${x + i * 9} ${G + 4 + (i % 3) * 14} l1 -7 M${x + i * 9} ${G + 4 + (i % 3) * 14} l4 -5"/>`; return t; };
-  const 岩 = (x, w, h) => `<path class="石" d="M${x} ${G} l${r1(w * 0.2)} -${h} l${r1(w * 0.45)} ${r1(h * 0.25)} l${r1(w * 0.35)} ${r1(h * 0.75)} Z"/>`;
-  const 柳 = (x, h) => { h = h || 60; let t = `<path class="木線 粗" d="M${x} ${G} q-3 -${r1(h * 0.5)} 2 -${h}"/>`; for (let i = -3; i <= 3; i++) t += `<path class="柳絲" d="M${x + 2} ${G - h} q${i * 9} ${r1(h * 0.1)} ${i * 10} ${r1(h * (0.5 + (Math.abs(i) % 2) * 0.12))}"/>`; return t; };
-  // 一生才用到的
-  const 燈塔 = (x) => `<path class="牆" d="M${x} ${G} L${x + 7} ${G - 88} H${x + 25} L${x + 32} ${G} Z"/><path class="朱線" d="M${x + 3} ${G - 40} H${x + 29} M${x + 5} ${G - 64} H${x + 27}"/><rect class="燈 塔燈" x="${x + 9}" y="${G - 100}" width="14" height="12"/>${頂(x + 6, G - 100, 20, 4, 8)}`;
-  const 木樁 = (x) => `<path class="木線 粗" d="M${x} ${G} V${G - 38}"/><path class="木線 粗" d="M${x - 9} ${G - 28} H${x + 9} M${x - 7} ${G - 16} H${x + 7}"/>`;
-  const 石鎖 = (x) => `<path class="石" d="M${x} ${G} v-9 h18 v9 Z"/><path class="石線" d="M${x + 4} ${G - 9} q5 -10 10 0"/>`;
-  const 搖籃 = (x) => `<path class="木" d="M${x} ${G - 18} q22 22 44 0 Z"/><path class="木線" d="M${x + 4} ${G} l6 -8 M${x + 40} ${G} l-6 -8"/><path class="紙片" d="M${x + 6} ${G - 18} q16 -6 32 0 Z"/>`;
-  const 榜 = (x, y, w, h) => { let t = `<rect class="榜紙" x="${x}" y="${y}" width="${w}" height="${h}"/>`; for (let i = x + w - 8; i > x + 4; i -= 7) t += `<path class="榜字" d="M${i} ${y + 6} v${h - 12}"/>`; return t; };
-  const 招牌 = (cx, y, 字) => { const w = Math.max(40, 字.length * 13 + 12); return `<g class="招牌"><path class="木線" d="M${cx - w / 2 + 6} ${y - 10} V${y} M${cx + w / 2 - 6} ${y - 10} V${y}"/><rect class="匾" x="${r1(cx - w / 2)}" y="${y}" width="${w}" height="16" rx="1.5"/><text class="匾字 大" x="${cx}" y="${y + 12}">${esc(字)}<\/text><\/g>`; };
-  const 路 = () => `<path class="路" d="M0 ${G + 12} Q120 ${G + 4} 200 ${G + 14} T400 ${G + 8} V${G + 30} Q280 ${G + 36} 200 ${G + 30} T0 ${G + 34} Z"/>`;
-  const 望樓 = (x, h) => `<path class="木線 粗" d="M${x} ${G} L${x + 6} ${G - h} M${x + 30} ${G} L${x + 24} ${G - h} M${x + 3} ${r1(G - h * 0.5)} L${x + 27} ${r1(G - h * 0.5)}"/><rect class="木" x="${x + 2}" y="${G - h - 12}" width="26" height="12"/>${頂(x + 2, G - h - 12, 26, 5, 9)}`;
-  const 尖柵 = (x, w) => { let s = ""; for (let i = x; i < x + w; i += 8) s += `<path class="木" d="M${i} ${G} V${G - 26} l3.5 -6 l3.5 6 V${G} Z"/>`; return s + `<path class="木線" d="M${x} ${G - 17} h${w} M${x} ${G - 7} h${w}"/>`; };
-  const 火把 = (x, h) => `<path class="木線 粗" d="M${x} ${G} V${G - h}"/><path class="火" d="M${x - 4} ${G - h} q-2 -8 4 -13 q6 5 4 13 Z"/>`;
-  const 獸 = (x, y) => `<g class="走獸" transform="translate(${x} ${y})"><path class="獸" d="M0 0 q2 -9 11 -10 q9 -3 17 -1 l5 -6 l2 4 l5 2 l-3 4 q-1 3 -5 4 l-1 9 h-3 l-1 -7 q-6 1 -12 0 l-2 7 h-3 l0 -8 q-5 -1 -6 4 Z"/><circle class="獸眼" cx="34.6" cy="-11.4" r="1"/><\/g>`;
-  const 律色 = { 土: "#b88a4a", 水: "#5b9db0", 火: "#d0552f", 風: "#8fb58a" };
-  const 律紋 = (cx, cy, 律) => `<g class="律紋" style="--律:${律色[律] || "#d0552f"}"><circle cx="${cx}" cy="${cy}" r="16"/><circle cx="${cx}" cy="${cy}" r="9"/><path d="M${cx - 16} ${cy} H${cx + 16} M${cx} ${cy - 16} V${cy + 16}"/><\/g>`;
-
-  // ---------- 遠景：每一洲一種（方位照世界設定的地理特色，形狀只是示意） ----------
+  const 水平 = (y, 冷) => `<rect class="遠水" x="-8" y="${y}" width="416" height="${G + 2 - y}" fill="url(#${C.p}水)"/><rect x="-8" y="${y - 6}" width="416" height="16" fill="url(#${C.p}霧)"/>`;
+  // 六洲各自的遠景
   const 遠景 = {
-    中原洲: () => 山([[0, 104], [60, 88], [120, 100], [190, 78], [260, 98], [330, 84], [400, 100]]) + 山([[0, 122], [90, 110], [200, 120], [300, 108], [400, 118]], "遠 近"),
-    南濱洲: () => `<rect class="水 遠水" x="0" y="106" width="400" height="${G - 106}"/>` + `<path class="遠" d="M0 ${G} L0 98 Q40 88 80 104 L120 ${G} Z"/><path class="遠 近" d="M300 ${G} Q340 104 400 110 V${G} Z"/>`,
-    西陲洲: () => `<path class="遠" d="M0 ${G} V96 H40 L52 84 H110 L122 96 H190 V${G} Z"/><path class="遠" d="M230 ${G} V90 L250 78 H320 L336 92 H400 V${G} Z"/>` + 山([[0, 124], [120, 116], [260, 124], [400, 114]], "遠 近 沙"),
-    北岫洲: () => 山([[0, 92], [40, 54], [86, 86], [140, 40], [196, 80], [250, 50], [310, 86], [360, 58], [400, 76]]) + [[40, 54], [140, 40], [250, 50], [360, 58]].map(([x, y]) => `<path class="雪頂" d="M${x - 10} ${y + 12} L${x} ${y} L${x + 10} ${y + 12} l-4 -2 l-3 3 l-3 -3 Z"/>`).join("") + [30, 70, 330, 370].map((x) => `<path class="遠 近" d="M${x} ${G} l9 -24 l9 24 Z"/>`).join(""),
-    鏡灣洲: () => `<rect class="水 遠水" x="0" y="112" width="400" height="${G - 112}"/>` + 山([[0, 110], [70, 96], [140, 112], [140, 112], [400, 112]], "遠 近") + `<path class="遠" d="M260 112 Q320 92 400 100 V112 Z"/>`,
-    東岬洲: () => `<rect class="水 遠水" x="0" y="108" width="400" height="${G - 108}"/>` + `<path class="遠" d="M0 ${G} V94 Q60 80 120 100 L170 108 V${G} Z"/>` + [[250, 104, 26], [310, 100, 18], [356, 106, 12]].map(([x, y, w]) => `<path class="遠 近" d="M${x} 110 q${w / 2} -${110 - y + 6} ${w} 0 Z"/>`).join(""),
+    中原洲: () => 山層(1, { 基: 104, 幅: 36, 型: "丘", 皴: 14 }) + `<path class="遠塔" d="M268 70h2v-4l2-2h-6l2 2zM265 76h8v-3h-8zM263 82h12v-3h-12z"/>` + 山層(2, { 基: 120, 幅: 28, 型: "丘", 皴: 18, 樹: "闊" }) + 山層(3, { 基: 134, 幅: 14, 型: "丘", 皴: 8, 樹: "闊" }),
+    南濱洲: () => 水平(110) + 山層(1, { 基: 112, 幅: 22, 型: "丘", 範: [250, 345], 皴: 4 }) + 山層(2, { 基: 126, 幅: 34, 型: "丘", 範: [-10, 130], 皴: 14, 樹: "闊" }) + [[196, 104, 7], [232, 108, 5], [150, 106, 4]].map(([x, y, w]) => `<path class="帆" d="M${x} ${y}l${w * 0.9} -${w * 1.5}v${w * 1.5}Z M${x - 1} ${y + 0.8}h${w + 2}"/>`).join("") + `<path class="水光線" d="M280 118h22M286 122h30M270 126h16"/>`,
+    西陲洲: () => 山層(1, { 基: 106, 幅: 44, 型: "台", 皴: 10, 沙: 1 }) + 山層(2, { 基: 122, 幅: 34, 型: "台", 皴: 14, 沙: 1 }) + 山層(3, { 基: 134, 幅: 10, 型: "丘", 皴: 6, 沙: 1 }) + `<path class="風沙" d="M10 112h60M120 120h80M240 108h70M300 124h60M60 128h50"/>`,
+    北岫洲: () => 山層(1, { 基: 112, 幅: 70, 型: "峰", 皴: 14, 雪: 1 }) + 山層(2, { 基: 124, 幅: 46, 型: "峰", 皴: 14, 雪: 1, 樹: "松" }) + 山層(3, { 基: 136, 幅: 16, 型: "丘", 皴: 6, 樹: "松" }),
+    鏡灣洲: () => 水平(112) + 山層(1, { 基: 114, 幅: 26, 型: "丘", 範: [20, 190], 皴: 8, 樹: "闊" }) + 山層(2, { 基: 122, 幅: 18, 型: "丘", 範: [250, 430], 皴: 6, 樹: "闊" }) + `<path class="倒山" d="M20 116Q80 134 190 116Z M250 124Q330 136 408 124Z"/><path class="水光線" d="M60 120h50M140 124h40M280 128h60M200 130h30"/>`,
+    東岬洲: () => 水平(108) + 山層(1, { 基: 110, 幅: 14, 型: "丘", 範: [200, 240], 皴: 0 }) + 山層(1, { 基: 110, 幅: 9, 型: "丘", 範: [280, 310] }) + 山層(1, { 基: 110, 幅: 18, 型: "丘", 範: [330, 390] }) + 山層(2, { 基: 126, 幅: 40, 型: "丘", 範: [-20, 150], 皴: 16, 樹: "松" }) + `<path class="遠塔" d="M118 78h5l-1 -14h-3zM119 63h3v-3h-3z"/><path class="水光線" d="M220 120h40M300 118h30M180 126h50"/>`,
   };
+
+  // ---------- 地、水、路 ----------
+  function 地面(o) {
+    const 季 = C.季, p = C.p; let s = "";
+    let 邊 = `M-8 ${G - 5}`; for (let x = 0; x <= 408; x += 24) 邊 += `Q${點(x - 12, G - 5 - 範(-1.6, 2.4), x, G - 4 - 範(-1, 1.6))}`;
+    s += `<path fill="url(#${p}地)" d="${邊}V190H-8Z"/>`;
+    let 斑 = ""; for (let i = 0; i < 5; i++) 斑 += 橢(範(10, 390), 範(G + 8, G + 36), 範(24, 60), 範(2.5, 5));
+    s += `<path class="地斑" d="${斑}"/>`;
+    // 遠處的草痕、近處的草簇、碎石
+    let 草 = "", 石 = "";
+    for (let i = 0; i < 26; i++) { const x = 範(0, 400), y = 範(G + 3, 178), h = 2.5 + (y - G) * 0.07; 草 += `M${點(x, y)}q${點(-h * 0.3, -h * 0.6, -h * 0.9, -h)}M${點(x, y)}q${點(h * 0.1, -h * 0.7, h * 0.3, -h * 1.15)}M${點(x, y)}q${點(h * 0.4, -h * 0.5, h * 1.1, -h * 0.8)}`; }
+    for (let i = 0; i < 9; i++) 石 += 橢(範(0, 400), 範(G + 8, 176), 範(1, 2.4), 範(0.6, 1.1));
+    s += `<path class="草簇" d="${草}"/><path class="碎石" d="${石}"/>`;
+    let 叢 = "", 筆 = "";
+    for (let x = -4; x < 410; x += 13) { if (C.水域.some(([a, b]) => x > a - 8 && x < b + 8)) continue; 叢 += 團(x + 範(-3, 3), G - 6 + 範(-1, 1.4), 範(5, 10), 範(2, 3.6), 6); }
+    for (let i = 0; i < 16; i++) { const y = 範(G + 6, 176), x = 範(0, 380), w = 範(18, 60) * (0.6 + (y - G) / 50); 筆 += `M${點(x, y)}q${點(w / 2, -1.4, w, 0.4)}`; }
+    s += `<path class="地叢" d="${叢}"/><path class="地筆" d="${筆}"/>`;
+    if (季 === "春") { let d = ""; for (let i = 0; i < 18; i++) d += `M${點(範(0, 400), 範(G + 2, 176))}h.01`; s += `<path class="地花" d="${d}"/>`; }
+    if (季 === "秋") { let d = ""; for (let i = 0; i < 24; i++) { const x = 範(0, 400), y = 範(G + 2, 177); d += `M${點(x, y)}q1.6 -1.6 3.2 0q-1.6 1.4 -3.2 0Z`; } s += `<path class="地葉" d="${d}"/>`; }
+    if (季 === "冬") { let d = ""; for (let i = 0; i < 7; i++) d += 團(範(10, 390), 範(G + 6, 176), 範(14, 34), 範(2, 4.5), 6); s += `<path class="地雪" d="${d}"/>`; }
+    return s;
+  }
+  const 路面 = () => `<path class="路面" d="M-8 ${G + 8}Q100 ${G - 1} 210 ${G + 3}T408 ${G + 2}V${G + 30}Q300 ${G + 36} 200 ${G + 31}T-8 ${G + 36}Z"/><path class="車轍" d="M-8 ${G + 17}Q100 ${G + 9} 210 ${G + 14}T408 ${G + 12}M-8 ${G + 26}Q100 ${G + 20} 210 ${G + 24}T408 ${G + 22}"/>`;
+  // 水：岸線、深淺、日光、波紋。波紋會動，放在動的那層
+  function 水(x1, x2, 頂) {
+    頂 = 頂 == null ? G : 頂; const p = C.p; let 上 = `M${x1} ${頂}`;
+    for (let x = x1; x < x2; x += 20) 上 += `Q${點(x + 10, 頂 + 範(-2.5, 1.5), Math.min(x + 20, x2), 頂 + 範(-0.8, 0.8))}`;
+    const 右 = x2 < 400 ? `Q${點(x2 + 4, 頂 + 28, x2 + 18, 190)}` : `L${x2} 190`, 左 = x1 > 0 ? `H${x1 - 16}Q${點(x1 - 3, 頂 + 28, x1, 頂)}` : `H${x1}Z`;
+    C.水域.push([x1, x2, 頂]);
+    let s = `<path class="沙岸" d="M${x1 - 6} ${頂 + 3}Q${點((x1 + x2) / 2, 頂 - 7, x2 + 6, 頂 + 3)}V${頂 + 8}H${x1 - 6}Z"/>`;
+    s += `<path fill="url(#${p}水)" d="${上}${右}${左}Z"/>`;
+    let 光斑 = "", 紋 = "";
+    for (let i = 0; i < 7; i++) { const y = 頂 + 6 + i * 7 + 範(0, 3), w = 範(8, 22) * (1 + i * 0.12), x = 範(x1 + 6, Math.max(x1 + 7, x2 - w - 6)); 紋 += `M${點(x, y)}q${點(w / 4, -1.8, w / 2, 0)}t${r1(w / 2)} 0`; if (i % 2 === 0) 光斑 += `M${點(x + w * 0.2, y + 2)}h${r1(w * 0.5)}`; }
+    C.動.push(`<path class="水紋" d="${紋}"/><path class="水光" d="${光斑}"/>`);
+    return s;
+  }
+  // 倒影：把一組圖形對著水面翻過去、淡淡的，再用水紋打斷
+  const 倒 = (內, 水y, 淡) => `<g class="倒影" style="opacity:${淡 || 0.32}" transform="matrix(1 0 0 -1 0 ${r1(2 * 水y)})">${內}<\/g>`;
+
+  // ---------- 動的東西：煙、火、燈籠、旗 ----------
+  const 煙 = (x, y, 大) => { 大 = 大 || 1; return [0, 1, 2].map((i) => `<circle class="煙團 煙${i}" cx="${x}" cy="${y}" r="${r1((2.4 + i * 0.5) * 大)}"/>`).join(""); };
+  function 火(x, y, 大) {
+    大 = 大 || 1; const w = 4 * 大, h = 9 * 大;
+    C.動.push(`<ellipse class="火暈" cx="${x}" cy="${r1(y - h * 0.4)}" rx="${r1(w * 2.6)}" ry="${r1(h * 0.9)}"/><path class="火焰" d="M${點(x - w, y)}Q${點(x - w * 1.2, y - h * 0.5, x - w * 0.2, y - h)}Q${點(x + w * 0.3, y - h * 0.5, x + w * 0.5, y - h * 0.62)}Q${點(x + w * 1.4, y - h * 0.3, x + w, y)}Z"/><path class="火芯" d="M${點(x - w * 0.5, y)}Q${點(x - w * 0.5, y - h * 0.4, x, y - h * 0.62)}Q${點(x + w * 0.6, y - h * 0.3, x + w * 0.5, y)}Z"/>`);
+    暈(x, y - h * 0.4, w * 5, h * 1.6, 1);
+  }
+  function 燈籠(x, y, 大) {
+    大 = 大 || 1; const a = 4.6 * 大, b = 6 * 大;
+    C.動.push(`<g class="擺 擺${Math.abs(x) % 3}"><path class="繩" d="M${x} ${y - 6}V${y}"/><path class="燈身" d="M${點(x - a, y + b * 0.9)}Q${點(x - a * 1.25, y + b * 0.1, x - a * 0.6, y)}H${r1(x + a * 0.6)}Q${點(x + a * 1.25, y + b * 0.1, x + a, y + b * 0.9)}Q${點(x, y + b * 1.35, x - a, y + b * 0.9)}Z"/><path class="燈骨" d="M${點(x - a * 0.6, y)}Q${點(x - a * 0.2, y + b * 0.6, x - a * 0.6, y + b * 1.15)}M${點(x, y)}V${r1(y + b * 1.2)}M${點(x + a * 0.6, y)}Q${點(x + a * 0.2, y + b * 0.6, x + a * 0.6, y + b * 1.15)}"/><path class="燈蓋" d="M${點(x - a * 0.7, y)}h${r1(a * 1.4)}v-1.6h${r1(-a * 1.4)}ZM${點(x - a * 0.5, y + b * 1.15)}h${r1(a)}v1.4h${r1(-a)}Z"/><path class="燈穗" d="M${點(x, y + b * 1.3)}v${r1(4 * 大)}"/><\/g>`);
+    暈(x, y + b * 0.6, 14 * 大, 14 * 大); 暈(x, G + 3, 18 * 大, 3.6, 0.5);
+  }
+  const 窗亮 = (x, y, w, h) => { C.暖.push(`<rect class="窗光" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}"/><path class="暖欞" d="M${點(x + w / 2, y)}v${r1(h)}M${點(x, y + h / 2)}h${r1(w)}"/>`); 暈(x + w / 2, y + h / 2, w * 1.3, h * 1.1, 0.7); };
+  const 廳亮 = (x, y, w, h) => { C.暖.push(`<rect class="廳光" fill="url(#${C.p}暈)" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}"/>`); 暈(x + w / 2, G + 2, w * 0.8, 4, 0.9);
+    if (w >= 40) { const g = x + w * 0.3, q = x + w * 0.68; C.暖.push(`<path class="室影" d="M${點(g - 10, G - 10)}h20v2.4h-20ZM${點(g - 8, G - 7.6)}h2v7.6h-2ZM${點(g + 6, G - 7.6)}h2v7.6h-2ZM${點(g - 2, G - 10)}q2 -4.4 4 0ZM${點(q, G - 20.4)}a2.6 2.7 0 1 0 .1 0ZM${點(q - 4.6, G)}l1 -13q3.6 -2.8 7.2 0l1 13ZM${點(x + 4, y + 3)}h6v16h-6ZM${點(x + 3, y + 2.4)}h8v1.2h-8ZM${點(x + w - 11, y + 3)}h6v14h-6ZM${點(x + w - 12, y + 2.4)}h8v1.2h-8Z"/>`); }
+  };
+
+  // ---------- 積木：屋、樹、攤……（每一件都有光影：右亮左暗、簷下陰影、地上有影） ----------
+  const 曲 = (a, c, b, t) => [(1 - t) * (1 - t) * a[0] + 2 * t * (1 - t) * c[0] + t * t * b[0], (1 - t) * (1 - t) * a[1] + 2 * t * (1 - t) * c[1] + t * t * b[1]];
+  const 匾 = (cx, y, 字, 大) => {
+    const w = 字.length * (大 ? 13 : 11) + 10, h = 大 ? 17 : 14;
+    C.字.push(`<text class="匾墨字" x="${cx}" y="${r1(y + h * 0.76)}"${大 ? ' style="font-size:11.5px"' : ""}>${esc(字)}<\/text>`);
+    return `<path class="繩" d="M${點(cx - w / 2 + 4, y)}v-4M${點(cx + w / 2 - 4, y)}v-4"/><rect class="匾板" x="${r1(cx - w / 2)}" y="${y}" width="${w}" height="${h}" rx="1.4"/><rect class="匾框" x="${r1(cx - w / 2 + 1.6)}" y="${r1(y + 1.6)}" width="${w - 3.2}" height="${h - 3.2}" rx=".8"/>`;
+  };
+  function 頂(x, y, w, 簷, 高) {
+    const L = x - 簷, Rr = x + w + 簷, p = C.p;
+    const 下 = `M${點(L, y - 4)}Q${點(L + 簷 * 0.55, y + 2, x + 2, y + 2)}H${r1(x + w - 2)}Q${點(Rr - 簷 * 0.55, y + 2, Rr, y - 4)}`;
+    const d = 下 + `Q${點(x + w - 簷 * 0.2, y - 高 * 0.3, x + w - 簷 * 0.9, y - 高)}H${r1(x + 簷 * 0.9)}Q${點(x + 簷 * 0.2, y - 高 * 0.3, L, y - 4)}Z`;
+    let s = `<path fill="url(#${p}瓦)" d="${d}"/><path fill="url(#${p}瓦紋)" d="${d}"/><path class="瓦邊" d="${下}"/>`;
+    const a = x + 簷 * 0.9 - 4, b = x + w - 簷 * 0.9 + 4;
+    s += `<path class="脊瓦" d="M${點(a, y - 高)}H${r1(b)}v-3.4H${r1(a)}ZM${點(a, y - 高 - 3.4)}q-3 -1 -2.4 -6q2.6 1 4.6 2.6ZM${點(b, y - 高 - 3.4)}q3 -1 2.4 -6q-2.6 1 -4.6 2.6Z"/>`;
+    if (C.季 === "冬") {
+      const pr = 曲([x + w - 簷 * 0.9, y - 高], [x + w - 簷 * 0.2, y - 高 * 0.3], [Rr, y - 4], 0.5), pl = 曲([x + 簷 * 0.9, y - 高], [x + 簷 * 0.2, y - 高 * 0.3], [L, y - 4], 0.5), yb = pr[1];
+      let d2 = `M${點(a, y - 高 - 3)}H${r1(b)}L${點(pr[0], yb)}`; const n = Math.max(2, Math.round((pr[0] - pl[0]) / 7)), sw = (pr[0] - pl[0]) / n;
+      for (let i = 0; i < n; i++) d2 += `q${r1(-sw * 0.5)} ${r1(2.4 + (i % 2) * 1.6)} ${r1(-sw)} 0`;
+      s += `<path class="雪蓋" d="${d2}Z"/>`;
+    }
+    return s;
+  }
+  function 屋(x, w, h, o) {
+    o = o || {}; const y = G - h, 簷 = o.簷 == null ? 9 : o.簷, 高 = o.脊 || Math.max(13, w * 0.1), p = C.p;
+    影(x, w, h + 高 * 0.6);
+    let s = `<rect fill="url(#${p}牆)" x="${x}" y="${y}" width="${w}" height="${h}"/>`, 汙 = "";
+    for (let i = 0; i < Math.max(2, w / 40); i++) { const a = x + 範(6, w - 12), wd = 範(1.6, 4), len = 範(h * 0.2, h * 0.5); 汙 += `M${點(a, y + 4)}h${r1(wd)}q${點(-wd * 0.3, len * 0.5, -wd * 0.45, len)}q${點(-wd * 0.3, -len * 0.5, -wd * 0.55, -len)}Z`; }
+    s += `<path class="汙" d="${汙}"/><rect class="牆根" x="${x}" y="${G - 7}" width="${w}" height="7"/><rect fill="url(#${p}磚紋)" x="${x}" y="${G - 7}" width="${w}" height="7"/><rect class="牆亮邊" x="${x + w - 2.4}" y="${y}" width="2.4" height="${h}"/>`;
+    if (o.開) {
+      const a = x + 8, bw = w - 16; s += `<rect fill="url(#${p}門)" x="${a}" y="${y + 9}" width="${bw}" height="${h - 9}"/>`;
+      let 物 = `M${點(a + 3, G - h * 0.52)}h${r1(bw - 6)}M${點(a + 3, G - h * 0.25)}h${r1(bw - 6)}`;
+      for (let i = 0; i < 4; i++) { const jx = a + 8 + i * (bw - 16) / 3; 物 += `M${點(jx - 3, G - h * 0.52)}q-1 -5 3 -6q4 1 3 6ZM${點(jx - 3, G - h * 0.25)}q-1 -5 3 -6q4 1 3 6Z`; }
+      s += `<path class="內物" d="${物}"/>`; 廳亮(a, y + 9, bw, h - 9);
+    }
+    s += `<rect fill="url(#${p}簷)" x="${x}" y="${y + 2}" width="${w}" height="${r1(Math.min(14, h * 0.3))}"/>`;
+    if (o.柱) { let 柱 = "", 紋 = ""; for (let i = 0; i <= o.柱; i++) { const cx = x + (w - 5) * i / o.柱; 柱 += `M${r1(cx)} ${y}h5V${G}h-5Z`; 紋 += `M${點(cx + 1.4, y + 5)}q.8 ${r1(h * 0.28)} 0 ${r1(h * 0.5)}M${點(cx + 3.3, y + 9)}q-.7 ${r1(h * 0.22)} 0 ${r1(h * 0.45)}`; } s += `<path class="柱" d="${柱}"/><path class="木紋" d="${紋}"/><rect class="柱" x="${x}" y="${y + 1}" width="${w}" height="4"/>`; }
+    if (o.門) {
+      const cx = o.門x != null ? o.門x : x + w / 2;
+      s += `<rect class="門框" x="${cx - 11}" y="${G - 31}" width="22" height="31"/><rect fill="url(#${p}門)" x="${cx - 9}" y="${G - 29}" width="18" height="29"/><path class="內物" d="M${點(cx - 6, G)}v-10h6v10ZM${點(cx + 2, G)}v-5h5v5Z"/><path class="門扇" d="M${點(cx - 9, G - 29)}l-3.2 2v29h3.2ZM${點(cx + 9, G - 29)}l3.2 2v29h-3.2Z"/><rect class="石階" x="${cx - 14}" y="${G - 2}" width="28" height="3"/>`;
+      廳亮(cx - 9, G - 29, 18, 29);
+    }
+    const 窗y = y + Math.min(14, h * 0.3);
+    for (const wx of o.窗 || []) { s += `<rect class="窗框" x="${x + wx - 1.2}" y="${r1(窗y - 1.2)}" width="18.4" height="16.4"/><rect class="窗紙" x="${x + wx}" y="${r1(窗y)}" width="16" height="14"/><path class="窗欞" d="M${點(x + wx + 8, 窗y)}v14M${點(x + wx, 窗y + 7)}h16M${點(x + wx + 4, 窗y)}v14M${點(x + wx + 12, 窗y)}v14"/>`; 窗亮(x + wx, 窗y, 16, 14); }
+    s += 頂(x, y, w, 簷, 高);
+    if (o.匾) s += 匾(x + w / 2, y + 4, o.匾);
+    if (o.煙 != null) { const cx = x + o.煙; s += `<rect class="磚面" x="${cx - 3}" y="${y - 高 - 8}" width="6" height="14"/>`; C.動.push(煙(cx, y - 高 - 9)); }
+    return s;
+  }
+  const 圍牆 = (x, w, h) => { h = h || 22; 影(x, w, h); const y = G - h; return `<rect class="牆面平" x="${x}" y="${y}" width="${w}" height="${h}"/><rect class="牆根" x="${x}" y="${G - 5}" width="${w}" height="5"/><path fill="url(#${C.p}瓦)" d="M${點(x - 2, y)}h${w + 4}v-4.4Q${點(x + w / 2, y - 6.6, x - 2, y - 4.4)}Z"/><path class="汙" d="M${點(x + w * 0.3, y + 3)}h4l-1 ${r1(h * 0.4)}h-2ZM${點(x + w * 0.7, y + 3)}h3l-1 ${r1(h * 0.3)}h-1.4Z"/>`; };
+  const 階 = (x, w, n) => { n = n || 3; let s = ""; for (let i = 0; i < n; i++) s += `<rect class="石材" x="${x - i * 5}" y="${G - (n - i) * 4}" width="${w + i * 10}" height="4"/><rect class="石亮" x="${x - i * 5}" y="${G - (n - i) * 4}" width="${w + i * 10}" height="1.2"/>`; return s; };
+  function 城牆(x, w, h, 門) {
+    影(x, w, h, 0.6);
+    let s = `<rect class="石材" x="${x}" y="${G - h}" width="${w}" height="${h}"/><rect fill="url(#${C.p}磚紋)" x="${x}" y="${G - h}" width="${w}" height="${h}"/><rect fill="url(#${C.p}簷)" x="${x}" y="${G - h}" width="${w}" height="12"/>`;
+    for (let i = x; i < x + w - 4; i += 12) s += `<rect class="石材" x="${i}" y="${G - h - 6}" width="7" height="6"/><rect class="石亮" x="${i}" y="${G - h - 6}" width="7" height="1.4"/>`;
+    if (門 != null) s += `<path class="門框" d="M${門 - 23} ${G}V${G - 36}a23 23 0 0 1 46 0V${G}Z"/><path fill="url(#${C.p}門)" d="M${門 - 19} ${G}V${G - 34}a19 19 0 0 1 38 0V${G}Z"/><path class="內物" d="M${門 - 9} ${G}v-9h8v9Z"/>`;
+    return s;
+  }
+  // 樹：春花、夏濃蔭、秋黃葉疏枝、冬枯枝積雪。一叢一叢的葉團，三層明暗
+  function 樹(x, h, 型) {
+    型 = 型 || "闊"; if (型 === "松") return 松(x, h); if (型 === "柳") return 柳(x, h);
+    const 季 = C.季, 偏 = 範(-3, 3), tx = x + 偏, ty = G - h * 0.62; 影圓(x, h * 0.32, 3.2, h);
+    let s = `<path class="樹幹" d="M${點(x - 3.2, G)}C${點(x - 2.5, G - h * 0.2, x - 1.5 + 偏 * 0.6, G - h * 0.4, tx - 1.4, ty)}H${r1(tx + 1.6)}C${點(x + 1.8 + 偏 * 0.6, G - h * 0.4, x + 3, G - h * 0.2, x + 3.7, G)}Z"/><path class="樹皮" d="M${點(x - 1, G - 2)}q.6 ${r1(-h * 0.1)} 0 ${r1(-h * 0.22)}M${點(x + 1.5, G - 3)}q-.5 ${r1(-h * 0.1)} .1 ${r1(-h * 0.2)}"/>`;
+    if (季 === "冬") {
+      let 大 = "", 細 = "", 雪 = "";
+      for (let i = 0; i < 6; i++) {
+        const a = -1.15 + i * 0.46 + 範(-0.12, 0.12), len = h * 範(0.28, 0.4), sx = tx + 範(-1, 1), sy = ty + 範(0, 6), ex = sx + Math.sin(a) * len, ey = sy - Math.cos(a) * len, c = [(sx + ex) / 2 + 範(-3, 3), (sy + ey) / 2];
+        大 += `M${點(sx, sy)}Q${點(c[0], c[1], ex, ey)}`;
+        for (const t of [0.5, 0.85]) { const q = 曲([sx, sy], c, [ex, ey], t), b = a + (t > 0.6 ? 0.7 : -0.7) * (i % 2 ? 1 : -1), l = len * 0.32; 細 += `M${點(q[0], q[1])}l${點(Math.sin(b) * l, -Math.cos(b) * l)}`; }
+        const q = 曲([sx, sy], c, [ex, ey], 0.6); 雪 += `M${點(q[0] - 2, q[1] - 0.8)}h4.4`;
+      }
+      return s + `<path class="枝線" d="${大}"/><path class="枝絲" d="${細}"/><path class="雪枝" d="${雪}"/><path class="雪蓋" d="M${點(tx - 3, ty + 2)}q3 -3 6 0z"/>`;
+    }
+    const cx = tx, cy = G - h * 0.76, 簇 = 季 === "秋" ? 5 : 季 === "春" ? 6 : 8, rr = h * 0.31, 疏 = 季 === "秋" ? 0.8 : 1;
+    let 暗 = "", 中 = "", 亮 = "", 點葉 = "", 花 = "", 紅 = "";
+    for (let i = 0; i < 簇; i++) {
+      const a = R() * 6.28, d = R() * rr * 0.8, ox = Math.cos(a) * d * 1.2, oy = Math.sin(a) * d * 0.75, r = rr * 範(0.5, 0.78) * 疏;
+      暗 += 團(cx + ox - 1.6, cy + oy + 2.2, r, r * 0.82, 7); 中 += 團(cx + ox, cy + oy, r * 0.92, r * 0.76, 7); 亮 += 團(cx + ox + r * 0.22, cy + oy - r * 0.22, r * 0.55, r * 0.42, 6);
+      if (季 === "春" && i % 2) 花 += 團(cx + ox + r * 0.1, cy + oy - r * 0.1, r * 0.7, r * 0.5, 6);
+      if (季 === "秋" && i % 3 === 0) 紅 += 團(cx + ox + r * 0.1, cy + oy, r * 0.5, r * 0.4, 6);
+    }
+    for (let i = 0; i < 30; i++) { const a = R() * 6.28, d = Math.sqrt(R()) * rr * 1.1; 點葉 += `M${點(cx + Math.cos(a) * d * 1.2, cy + Math.sin(a) * d * 0.8)}h.01`; }
+    s += `<path class="枝線" d="M${點(tx, ty + 4)}q-3 -4 ${r1(-rr * 0.6)} ${r1(-rr * 0.6)}M${點(tx, ty + 3)}q4 -4 ${r1(rr * 0.6)} ${r1(-rr * 0.5)}"/><path class="葉暗" d="${暗}"/><path class="葉中" d="${中}"/>`;
+    if (紅) s += `<path class="葉紅" d="${紅}"/>`;
+    s += `<path class="葉亮" d="${亮}"/>`;
+    if (花) s += `<path class="花叢" d="${花}"/>`;
+    return s + `<path class="葉點" d="${點葉}"/>`;
+  }
+  function 松(x, h) {
+    影(x - 7, 14, h * 0.7); const 季 = C.季; let 暗 = "", 亮 = "", 雪 = "";
+    for (let i = 0; i < 4; i++) {
+      const by = G - h * (0.1 + i * 0.2) - 2, ay = by - h * 0.36, w = h * (0.3 - i * 0.052), m = by - (by - ay) * 0.45;
+      暗 += `M${點(x, ay)}L${點(x + w, by)}Q${點(x + w * 0.75, by + 3, x + w * 0.5, by - 0.5)}Q${點(x + w * 0.25, by + 3.5, x, by - 0.5)}Q${點(x - w * 0.25, by + 3.5, x - w * 0.5, by - 0.5)}Q${點(x - w * 0.75, by + 3, x - w, by)}Z`;
+      亮 += `M${點(x, ay)}L${點(x + w, by)}Q${點(x + w * 0.75, by + 3, x + w * 0.5, by - 0.5)}Q${點(x + w * 0.25, by + 3.5, x, by - 0.5)}Z`;
+      雪 += `M${點(x, ay)}L${點(x + w * 0.5, m)}q${r1(-w * 0.14)} 3 ${r1(-w * 0.28)} 0q${r1(-w * 0.14)} 3 ${r1(-w * 0.28)} 0q${r1(-w * 0.14)} 3 ${r1(-w * 0.28)} 0Z`;
+    }
+    return `<path class="樹幹" d="M${點(x - 1.8, G)}L${點(x - 0.8, G - h * 0.5)}h1.6L${點(x + 1.8, G)}Z"/><path class="松暗" d="${暗}"/><path class="松亮" d="${亮}"/>${季 === "冬" ? `<path class="雪蓋" d="${雪}"/>` : ""}`;
+  }
+  function 柳(x, h) {
+    影圓(x, h * 0.3, 3, h); const tx = x + 範(-2, 3), ty = G - h * 0.74; let 近 = "", 遠 = "";
+    for (let i = -5; i <= 5; i++) { const sx = tx + i * 3.4, sy = ty + Math.abs(i) * 1.3, len = h * (0.34 + 範(0, 0.2)), dx = i * 1.8 + 範(-2, 2), d = `M${點(sx, sy)}q${點(dx * 0.4, len * 0.5, dx, len)}`; if (i % 2) 近 += d; else 遠 += d; }
+    C.動.push(`<g class="搖柳"><path class="柳暗" d="${遠}"/><path class="柳絲" d="${近}"/><\/g>`);
+    return `<path class="樹幹" d="M${點(x - 3.5, G)}Q${點(x - 3, G - h * 0.4, tx - 1.6, ty)}h3.2Q${點(x + 3, G - h * 0.4, x + 4, G)}Z"/><path class="葉暗" d="${團(tx, ty - 2, h * 0.24, h * 0.13, 7)}"/><path class="葉中" d="${團(tx + 2, ty - 4, h * 0.16, h * 0.09, 6)}"/>`;
+  }
+  // 草叢：一撮一撮的草
+  const 草叢 = (x, n, y0) => { let t = ""; y0 = y0 == null ? G + 5 : y0; for (let i = 0; i < (n || 6); i++) { const px = x + i * 9 + 範(-2, 2), py = y0 + (i % 3) * 12 + 範(-2, 2); t += `M${點(px, py)}q${點(-1.4, -3, -3.4, -6.5)}M${點(px, py)}q${點(0.6, -3.6, 1.2, -8)}M${點(px, py)}q${點(1.6, -3, 4, -5.5)}`; } return `<path class="草簇 草大" d="${t}"/>`; };
+  const 岩 = (x, w, h) => { 影(x, w, h, 0.9); return `<path class="石材" d="M${點(x, G)}l${點(w * 0.12, -h * 0.55, w * 0.3, -h * 0.9)}l${點(w * 0.28, h * 0.12, w * 0.3, h * 0.35)}l${點(w * 0.2, h * 0.4, w * 0.1, h * 1.08)}Z"/><path class="石亮" d="M${點(x + w * 0.42, G - h)}l${點(w * 0.28, h * 0.12, w * 0.3, h * 0.35)}l-${r1(w * 0.12)} 0l-${r1(w * 0.2)} -${r1(h * 0.28)}Z"/><path class="石裂" d="M${點(x + w * 0.3, G - h * 0.3)}l${點(w * 0.1, -h * 0.25, w * 0.04, -h * 0.4)}"/>`; };
+  // 桌、箱、袋、罐、井、爐……
+  const 桌 = (x, w, h) => { h = h || 12; 影(x, w, h, 0.8); return `<rect class="木材" x="${x}" y="${G - h}" width="${w}" height="3.6"/><rect class="木亮" x="${x}" y="${G - h}" width="${w}" height="1.2"/><path class="木材" d="M${點(x + 3, G - h + 3.6)}v${h - 3.6}h2.2v-${r1(h - 3.6)}ZM${點(x + w - 5.2, G - h + 3.6)}v${h - 3.6}h2.2v-${r1(h - 3.6)}Z"/>`; };
+  const 箱 = (x, w, h, y) => { w = w || 16; h = h || 12; y = y == null ? G : y; if (y === G) 影(x, w, h, 0.8); return `<rect class="木材" x="${x}" y="${y - h}" width="${w}" height="${h}"/><rect class="木亮" x="${x}" y="${y - h}" width="${w}" height="1.4"/><path class="木紋" d="M${點(x, y - h / 2)}h${w}M${點(x + w / 2, y - h)}v${h}"/>`; };
+  const 袋堆 = (x, n, y) => { y = y == null ? G : y; let s = ""; const 列 = [[0, 0], [15, 0], [30, 0], [7, -10], [22, -10], [14, -20]]; if (y === G) 影(x, 15 * Math.min(n, 3), 20, 0.7); for (let i = 0; i < Math.min(n, 6); i++) { const [a, b] = 列[i]; s += `<path class="麻袋" d="M${點(x + a + 1, y + b)}q-2 -4 0 -8q1.5 -2.4 7 -2.4t6.6 2.4q2 4 0 8Z"/><path class="麻影" d="M${點(x + a + 3, y + b - 8.6)}q4 -1 8 0"/>`; } return s; };
+  const 罐 = (x, n) => { let t = ""; 影(x, 13 * (n || 3), 14, 0.7); for (let i = 0; i < (n || 3); i++) t += `M${點(x + i * 13 + 3, G)}q-5 -7 0 -12h1v-3h5v3h1q5 5 0 12Z`; return `<path class="陶器" d="${t}"/><path class="陶亮" d="${Array.from({ length: n || 3 }, (_, i) => `M${點(x + i * 13 + 8.4, G - 3)}q1.6 -4 .4 -8`).join("")}"/>`; };
+  const 井 = (x) => { 影(x, 20, 26); return `<path class="石材" d="M${點(x, G)}v-10q10 -4 20 0v10Z"/><rect fill="url(#${C.p}磚紋)" x="${x}" y="${G - 11}" width="20" height="11"/><path class="木材" d="M${點(x + 2, G - 10)}V${G - 27}H${x + 18}V${G - 10}"/><path class="繩" d="M${點(x + 10, G - 27)}v9"/><path class="木材" d="M${點(x + 7, G - 19)}h6l-1 4h-4Z"/>`; };
+  const 石獅 = (x) => { 影(x, 14, 22, 0.8); return `<rect class="石材" x="${x}" y="${G - 7}" width="14" height="7"/><path class="石材" d="M${點(x + 2, G - 7)}v-8q0 -4 3 -5.5q-1 -5 3 -7.5q4 1 4 6q2 2 1 5.5v9.5Z"/><circle class="石亮" cx="${x + 7.4}" cy="${G - 19}" r="3.8"/><path class="石裂" d="M${點(x + 5.6, G - 20.4)}h.01M${點(x + 9.4, G - 20.4)}h.01M${點(x + 4, G - 12)}q3 3 6 0"/>`; };
+  const 爐 = (x) => { 影(x, 22, 20, 0.8); const s = `<path class="石材" d="M${點(x, G)}l2 -17h18l2 17Z"/><rect fill="url(#${C.p}磚紋)" x="${x}" y="${G - 17}" width="22" height="17"/><path class="內物" d="M${點(x + 6, G)}v-8q5 -5 10 0v8Z"/>`; 火(x + 11, G - 1, 0.8); C.動.push(煙(x + 11, G - 18)); return s; };
+  const 砧 = (x) => { 影(x, 22, 14, 0.8); return `<path class="鐵器" d="M${點(x, G - 12)}h20l4 -3v6h-8v5h4v4h-16v-4h4v-5h-8Z"/><path class="鐵亮" d="M${點(x, G - 12)}h20l4 -3h-24Z"/><path class="木材" d="M${點(x - 4, G - 5)}l14 -9l2 3l-12 8Z"/><rect class="鐵器" x="${x + 13}" y="${G - 19}" width="9" height="4.6" rx="1"/>`; };
+  function 高爐(x, w) {
+    w = w || 44; 影(x, w, 66, 0.8); const cx = x + w / 2;
+    const s = `<path class="石材" d="M${點(x, G)}l5 -46h${w - 10}l5 46Z"/><rect fill="url(#${C.p}磚紋)" x="${x}" y="${G - 46}" width="${w}" height="46"/><path class="鐵器" d="M${點(cx - 7, G - 44)}h14l-1 -22h-12Z"/><path class="鐵亮" d="M${點(cx + 2, G - 44)}h5l-1 -22h-4Z"/><path class="內物" d="M${點(cx - 8, G)}v-14a8 8 0 0 1 16 0v14Z"/>`;
+    火(cx, G - 1, 1); C.動.push(煙(cx, G - 68)); return s;
+  }
+  const 柵 = (x, w) => { 影(x, w, 14, 0.8); let s = `<path class="木材" d="M${點(x, G - 10)}h${w}v2h-${w}ZM${點(x, G - 5)}h${w}v2h-${w}Z"/>`; for (let i = x; i <= x + w; i += 9) s += `<rect class="木材" x="${i}" y="${G - 14}" width="2.4" height="14"/>`; return s; };
+  function 尖柵(x, w) { let s = "", 繩 = ""; 影(x, w, 28, 0.6); for (let i = x; i < x + w; i += 7) { const h = 範(24, 32); s += `M${點(i, G)}V${r1(G - h)}l3 -6l3 6V${G}Z`; } return `<path class="木材" d="${s}"/><path class="木亮" d="${Array.from({ length: Math.floor(w / 7) }, (_, i) => `M${x + i * 7 + 5} ${G}V${G - 24}`).join("")}"/><path class="繩" d="M${點(x, G - 18)}h${w}M${點(x, G - 8)}h${w}"/>`; }
+  const 望樓 = (x, h) => { 影(x, 30, h + 20, 0.7); return `<path class="木材" d="M${點(x, G)}l5 ${-h}h3l-4 ${h}ZM${點(x + 30, G)}l-5 ${-h}h-3l4 ${h}Z"/><path class="木紋" d="M${點(x + 3, G - 6)}L${點(x + 27, G - h * 0.5)}M${點(x + 27, G - 6)}L${點(x + 3, G - h * 0.5)}"/><rect class="木材" x="${x + 1}" y="${G - h - 12}" width="28" height="12"/><rect class="內物" x="${x + 5}" y="${G - h - 9}" width="20" height="6"/>${頂(x + 1, G - h - 12, 28, 5, 9)}`; };
+  const 火把 = (x, h) => { 火(x, G - h, 1); return `<path class="木材" d="M${點(x - 1, G)}V${G - h}h2V${G}Z"/>`; };
+  const 牌坊 = (x, w) => { 影(x, w, 76, 0.8); let s = `<path class="朱柱" d="M${x + 4} ${G}V${G - 62}h5V${G}ZM${r1(x + w * 0.3)} ${G}V${G - 72}h5V${G}ZM${r1(x + w * 0.7)} ${G}V${G - 72}h5V${G}ZM${x + w - 9} ${G}V${G - 62}h5V${G}Z"/><rect class="朱柱" x="${x}" y="${G - 70}" width="${w}" height="6"/><rect class="朱柱" x="${x + 6}" y="${G - 56}" width="${w - 12}" height="4"/>`; return s + 頂(x + 4, G - 72, w - 8, 10, 10); };
+  const 榜 = (x, y, w, h, 紅) => { let t = `<rect class="${紅 ? "榜朱" : "榜面"}" x="${x}" y="${y}" width="${w}" height="${h}"/><path class="榜角" d="M${點(x + w, y + h)}l-7 0l7 -6Z"/>`, 字 = ""; for (let i = x + w - 8; i > x + 4; i -= 7) 字 += `M${點(i, y + 7)}v${r1(h - 15)}`; return t + `<path class="榜墨" d="${字}"/>`; };
+  const 旗 = (x, h, 靛) => { C.動.push(`<g class="旗搖"><path class="${靛 ? "布青" : "布朱"}" d="M${點(x + 1, G - h)}q8 -3 18 1q-3 3 0 6q-9 -3 -18 0Z"/><\/g>`); return `<path class="竿" d="M${點(x - 0.8, G)}V${G - h - 2}h1.6V${G}Z"/>`; };
+  const 牆旗 = (x, y, 靛) => { C.動.push(`<g class="旗搖"><path class="${靛 ? "布青" : "布朱"}" d="M${點(x + 1, y - 18)}q7 -3 14 1q-2 2.4 0 5q-7 -3 -14 0Z"/><\/g>`); return `<path class="竿" d="M${點(x - 0.8, y)}v-19h1.6v19Z"/>`; };
+  function 幌(x, 字, h) {
+    h = h || 70; const ch = 字.length * 12 + 8, y0 = G - h + 2;
+    C.動.push(`<g class="幌搖"><path class="幌布" d="M${點(x + 2.5, y0)}h13v${ch}l-6.5 -4l-6.5 4Z"/><path class="布褶" d="M${點(x + 7, y0)}v${ch - 3}M${點(x + 12, y0)}v${ch - 2}"/>${[...字].map((c, i) => `<text class="幌墨" x="${x + 9}" y="${y0 + 12 + i * 12}">${esc(c)}<\/text>`).join("")}<\/g>`);
+    return `<path class="竿" d="M${點(x - 0.8, G)}V${G - h - 2}h1.6V${G}ZM${點(x, G - h)}h18v1.6h-18Z"/>`;
+  }
+  function 攤(x, w, 色, 貨) {
+    影(x, w, 50, 0.8); const n = Math.max(3, Math.round(w / 11)), cw = (w + 10) / n, y0 = G - 47, y1 = G - 34, 布 = 色 === "靛篷" ? "布青" : "布朱";
+    let s = `<path class="竿" d="M${點(x + 2, G)}V${G - 48}h2.2V${G}ZM${點(x + w - 4.2, G)}V${G - 48}h2.2V${G}Z"/>`;
+    s += `<path class="${布}" d="M${點(x - 5, y0 + 1)}L${點(x + 6, y0 - 8)}H${r1(x + w - 6)}L${點(x + w + 5, y0 + 1)}Z"/><path class="布褶" d="M${點(x + w * 0.3, y0 - 8)}q-2 4 -4 8M${點(x + w * 0.6, y0 - 8)}q1 4 3 8"/>`;
+    let 白 = "", 全 = `M${點(x - 5, y0 + 1)}H${r1(x + w + 5)}V${y1}`; for (let i = 0; i < n; i++) { 全 += `q${r1(-cw * 0.5)} 4.5 ${r1(-cw)} 0`; if (i % 2 === 0) { const a = x + w + 5 - i * cw; 白 += `M${點(a, y0 + 1)}h${r1(-cw)}V${y1}q${r1(cw * 0.5)} 4.5 ${r1(cw)} 0Z`; } }
+    s += `<path class="${布}" d="${全}Z"/><path class="布白" d="${白}"/><rect fill="url(#${C.p}簷)" x="${x}" y="${y1 + 2}" width="${w}" height="12"/>`;
+    s += `<rect class="木材" x="${x}" y="${G - 17}" width="${w}" height="17"/><rect class="木亮" x="${x}" y="${G - 17}" width="${w}" height="2.6"/><path class="木紋" d="M${點(x + w / 3, G - 14)}V${G}M${點(x + w * 0.66, G - 14)}V${G}"/>`;
+    let 紅 = "", 黃 = "", 筐 = ""; for (let i = 0; i < Math.floor(w / 13); i++) { const cx = x + 8 + i * 13; if (貨 === "布") 筐 += `M${點(cx - 4, G - 17)}h9v-5h-9Z`; else { 筐 += `M${點(cx - 5, G - 17)}h10q-1 5 -5 5t-5 -5Z`; (i % 2 ? 紅 : 黃); (i % 2 ? (紅 += 橢(cx - 1.6, G - 19.2, 2.2, 2.2) + 橢(cx + 1.8, G - 19.6, 2, 2)) : (黃 += 橢(cx - 1.4, G - 19.2, 2.2, 2.2) + 橢(cx + 1.8, G - 19.4, 2.2, 2.2))); } }
+    s += `<path class="竹器" d="${筐}"/><path class="果紅" d="${紅}"/><path class="果黃" d="${黃}"/>`;
+    s += `<path class="繩" d="M${點(x + 12, y1 + 3)}v7M${點(x + w - 14, y1 + 3)}v8"/>${橢(x + 12, y1 + 12, 1.8, 2.6).replace(/^/, "").length ? `<path class="乾貨" d="${橢(x + 12, y1 + 12, 1.8, 2.6)}${橢(x + w - 14, y1 + 12, 1.6, 2.8)}"/>` : ""}`;
+    return s;
+  }
+  function 船(x, w, y, 篷) {
+    y = y == null ? G + 14 : y; const 身 = `<path class="船身" d="M${點(x, y - 7)}Q${點(x + w / 2, y - 4, x + w, y - 7)}Q${點(x + w / 2, y + 7, x, y - 7)}Z"/><path class="船板" d="M${點(x + 3, y - 3.4)}Q${點(x + w / 2, y + 1, x + w - 3, y - 3.4)}"/>`;
+    const 蓬 = 篷 === false ? "" : `<path class="船篷" d="M${點(x + w * 0.3, y - 6)}q${r1(w * 0.2)} -15 ${r1(w * 0.4)} 0Z"/><path class="篷骨" d="M${點(x + w * 0.4, y - 6)}q${r1(w * 0.1)} -10 0 -11.5M${點(x + w * 0.5, y - 6)}v-11.6M${點(x + w * 0.6, y - 6)}q${r1(-w * 0.1)} -10 0 -11.5"/>`;
+    C.船影.push(倒(身 + 蓬, y - 2, 0.3));
+    return 身 + 蓬 + `<path class="繩" d="M${點(x + w * 0.9, y - 6)}l5 -19"/><path class="船痕" d="M${點(x - 3, y + 2)}q${r1(w / 2 + 3)} 7 ${r1(w + 6)} 0"/>`;
+  }
+  const 棧 = (x, w, y) => { y = y == null ? G : y; let 柱 = ""; for (let i = x + 6; i < x + w; i += 20) 柱 += `M${點(i, y)}h3V${y + 26}h-3Z`; C.船影.push(`<path class="倒影" style="opacity:.3" d="${Array.from({ length: Math.floor(w / 20) }, (_, i) => `M${x + 6 + i * 20} ${y + 27}h3v10h-3Z`).join("")}"/>`); return `<path class="木深" d="${柱}"/><rect class="木材" x="${x}" y="${y - 3}" width="${w}" height="5"/><rect class="木亮" x="${x}" y="${y - 3}" width="${w}" height="1.4"/><path class="木紋" d="${Array.from({ length: Math.floor(w / 9) }, (_, i) => `M${x + 4 + i * 9} ${y - 3}v5`).join("")}"/>`; };
+  const 魚架 = (x, w) => { 影(x, w, 40, 0.7); let 魚 = ""; for (let i = x + 7; i < x + w - 4; i += 11) 魚 += `M${點(i, G - 37)}q4 8 0 17q-4 -9 0 -17Z`; return `<path class="木材" d="M${點(x, G)}V${G - 40}h2.4V${G}ZM${點(x + w - 2.4, G)}V${G - 40}h2.4V${G}Z"/><rect class="木材" x="${x - 3}" y="${G - 39}" width="${w + 6}" height="2.2"/><path class="魚乾" d="${魚}"/>`; };
+  const 網 = (x, w) => { C.動.push(`<g class="網搖"><path class="網線" d="M${點(x + 2, G - 34)}Q${點(x + w / 2, G - 8, x + w - 2, G - 28)}M${點(x + 2, G - 26)}Q${點(x + w / 2, G, x + w - 2, G - 20)}M${點(x + w * 0.3, G - 33)}v22M${點(x + w * 0.6, G - 30)}v20"/><\/g>`); return `<path class="木材" d="M${點(x, G)}V${G - 36}h2.2V${G}ZM${點(x + w - 2, G)}V${G - 30}h2.2V${G}Z"/>`; };
+  const 界石 = (x) => { 影(x, 12, 16, 0.8); return `<path class="石材" d="M${點(x, G)}v-14q6 -5 12 0v14Z"/><path class="石亮" d="M${點(x + 8, G)}v-14q2 -1.4 4 0v14Z"/><path class="石裂" d="M${點(x + 3, G - 10)}h5M${點(x + 3, G - 7)}h5M${點(x + 3, G - 4)}h4"/>`; };
+  const 木樁 = (x) => { 影(x, 6, 38, 0.8); return `<path class="木材" d="M${點(x - 3, G)}V${G - 38}q3 -3 6 0V${G}Z"/><path class="木材" d="M${點(x - 10, G - 28)}h20v3h-20ZM${點(x - 8, G - 17)}h16v3h-16Z"/><path class="木紋" d="M${點(x, G - 36)}v34"/><path class="繩" d="M${點(x - 3, G - 30)}h6M${點(x - 3, G - 8)}h6"/>`; };
+  const 石鎖 = (x) => { 影(x, 18, 10, 0.8); return `<path class="石材" d="M${點(x, G)}v-9h18v9Z"/><path class="石線" d="M${點(x + 4, G - 9)}q5 -10 10 0"/><rect class="石亮" x="${x}" y="${G - 9}" width="18" height="1.4"/>`; };
+  const 晾布 = (x, w) => { C.動.push(`<g class="幌搖">${[0.18, 0.46, 0.76].map((k, i) => `<path class="${["布朱", "布青", "布白"][i]}" d="M${點(x + w * k - 6, G - 38)}h12v${18 + i * 3}q-3 2 -6 0t-6 0Z"/>`).join("")}<\/g>`); return `<path class="木材" d="M${點(x, G)}V${G - 40}h2.2V${G}ZM${點(x + w, G)}V${G - 40}h2.2V${G}ZM${點(x, G - 40)}Q${點(x + w / 2, G - 35, x + w + 2, G - 40)}v2Q${點(x + w / 2, G - 33, x, G - 38)}Z"/>`; };
+  const 棚 = (x, w, h) => { h = h || 34; 影(x, w, h, 0.9); return `<path class="木材" d="M${點(x + 3, G)}V${G - h}h2V${G}ZM${點(x + w - 5, G)}V${G - h + 6}h2V${G}Z"/><path class="茅頂" d="M${點(x - 6, G - h + 3)}L${點(x + w * 0.3, G - h - 10)}L${點(x + w + 6, G - h + 9)}Q${點(x + w * 0.5, G - h + 3, x - 6, G - h + 3)}Z"/><path class="茅絲" d="M${點(x + 2, G - h + 1)}l-1 6M${點(x + 12, G - h - 4)}l-1 9M${點(x + 22, G - h - 2)}l-1 9M${點(x + 32, G - h + 2)}l-1 8"/>`; };
+  const 稻草人 = (x) => { 影(x, 4, 40, 0.7); return `<path class="木材" d="M${點(x - 0.8, G)}V${G - 38}h1.6V${G}ZM${點(x - 11, G - 27)}h22v1.8h-22Z"/><path class="茅頂" d="M${點(x - 12, G - 26)}l5 7h-5ZM${點(x + 12, G - 26)}l-5 7h5ZM${點(x - 4, G - 27)}h8l2 10h-12Z"/><circle class="麻袋" cx="${x}" cy="${G - 35}" r="4"/><path class="茅頂" d="M${點(x - 7, G - 38)}h14l-7 -6Z"/>`; };
+  const 鼓 = (x) => { 影(x, 20, 30, 0.8); return `<path class="木深" d="M${點(x + 1, G)}l4 -14h2l-3 14ZM${點(x + 19, G)}l-4 -14h-2l3 14Z"/><ellipse class="朱柱" cx="${x + 10}" cy="${G - 22}" rx="11" ry="10"/><path class="銅釘" d="M${點(x + 10, G - 32)}h.01M${點(x + 10, G - 12)}h.01M${點(x - 0.4, G - 22)}h.01M${點(x + 20.4, G - 22)}h.01"/><ellipse class="鼓面" cx="${x + 10}" cy="${G - 22}" rx="7.2" ry="6.6"/>`; };
+  const 櫃 = (x, w, h, 欄, 列) => { 影(x, w, h, 0.8); const cw = w / 欄, ch = (h - 4) / 列; let 屜 = "", 鈕 = "", 籤 = ""; for (let i = 0; i < 欄; i++) for (let j = 0; j < 列; j++) { const a = x + i * cw + 1.2, b = G - h + 3 + j * ch; 屜 += `M${點(a, b)}h${r1(cw - 2.4)}v${r1(ch - 2)}h${r1(-(cw - 2.4))}Z`; 鈕 += `M${點(a + (cw - 2.4) / 2, b + (ch - 2) * 0.62)}h.01`; 籤 += `M${點(a + (cw - 2.4) / 2 - 1.6, b + (ch - 2) * 0.28)}h3.2`; } return `<rect class="木深" x="${x}" y="${G - h}" width="${w}" height="${h}"/><path class="屜" d="${屜}"/><path class="籤" d="${籤}"/><path class="銅釘" d="${鈕}"/>`; };
+  const 葫蘆 = (x, y) => { C.動.push(`<g class="擺 擺1"><path class="繩" d="M${點(x, y - 8)}V${y}"/><path class="葫蘆" d="M${點(x, y)}q-3 0 -3 3t2 4q-4 2 -4 6t5.4 4t5.4 -4t-4 -6q2 -1 2 -4t-3.8 -3Z"/><\/g>`); };
+  const 帳 = (x, w, h, 帶) => { 影(x, w, h * 1.2, 0.8); return `<path class="氈" d="M${點(x, G)}V${r1(G - h * 0.5)}Q${點(x + w * 0.5, G - h * 1.3, x + w, G - h * 0.5)}V${G}Z"/><path class="${帶 ? "布朱" : "布青"}" d="M${點(x, G - h * 0.5)}Q${點(x + w * 0.5, G - h * 1.3, x + w, G - h * 0.5)}v4Q${點(x + w * 0.5, G - h * 1.3 + 4, x, G - h * 0.5 + 4)}Z"/><path class="氈暗" d="M${點(x, G)}V${r1(G - h * 0.5)}Q${點(x + w * 0.12, G - h * 0.95, x + w * 0.3, G - h * 1.05)}Q${點(x + w * 0.2, G - h * 0.6, x + w * 0.25, G)}Z"/><path class="內物" d="M${點(x + w / 2 - 7, G)}V${G - 15}q7 -8 14 0V${G}Z"/><path class="繩" d="M${點(x + w * 0.5, G - h * 0.94)}l${點(-w * 0.55, h * 0.94)}M${點(x + w * 0.5, G - h * 0.94)}l${點(w * 0.55, h * 0.94)}"/>`; };
+  const 馬 = (x, 淺) => { 影(x + 2, 32, 22, 0.8); return `<g class="${淺 ? "獸淺" : "獸身"}"><path d="M${點(x + 6, G - 20)}q0 -6 8 -6.4h10q6 0 6.6 5q2 -1 3 -6l2 -9l5 -2l1 5l-1 4l-5 3q-1 7 -2 12l-3 -4q-3 3 -8 3.4t-9 -1.4q-2 1 -2.6 4l-2 -1Z"/><path d="M${點(x + 8, G - 15)}v15h2.4v-12ZM${點(x + 13, G - 14)}v14h2.4v-12ZM${點(x + 24, G - 14)}v14h2.4v-12ZM${點(x + 29, G - 15)}v15h2.4v-12Z"/><path d="M${點(x + 5, G - 21)}q-6 3 -5 12q3 -4 5.6 -8Z"/><\/g><path class="獸亮" d="M${點(x + 14, G - 20)}q6 -3 12 -1"/>`; };
+  const 羊 = (x) => { 影(x, 18, 10, 0.8); return `<path class="獸腿" d="M${點(x + 4, G - 3)}v3M${點(x + 8, G - 3)}v3M${點(x + 12, G - 3)}v3M${點(x + 15, G - 3)}v3"/><path class="羊毛" d="${團(x + 9, G - 8, 9, 5.4, 8)}"/><path class="羊毛亮" d="${團(x + 11, G - 10, 5, 3, 6)}"/><path class="獸身" d="M${點(x + 15.4, G - 12)}q3 -2 5.4 0q1 3 -0.4 6.4q-2.6 .6 -4 -.4Z"/>`; };
+  let 燈束號 = 0;   // 光束的漸層 id 每個場景不同
+  const 燈塔 = (x) => { 影(x, 32, 100, 0.7); const s = `<path class="牆面平" d="M${點(x, G)}L${點(x + 7, G - 88)}H${x + 25}L${點(x + 32, G)}Z"/><path class="朱柱" d="M${點(x + 2.4, G - 36)}h27.2l-1.4 -14h-24.4ZM${點(x + 4.6, G - 66)}h22.8l-.8 -12h-21.2Z"/><path class="牆暗" d="M${點(x, G)}L${點(x + 7, G - 88)}h4l-6 88Z"/><rect class="燈室" x="${x + 8}" y="${G - 101}" width="16" height="13"/>`; const 束 = "燈束" + ++燈束號; C.暖.push(`<linearGradient id="${束}" x1="1" y1="0" x2="0" y2="0"><stop class="燈束內" offset="0"/><stop class="燈束中" offset=".35"/><stop class="燈束外" offset="1"/><\/linearGradient><g class="燈光束" fill="url(#${束}) none"><path d="M${點(x + 16, G - 95)}L${點(x - 170, G - 116)}V${G - 72}Z"/><path d="M${點(x + 16, G - 95)}L${點(x - 170, G - 106)}V${G - 82}Z"/><\/g>`); 暈(x + 16, G - 95, 26, 20, 1); return s + `<path class="內物" d="M${點(x + 12, G - 98)}h8v8h-8Z"/><circle class="燈核" cx="${x + 16}" cy="${G - 94}" r="3"/>` + 頂(x + 6, G - 101, 20, 4, 9); };
+  const 搖籃 = (x) => `<path class="木材" d="M${點(x, G - 18)}q22 22 44 0Z"/><path class="木亮" d="M${點(x + 3, G - 18)}h38"/><path class="木材" d="M${點(x + 4, G)}l6 -8M${點(x + 40, G)}l-6 -8"/><path class="布白" d="M${點(x + 5, G - 18)}q17 -7 34 0Z"/>`;
+  const 律色 = { 土: "#b88a4a", 水: "#5b9db0", 火: "#d0552f", 風: "#8fb58a" };
+  const 律紋 = (cx, cy, 律) => { C.動.push(`<g class="律圈" style="--律:${律色[律] || "#d0552f"}"><circle cx="${cx}" cy="${cy}" r="16"/><circle cx="${cx}" cy="${cy}" r="9"/><path d="M${cx - 16} ${cy}H${cx + 16}M${cx} ${cy - 16}V${cy + 16}"/><\/g>`); };
+
+  // ---------- 田、梯田 ----------
+  function 田(x, w) {
+    const y0 = G + 3, y1 = 182, 外 = 22, n = 8, X = (i, t) => x + w * (i / n) - 外 * (i / n * 2 - 1) * t; let 壟 = "", 禾 = "";
+    for (let i = 0; i <= n; i++) 壟 += `M${點(X(i, 0), y0)}L${點(X(i, 1), y1)}`;
+    for (const y of [G + 9, G + 17, G + 28, G + 42, G + 58]) { const t = (y - y0) / (y1 - y0), s = 0.8 + t * 1.8; for (let i = 0; i < n; i++) { const px = (X(i, t) + X(i + 1, t)) / 2 + 範(-1, 1); 禾 += `M${點(px, y)}q${點(-s * 0.5, -s * 2, -s * 1.6, -s * 3.6)}M${點(px, y)}q${點(s * 0.1, -s * 2.4, s * 0.4, -s * 4.2)}M${點(px, y)}q${點(s * 0.6, -s * 2, s * 1.7, -s * 3.4)}`; } }
+    return `<path class="田面" d="M${x - 2} ${y0}H${x + w + 2}L${點(x + w + 外, y1)}H${x - 外}Z"/><path class="田光" d="M${點(x + w * 0.2, G + 22)}h${r1(w * 0.18)}M${點(x + w * 0.55, G + 36)}h${r1(w * 0.22)}"/><path class="壟線" d="${壟}"/><path class="禾" d="${禾}"/><path class="田埂" d="M${點(x - 2, y0 - 1)}H${x + w + 2}v2.6H${x - 2}Z"/>`;
+  }
+  function 梯田(x, w, n) {
+    let s = ""; for (let i = n - 1; i >= 0; i--) {
+      const yb = G - i * 12, x1 = x + i * 16; let 茶 = ""; for (let k = x1 + 10; k < x + w - 4; k += 9) 茶 += 團(k, yb - 14.5, 5, 2.6, 5);
+      s += `<path class="田面 茶田" d="M${點(x1, yb)}H${x + w}V${yb - 13}H${x1 + 10}Q${點(x1 + 2, yb - 13, x1, yb)}Z"/><path class="茶叢" d="${茶}"/><rect class="石材" x="${x1}" y="${yb - 2.6}" width="${x + w - x1}" height="2.6"/><rect fill="url(#${C.p}簷)" x="${x1}" y="${yb - 13}" width="${x + w - x1}" height="6"/>`;
+    }
+    return s;
+  }
+  const 茶具 = (x, y) => { C.動.push(煙(x + 6, y - 14, 0.7)); return `<path class="陶器" d="M${點(x, y - 4)}q0 -7 7 -7t7 7zM${點(x + 14, y - 8)}q4 0 3 4"/><path class="陶亮" d="M${點(x + 3, y - 6)}q1 -3 4 -4"/><path class="石材" d="M${點(x + 20, y)}q.4 -4.6 4 -4.6t4 4.6ZM${點(x + 31, y)}q.4 -4.6 4 -4.6t4 4.6Z"/>`; };
+  const 說書桌 = (x) => { 影(x, 52, 20, 0.8); return `<rect class="木材" x="${x}" y="${G - 17}" width="52" height="3.6"/><path class="布朱" d="M${點(x - 2, G - 18)}h56v3q-4 5 -8 0q-4 6 -8 0q-4 6 -8 0q-4 6 -8 0q-4 6 -8 0q-4 4 -8 0q-4 4 -8 0Z"/><path class="布褶" d="M${點(x + 10, G - 15)}v8M${點(x + 28, G - 15)}v10M${點(x + 44, G - 15)}v8"/><path class="木材" d="M${點(x + 4, G - 8)}V${G}h2.2V${G - 8}ZM${點(x + 46, G - 8)}V${G}h2.2V${G - 8}Z"/><rect class="木深" x="${x + 34}" y="${G - 21}" width="8" height="4" rx="1"/><path class="竹器" d="M${點(x + 8, G - 18)}q8 -9 16 0Z"/><path class="陶器" d="M${點(x + 26, G - 18)}q.4 -4 4 -4t4 4Z"/>`; };
+  const 大窗 = (x, y, w, h) => { 窗亮(x, y, w, h); let 欞 = ""; for (let i = 1; i < 5; i++) 欞 += `M${點(x + w * i / 5, y)}v${h}M${點(x, y + h * i / 5)}h${w}`; return `<rect class="窗框" x="${x - 1.6}" y="${y - 1.6}" width="${w + 3.2}" height="${h + 3.2}"/><rect class="窗紙" x="${x}" y="${y}" width="${w}" height="${h}"/><path class="窗欞" d="${欞}"/>`; };
+  const 招牌 = (cx, y, 字) => { const w = Math.max(40, 字.length * 13 + 14); C.字.push(`<text class="匾墨字" x="${cx}" y="${y + 13}" style="font-size:11.5px">${esc(字)}<\/text>`); return `<path class="繩" d="M${點(cx - w / 2 + 6, y - 9)}V${y}M${點(cx + w / 2 - 6, y - 9)}V${y}"/><rect class="匾板" x="${r1(cx - w / 2)}" y="${y}" width="${w}" height="17" rx="1.6"/><rect class="匾框" x="${r1(cx - w / 2 + 1.6)}" y="${y + 1.6}" width="${w - 3.2}" height="13.8" rx=".8"/>`; };
 
   // ---------- 地方 ----------
-  // 家：照出生地猜一種景
   function 家型(地) {
     for (const [re, t] of [[/漁/, "漁村"], [/港/, "港"], [/茶/, "茶村"], [/沙洲|小島/, "島"], [/牧/, "牧村"], [/驛/, "驛"], [/關/, "關"], [/林場|獵/, "林"], [/燈塔/, "燈塔"], [/田莊/, "田莊"], [/市集/, "市"], [/城/, "城"], [/鎮/, "鎮"]]) if (re.test(地)) return t;
     return "村";
   }
+  const 水前 = ["枝左", "蘆右"], 屋前 = ["簷左", "草右"];
   const 家景 = {
-    村: () => 樹(54, 60) + 屋(110, 130, 54, { 門: true, 窗: [14, 98] }) + 井(268) + 柵(300, 90) + 草叢(14, 4),
-    鎮: () => 屋(4, 92, 58, { 窗: [14, 62] }) + 屋(108, 124, 62, { 門: true, 窗: [12, 96] }) + 燈籠(122, G - 58) + 屋(250, 100, 56, { 窗: [14, 70] }) + 幌(366, "茶", 56),
-    城: () => 城牆(0, 400, 104) + 屋(30, 112, 56, { 門: true, 窗: [12] }) + 燈籠(46, G - 52) + 屋(250, 120, 60, { 門: true, 窗: [96] }) + 樹(196, 50),
-    驛: () => 屋(20, 140, 60, { 門: true, 匾: "驛", 窗: [12, 112] }) + 柵(176, 70) + 馬(250) + 樹(350, 56),
-    漁村: () => 水面(250, 400) + 船(290, 76) + 屋(20, 110, 50, { 門: true, 窗: [84] }) + 魚架(150, 46) + 網(206, 30),
-    港: () => 水面(220, 400) + 棧(220, 96) + 船(318, 72) + 箱(156) + 箱(174, 18, 14) + 屋(8, 120, 62, { 門: true, 窗: [92] }) + 燈籠(20, G - 58),
-    茶村: () => 梯田(170, 230, 4) + 屋(10, 112, 50, { 門: true, 窗: [84] }) + 樹(146, 48),
-    島: () => 水面(0, 70) + 水面(330, 400) + 船(4, 60) + 屋(110, 110, 48, { 門: true, 窗: [82] }) + 樹(262, 54) + 岩(290, 34, 16),
-    牧村: () => 帳(20, 84, 48, "朱帶") + 柵(130, 120) + 羊(150) + 羊(186) + 馬(212) + 帳(290, 72, 40) + 草叢(360, 4),
-    關: () => 城牆(0, 400, 96, 310) + 牆旗(40, G - 101) + 牆旗(220, G - 101, "靛旗") + 屋(60, 104, 46, { 門: true, 窗: [10] }),
-    林: () => 樹(20, 76, true) + 樹(58, 88, true) + 屋(100, 116, 50, { 門: true, 窗: [88] }) + [0, 1, 2].map((i) => `<rect class="木" x="${240 + i * 4}" y="${G - 8 - i * 8}" width="${50 - i * 8}" height="8" rx="4"/>`).join("") + 樹(318, 80, true) + 樹(360, 96, true),
-    燈塔: () => 水面(250, 400) + 燈塔(330) + 屋(30, 120, 54, { 門: true, 窗: [14] }) + 岩(240, 40, 20) + 網(170, 36),
-    田莊: () => 田(170, 230) + 屋(10, 132, 56, { 門: true, 窗: [100] }) + 樹(166, 52) + 柵(176, 80),
-    市: () => 屋(10, 110, 56, { 門: true, 窗: [84] }) + 攤(170, 76, "朱篷") + 袋堆(178, 3, G - 16) + 攤(276, 80, "靛篷") + 幌(372, "市", 56),
+    村: () => { C.前 = ["枝左", "草右"]; return 樹(54, 62) + 屋(110, 130, 54, { 門: true, 窗: [14, 98], 煙: 104 }) + 井(268) + 柵(300, 90) + 草叢(14, 4); },
+    鎮: () => { C.前 = 屋前; return 屋(4, 92, 58, { 窗: [14, 62] }) + 屋(108, 124, 62, { 門: true, 窗: [12, 96], 煙: 20 }) + 燈籠(122, G - 56) + 屋(250, 100, 56, { 窗: [14, 70] }) + 幌(366, "茶", 56); },
+    城: () => { C.前 = 屋前; return 城牆(0, 400, 104) + 屋(30, 112, 56, { 門: true, 窗: [12] }) + 燈籠(46, G - 50) + 屋(250, 120, 60, { 門: true, 窗: [96] }) + 樹(196, 50); },
+    驛: () => { C.前 = 屋前; return 屋(20, 140, 60, { 門: true, 匾: "驛", 窗: [12, 112] }) + 柵(176, 70) + 馬(250) + 旗(330, 70, true) + 樹(366, 56); },
+    漁村: () => { C.前 = 水前; return 水(250, 400) + 船(290, 76) + 屋(20, 110, 50, { 門: true, 窗: [84], 煙: 90 }) + 魚架(150, 46) + 網(206, 30); },
+    港: () => { C.前 = 水前; return 水(220, 400) + 棧(220, 96) + 船(318, 72) + 箱(156) + 箱(174, 18, 14) + 屋(8, 120, 62, { 門: true, 窗: [92] }) + 燈籠(20, G - 56); },
+    茶村: () => { C.前 = ["枝左", "草右"]; return 梯田(170, 230, 4) + 屋(10, 112, 50, { 門: true, 窗: [84], 煙: 20 }) + 樹(146, 50); },
+    島: () => { C.前 = 水前; return 水(0, 70) + 水(330, 400) + 船(4, 60) + 屋(110, 110, 48, { 門: true, 窗: [82] }) + 樹(262, 56) + 岩(290, 34, 16); },
+    牧村: () => { C.前 = ["枝左", "草右"]; return 帳(20, 84, 48, 1) + 柵(130, 120) + 羊(150) + 羊(186) + 馬(212) + 帳(290, 72, 40) + 草叢(360, 4); },
+    關: () => { C.前 = ["石左", "草右"]; return 城牆(0, 400, 96, 310) + 牆旗(40, G - 96) + 牆旗(220, G - 96, true) + 屋(60, 104, 46, { 門: true, 窗: [10] }); },
+    林: () => { C.前 = ["枝左", "草右"]; let 木 = ""; for (let i = 0; i < 3; i++) 木 += `<rect class="木材" x="${240 + i * 4}" y="${G - 8 - i * 8}" width="${50 - i * 8}" height="8" rx="4"/><ellipse class="木心" cx="${240 + i * 4 + 4}" cy="${G - 4 - i * 8}" rx="2" ry="3.6"/>`; return 樹(20, 78, "松") + 樹(58, 90, "松") + 屋(100, 116, 50, { 門: true, 窗: [88], 煙: 90 }) + 木 + 樹(318, 82, "松") + 樹(360, 98, "松"); },
+    燈塔: () => { C.前 = 水前; return 水(250, 400) + 燈塔(330) + 屋(30, 120, 54, { 門: true, 窗: [14] }) + 岩(240, 40, 20) + 網(170, 36); },
+    田莊: () => { C.前 = ["枝左", "草右"]; return 田(170, 230) + 屋(10, 132, 56, { 門: true, 窗: [100], 煙: 110 }) + 樹(166, 54) + 柵(176, 80); },
+    市: () => { C.前 = 屋前; return 屋(10, 110, 56, { 門: true, 窗: [84] }) + 攤(170, 76, "朱篷") + 攤(276, 80, "靛篷") + 幌(372, "市", 56); },
   };
   const 地方景 = {
-    學舍: () => 圍牆(0, 104) + 樹(50, 58, true) + 屋(116, 176, 64, { 柱: 4, 門: true, 匾: "學舍", 簷: 12, 脊: 18 }) + 階(194, 20, 2) + 圍牆(304, 96) + 樹(360, 50, true),
-    講古: () => 柳(60, 70) + 桌(250, 46) + `<rect class="木" x="262" y="${G - 22}" width="20" height="4"/>` + 幌(318, "說書", 66) + 樹(372, 50),
-    窗下: () => 樹(44, 62) + 桌(176, 50, 16) + `<rect class="紙片" x="186" y="${G - 21}" width="16" height="5" rx="1"/>` + 屋(230, 160, 74, { 門: true, 窗: [14, 128] }) + 燈籠(244, G - 70),
-    空地: () => 樹(40, 62) + 木樁(250) + 石鎖(282) + 石鎖(306) + 柵(330, 70) + 草叢(10, 5),
-    作坊: () => 屋(4, 124, 76, { 開: true, 柱: 2, 匾: "作坊", 簷: 10 }) + 爐(30) + 砧(196) + 箱(236) + 箱(254, 16, 22) + 晾布(318, 60),
-    術坊: () => 屋(4, 124, 74, { 開: true, 匾: "術工坊" }) + 高爐(240, 46) + 罐(306, 3) + 律紋(66, G - 34),
-    術學舍: () => 圍牆(0, 400, 40) + 牌坊(110, 196) + 匾(208, G - 70, "術工學舍") + 石獅(90) + 石獅(312) + 高爐(350, 40),
-    榜牆: () => 圍牆(30, 340, 76) + 榜(70, G - 70, 120, 44) + 榜(210, G - 70, 120, 44) + `<rect class="榜紙 紅" x="70" y="${G - 70}" width="120" height="10"/><rect class="榜紙 紅" x="210" y="${G - 70}" width="120" height="10"/>` + 石獅(10) + 石獅(376),
-    田: () => 田(0, 400) + 棚(330, 58, 30) + 樹(20, 54) + 界石(260),
-    海邊: () => 水面(190, 400) + 船(240, 96) + 魚架(30, 48) + 網(100, 40),
-    草場: () => 草叢(0, 10) + 羊(60) + 羊(100) + 馬(230) + 羊(300) + 帳(336, 60, 40) + 草叢(180, 6),
-    市集: () => 攤(10, 76, "朱篷") + 袋堆(18, 3, G - 16) + 幌(96, "市") + 攤(236, 80, "靛篷") + 袋堆(244, 2, G - 16) + 攤(330, 64, "朱篷"),
-    衙門: () => 屋(80, 250, 82, { 柱: 4, 門: true, 匾: "衙門", 簷: 14, 脊: 22 }) + 階(193, 24, 2) + 石獅(54) + 石獅(334) + 旗(30, 78) + 旗(378, 78, "靛旗"),
-    醫館: () => 屋(4, 130, 80, { 開: true, 柱: 2, 匾: "醫館", 簷: 12 }) + 櫃(22, 92, 56, 6, 4) + 爐(196) + 晾布(310, 70),
-    茶館: () => 屋(4, 130, 70, { 開: true, 柱: 2, 匾: "茶館" }) + 桌(180, 46) + 桌(290, 46) + 幌(372, "茶", 58) + 燈籠(30, G - 64) + 燈籠(116, G - 64),
-    鋪子: (o) => 屋(70, 260, 78, { 柱: 3, 簷: 12, 窗: [26, 218] }) + `<rect class="木" x="96" y="${G - 22}" width="208" height="22"/><rect class="木" x="92" y="${G - 25}" width="216" height="4"/>` + 招牌(200, G - 76, o.店 || "鋪") + 燈籠(86, G - 64) + 燈籠(314, G - 64) + 袋堆(250, 3, G - 25),
-    大路: () => 路() + 樹(30, 60) + 界石(110) + 岩(300, 50, 26) + 樹(370, 50, true),
-    柵門: () => 樹(318, 70, true) + 樹(350, 84, true) + 樹(384, 64, true) + 獸(334, G + 4) + 尖柵(0, 120) + 望樓(64, 62) + 火把(132, 46) + 尖柵(206, 96) + 火把(204, 46),
-    碼頭: () => 水面(0, 170) + 船(10, 92) + 棧(110, 70) + 袋堆(196, 6) + 箱(256) + 箱(274, 18, 14) + 幌(320, "渡口"),
+    學舍: () => { C.前 = ["枝左", "草右"]; return 圍牆(0, 104) + 樹(50, 60, "松") + 屋(116, 176, 64, { 柱: 4, 門: true, 匾: "學舍", 簷: 12, 脊: 18 }) + 階(194, 20, 2) + 燈籠(128, G - 52) + 燈籠(282, G - 52) + 圍牆(304, 96) + 樹(360, 52, "松") + `<rect class="石材" x="130" y="${G - 4}" width="10" height="4"/>`; },
+    講古: () => { C.前 = ["枝左", "草右"]; return 柳(60, 72) + 說書桌(246) + 幌(318, "說書", 66) + 樹(372, 52) + `<rect class="木材" x="236" y="${G - 8}" width="8" height="8" rx="1"/>`; },
+    窗下: () => { C.前 = ["枝左", "草右"]; const 燈 = (火(190, G - 18, 0.55), ""); return 樹(44, 64) + 屋(230, 160, 74, { 門: true, 窗: [14, 128], 煙: 140 }) + 大窗(266, G - 56, 24, 18) + 桌(176, 50, 16) + `<rect class="書面" x="186" y="${G - 20}" width="14" height="4" rx="1"/><path class="木材" d="M${點(189, G - 16)}h4v-3h-4Z"/>` + 燈籠(244, G - 66); },
+    空地: () => { C.前 = ["枝左", "草右"]; return 樹(40, 64) + 木樁(250) + 石鎖(282) + 石鎖(306) + 柵(330, 70) + 草叢(10, 5); },
+    作坊: () => { C.前 = 屋前; return 屋(4, 124, 76, { 開: true, 柱: 2, 匾: "作坊", 簷: 10, 煙: 100 }) + 爐(30) + 砧(196) + 箱(236) + 箱(254, 16, 22) + 晾布(318, 60); },
+    術坊: () => { C.前 = 屋前; 律紋(66, G - 34, null); return 屋(4, 124, 74, { 開: true, 匾: "術工坊" }) + 高爐(240, 46) + 罐(306, 3); },
+    術學舍: () => { C.前 = ["枝左", "草右"]; return 圍牆(0, 400, 40) + 牌坊(110, 196) + 匾(208, G - 64, "術工學舍", true) + 石獅(90) + 石獅(312) + 高爐(350, 40); },
+    榜牆: () => { C.前 = 屋前; return 圍牆(30, 340, 76) + 榜(70, G - 70, 120, 44) + 榜(210, G - 70, 120, 44) + `<rect class="榜朱" x="70" y="${G - 70}" width="120" height="10"/><rect class="榜朱" x="210" y="${G - 70}" width="120" height="10"/>` + 石獅(10) + 石獅(376) + 燈籠(40, G - 80) + 燈籠(360, G - 80); },
+    田: () => { C.前 = ["枝左", "草右"]; return 田(0, 400) + 棚(330, 58, 30) + 樹(20, 56) + 界石(260) + 稻草人(206); },
+    海邊: () => { C.前 = 水前; return 水(190, 400) + 船(240, 96, G + 16) + 魚架(30, 48) + 網(100, 40) + `<path class="貝" d="M150 ${G + 14}q3 -4 6 0ZM20 ${G + 20}q3 -4 6 0Z"/>`; },
+    草場: () => { C.前 = ["枝左", "草右"]; return 草叢(0, 10) + 羊(60) + 羊(100) + 馬(230) + 羊(300) + 帳(336, 60, 40) + 草叢(180, 6); },
+    市集: () => { C.前 = 屋前; return 攤(10, 76, "朱篷") + 幌(96, "市") + 攤(236, 80, "靛篷") + 攤(330, 64, "朱篷", "布") + 燈籠(124, G - 70) + 燈籠(220, G - 70); },
+    衙門: () => { C.前 = 屋前; return 屋(80, 250, 82, { 柱: 4, 門: true, 匾: "衙門", 簷: 14, 脊: 22 }) + 階(193, 24, 2) + 石獅(54) + 石獅(334) + 旗(30, 78) + 旗(378, 78, true) + 鼓(108) + 燈籠(100, G - 56) + 燈籠(300, G - 56); },
+    醫館: () => { C.前 = 屋前; 葫蘆(140, G - 66); return 屋(4, 130, 80, { 開: true, 柱: 2, 匾: "醫館", 簷: 12 }) + 櫃(22, 92, 56, 6, 4) + 爐(196) + 晾布(310, 70); },
+    茶館: () => { C.前 = 屋前; return 屋(4, 130, 70, { 開: true, 柱: 2, 匾: "茶館" }) + 桌(180, 46) + 茶具(190, G - 12) + 桌(290, 46) + 茶具(300, G - 12) + 幌(372, "茶", 58) + 燈籠(30, G - 62) + 燈籠(116, G - 62); },
+    鋪子: (o) => { C.前 = 屋前; return 屋(70, 260, 78, { 柱: 3, 簷: 12, 窗: [26, 218] }) + `<rect class="木材" x="96" y="${G - 22}" width="208" height="22"/><rect class="木亮" x="92" y="${G - 25}" width="216" height="4"/>` + 招牌(200, G - 76, o.店 || "鋪") + 燈籠(86, G - 62) + 燈籠(314, G - 62) + 袋堆(250, 3, G - 25) + 箱(108, 18, 12, G - 22) + `<path class="算盤" d="M${點(160, G - 28)}h14v6h-14ZM${點(162, G - 25)}h10"/>`; },
+    大路: () => { C.前 = ["枝左", "石右"]; return 路面() + 樹(30, 62) + 界石(110) + 岩(300, 50, 26) + 樹(370, 52, "松"); },
+    柵門: () => { C.前 = ["枝左", "草右"]; const s = 樹(318, 72, "松") + 樹(350, 86, "松") + 樹(384, 66, "松"); C.獸 = true; return s + 獸(334, G + 4) + 尖柵(0, 120) + 望樓(64, 62) + 火把(132, 46) + 尖柵(206, 96) + 火把(204, 46) + `<path class="木材" d="M${點(124, G)}V${G - 38}h5V${G}ZM${點(208, G)}V${G - 38}h5V${G}Z"/>`; },
+    碼頭: () => { C.前 = 水前; return 水(0, 170) + 船(10, 92) + 棧(110, 70) + 袋堆(196, 6) + 箱(256) + 箱(274, 18, 14) + 幌(320, "渡口") + `<path class="木深" d="M${點(176, G - 1)}v-9h4v9Z"/><path class="繩" d="M${點(178, G - 8)}q-20 14 -52 6"/>`; },
   };
+  const 獸 = (x, y) => `<g transform="translate(${x} ${y})"><path class="獸暗" d="M0 0q2 -9 11 -10q9 -3 17 -1l5 -6l2 4l5 2l-3 4q-1 3 -5 4l-1 9h-3l-1 -7q-6 1 -12 0l-2 7h-3l0 -8q-5 -1 -6 4Z"/><path class="獸眼" d="M34.4 -11.4h.01M37 -11.8h.01"/><\/g>`;
+  // 前景：大而虛的一角（枝、簷、蘆草、石），不遮人（人在中間，這些只壓上角和下角）
+  function 前枝(季) {
+    const 點在 = (t) => 曲([-10, 58], [28, 54], [70, 72], t); let 葉 = "", 亮 = "", 花 = "", 細 = "", 雪 = "";
+    const 多 = 季 === "冬" ? 0 : 季 === "秋" ? 5 : 季 === "春" ? 6 : 9;
+    for (let i = 0; i < 多; i++) { const [x, y] = 點在(0.2 + 0.8 * i / 多), r = 範(6, 12) * (季 === "秋" ? 0.8 : 1), yy = y + 範(3, 12); 葉 += 團(x, yy, r, r * 0.7, 7); 亮 += 團(x + 2, yy - 2, r * 0.55, r * 0.4, 6); if (季 === "春" && i % 2 === 0) 花 += 團(x - 1, yy - 1, r * 0.8, r * 0.55, 6); }
+    if (季 === "冬") for (let i = 0; i < 7; i++) { const [x, y] = 點在(0.15 + i * 0.12); 細 += `M${點(x, y + 1)}q${點(範(-2, 4), 範(4, 9), 範(-1, 6), 範(9, 16))}`; 雪 += `M${點(x - 3, y - 1.4)}h7`; }
+    return `<path class="前枝" d="M-10 55Q30 48 74 72Q34 60 -10 62Z"/>` + (季 === "冬" ? `<path class="前枝絲" d="${細}"/><path class="前雪" d="${雪}"/>` : `<path class="前葉" d="${葉}"/><path class="前葉亮" d="${亮}"/>${花 ? `<path class="前花" d="${花}"/>` : ""}`);
+  }
+  const 前簷 = () => `<path fill="url(#${C.p}前瓦)" d="M-8 30H84Q74 38 62 43Q30 47 -8 58Z"/><path fill="url(#${C.p}前瓦紋)" d="M-8 30H84Q74 38 62 43Q30 47 -8 58Z"/><path class="瓦邊" d="M84 30Q74 38 62 43Q30 47 -8 58"/><path class="木深" d="M20 48l1 -9h3l-.4 9ZM44 45l1 -9h3l-.4 9Z"/>`;
+  function 前蘆(季, 穗) {
+    let 草 = "", 頭 = ""; const n = 穗 ? 9 : 7;
+    for (let i = 0; i < n; i++) { const x = 範(356, 408), h = 範(22, 36) * (穗 ? 1 : 0.7), dx = 範(-9, 5); 草 += `M${點(x, 184)}Q${點(x + dx * 0.3, 184 - h * 0.6, x + dx, 184 - h)}Q${點(x + dx * 0.5, 184 - h * 0.5, x + 2.6, 184)}Z`; if (穗 && i % 3 === 0) 頭 += 橢(x + dx, 184 - h - 3, 1.5, 4.6); }
+    return `<path class="前草" d="${草}"/>` + (頭 ? `<path class="前穗" d="${頭}"/>` : "");
+  }
+  const 前石 = () => `<path class="前石" d="${團(10, 182, 38, 15, 8)}"/><path class="前石亮" d="${團(18, 176, 18, 6, 6)}"/>`;
+  function 前景() {
+    const 季 = C.季; let s = "";
+    for (const t of C.前 || []) s += t === "枝左" ? 前枝(季) : t === "簷左" ? 前簷() : t === "蘆右" ? 前蘆(季, 1) : t === "草右" ? 前蘆(季, 0) : t === "石左" ? 前石() : t === "石右" ? `<g transform="matrix(-1 0 0 1 400 0)">${前石()}<\/g>` : "";
+    return s;
+  }
+  function 粒子() {
+    const 季 = C.季; let s = "";
+    if (季 === "春") for (let i = 0; i < 9; i++) s += `<path class="粒 瓣" d="M${點(範(0, 400), 範(34, 90))}q1.6 -2.4 3.4 0q-1.6 2.2 -3.4 0Z"/>`;
+    if (季 === "夏") for (let i = 0; i < 7; i++) { const x = 範(20, 380), y = 範(86, 134); s += `<circle class="粒 螢暈" cx="${r1(x)}" cy="${r1(y)}" r="4"/><circle class="粒 螢" cx="${r1(x)}" cy="${r1(y)}" r="1.1"/>`; }
+    if (季 === "秋") for (let i = 0; i < 8; i++) s += `<path class="粒 落葉片" d="M${點(範(0, 400), 範(34, 90))}q3 -4 6.4 0q-3 4 -6.4 0Z"/>`;
+    if (季 === "冬") for (let i = 0; i < 16; i++) s += `<circle class="粒 雪粒" cx="${r1(範(0, 400))}" cy="${r1(範(34, 100))}" r="${r1(0.8 + (i % 3) * 0.45)}"/>`;
+    return s;
+  }
 
-  const 飄 = {
-    春: Array.from({ length: 10 }, (_, i) => `<circle class="花瓣 飄${i % 4}" cx="${(i * 67 + 30) % 400}" cy="${(i * 41) % 110}" r="1.7"/>`).join(""),
-    夏: Array.from({ length: 7 }, (_, i) => `<circle class="螢 飄${i % 4}" cx="${(i * 59 + 40) % 400}" cy="${70 + (i * 23) % 60}" r="1.4"/>`).join(""),
-    秋: Array.from({ length: 7 }, (_, i) => `<path class="落葉 飄${i % 4}" d="M${(i * 83 + 20) % 400} ${(i * 29) % 90} q3 -3 6 0 q-3 3 -6 0 Z"/>`).join(""),
-    冬: Array.from({ length: 14 }, (_, i) => `<circle class="雪 飄${i % 4}" cx="${(i * 71) % 400}" cy="${(i * 37) % 120}" r="${1 + (i % 3) * 0.4}"/>`).join(""),
-  };
+  // ---------- 景圖：天、景、動（會動的和字）、前、粒，各一層 SVG，濾鏡只在靜態那層 ----------
+  const 景緩 = {}, 偶緩 = {};
+  const 屬 = 'viewBox="0 30 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"';
   function 景圖(o) {
-    const 中 = o.地方 === "家" ? (家景[家型(o.地 || "")] || 家景.村)() : (地方景[o.地方] || 家景.村)(o);
-    return `<svg class="景圖" viewBox="0 30 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-      <defs><linearGradient id="天漸" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--天a)"/><stop offset="0.8" style="stop-color:var(--天b)"/><\/linearGradient><\/defs>
-      <rect y="0" width="400" height="200" fill="url(#天漸)"/><circle class="日" cx="338" cy="44" r="11"/>
-      ${(遠景[o.洲] || 遠景.中原洲)()}
-      <rect class="地" x="0" y="${G}" width="400" height="${200 - G}"/><path class="地紋" d="M0 ${G + 22} H400 M0 ${G + 40} H400"/>
-      ${中}${飄[o.季] || ""}<\/svg>`;
+    const 季 = ["春", "夏", "秋", "冬"].includes(o.季) ? o.季 : "春", 洲 = 遠景[o.洲] ? o.洲 : "中原洲", 方 = o.地方 || "家";
+    const 鍵 = [方, 洲, 方 === "家" ? o.地 : "", 季, 方 === "鋪子" ? o.店 : ""].join("|");
+    if (景緩[鍵]) return 景緩[鍵];
+    const 種 = 雜(方 + 洲 + (o.地 || ""));
+    R = 亂數(種);
+    C = { p: "q" + (雜(鍵) % 46656).toString(36), 種, 季, 影長: { 春: 0.55, 夏: 0.3, 秋: 1, 冬: 0.8 }[季], 影: [], 暖: [], 動: [], 字: [], 船影: [], 水域: [], 前: ["枝左", "草右"], 日: null };
+    const p = C.p, 天s = 天(), 遠 = 遠景[洲]();
+    const 中 = (方 === "家" ? (家景[家型(o.地 || "")] || 家景.村) : (地方景[方] || 家景.村))(o), 地 = 地面(o);
+    let 斑 = ""; for (let i = 0; i < 9; i++) 斑 += 團(範(10, 390), 範(G + 4, 172), 範(5, 12), 範(1.6, 3.4), 6);
+    const 景 = `<svg class="景圖 景層" ${屬}>${定義("景")}<g filter="url(#${p}墨)">${遠}<\/g>${地}<path class="影塊" d="${C.影.join("")}"/>${中}${C.船影.join("")}<path class="光斑" d="${斑}"/><rect fill="url(#${p}罩)" x="-8" y="30" width="416" height="152"/>${C.暖.join("")}<\/svg>`;
+    const 後 = `<svg class="景圖 天圖" ${屬}>${定義("天")}${天s}<\/svg>${景}<svg class="景圖 動圖" ${屬}>${C.動.join("")}${C.字.join("")}<\/svg>`;
+    const 前 = `<svg class="景圖 前圖" ${屬}>${定義("前")}<g filter="url(#${p}虛)" class="前組">${前景()}<\/g><\/svg><svg class="景圖 粒圖" ${屬}>${粒子()}<\/svg>`;
+    const 補 = (t) => t.replace(/fill="url\((#[^)]+)\)"/g, 'fill="url($1) none"');
+    const 結果 = { 後: 補(後), 前: 補(前) }; if (Object.keys(景緩).length > 80) for (const k in 景緩) delete 景緩[k];
+    return (景緩[鍵] = 結果);
   }
 
   // ---------- 紙偶 ----------
-  // o：{ 性, 齡, 衣, 頭, 持, 名 }。小孩頭小身短，老了頭髮白、七十以後拄杖。
-  function 偶(o) {
-    const 女 = o.性 === "女", 老 = o.齡 >= 58, 小 = o.齡 < 13;
-    const 髮 = 老 ? "髮 白" : "髮";
-    const 頭 = o.頭 || (小 ? (女 ? "丫" : "總") : 女 ? "鬟" : "髻");
-    const 頭飾 = {
-      丫: `<circle class="${髮}" cx="15.5" cy="9" r="3.4"/><circle class="${髮}" cx="28.5" cy="9" r="3.4"/><path class="${髮}" d="M14 15 a8 8.6 0 0 1 16 0 q-3 -4 -8 -4 q-5 0 -8 4 Z"/>`,
-      總: `<path class="${髮}" d="M14 15 a8 8.6 0 0 1 16 0 q-3 -4 -8 -4 q-5 0 -8 4 Z"/><circle class="${髮}" cx="22" cy="5.4" r="2.6"/>`,
-      鬟: `<path class="${髮}" d="M13.2 16 a8.8 9.4 0 0 1 17.6 0 q-2 -6 -8.8 -6 q-6.8 0 -8.8 6 Z"/><circle class="${髮}" cx="22" cy="4" r="3.8"/><path class="朱線" d="M26 3.6 h5.5"/>`,
-      髻: `<path class="${髮}" d="M13.2 15 a8.8 9.4 0 0 1 17.6 0 q-3 -4.6 -8.8 -4.6 q-5.8 0 -8.8 4.6 Z"/><circle class="${髮}" cx="22" cy="4" r="2.7"/>`,
-      巾: `<rect class="${髮}" x="14.5" y="3.5" width="15" height="8.5" rx="1.5"/><path class="髮線" d="M28 11 q4 5 3 11"/>`,
-      帽: `<path class="${髮}" d="M13.5 13 a8.5 9 0 0 1 17 0 Z"/><circle class="朱點" cx="22" cy="3.6" r="1.5"/>`,
-      冠: `<path class="${髮}" d="M15 12 L17 0.5 H27 L29 12 Z"/>`,
-      紗: `<rect class="髮" x="15" y="4.5" width="14" height="7.5" rx="2"/><path class="髮線" d="M15 9 H4.5 M29 9 H39.5"/>`,
-      笠: `<path class="笠" d="M5 15 L22 3 L39 15 Z"/>`,
-    }[頭] || "";
-    const 鬚 = 老 && !女 ? `<path class="髮 白" d="M18 21.5 q4 7.5 8 0 q-4 2 -8 0 Z"/>` : "";
-    const 持們 = {
-      卷: `<rect class="紙片" x="30.5" y="39" width="9" height="5" rx="2"/>`,
-      書: `<path class="紙片" d="M13 34 q4.5 -2 9 0 v9 q-4.5 -2 -9 0 Z M31 34 q-4.5 -2 -9 0 v9 q4.5 -2 9 0 Z"/>`,
-      算: `<rect class="木" x="29.5" y="38.5" width="11" height="7" rx="1"/><path class="格" d="M31.5 41 h7 M31.5 43.6 h7"/>`,
-      杖: `<path class="木線 粗" d="M37 66 V31 q0 -4 -4 -4"/>`,
-      篙: `<path class="木線" d="M38 66 L34 3"/>`,
-      槍: `<path class="木線" d="M38 66 V7"/><path class="鐵" d="M36 9 L38 1.5 L40 9 Z"/>`,
-      刀: `<path class="鐵" d="M35 46 L45 28 l1.8 1 L37.6 47 Z"/><path class="木線 粗" d="M34 49 l2.4 -3.6"/>`,
-      錘: `<path class="木線 粗" d="M35 46 L40 31"/><rect class="鐵" x="35.4" y="26" width="10" height="6" rx="1" transform="rotate(18 40.4 29)"/>`,
-      鋤: `<path class="木線 粗" d="M37 62 L32 20"/><path class="鐵" d="M30 19 l10 2 l-1 3.6 l-9 -1.8 Z"/>`,
-      筆: `<path class="木線" d="M34 45 L41 35"/><path class="暗" d="M34 45 l-1.6 2.8 l2.8 -1.4 Z"/>`,
-      碗: `<path class="石" d="M27 40 h12 q-0.6 5.4 -6 5.4 q-5.4 0 -6 -5.4 Z"/>`,
-      杯: `<path class="石" d="M31 39 h7 l-1 6 h-5 Z"/>`,
-      擔: `<path class="木線 粗" d="M-8 25 Q22 21 52 25"/><path class="木線" d="M-5 25 l-2.4 14 M-5 25 l2.4 14 M49 25 l-2.4 14 M49 25 l2.4 14"/><path class="袋" d="M-10 39 h10 l-1.4 8 h-7.2 Z M44 39 h10 l-1.4 8 h-7.2 Z"/>`,
-      光: `<circle class="律光" cx="22" cy="38" r="5"/>`,
-    };
-    const 持 = 持們[o.持 || (o.齡 >= 70 ? "杖" : "")] || "";
-    const 我 = o.我 ? " 我偶" : "";
-    return `<svg class="偶${小 ? " 小" : ""}${o.齡 < 6 ? " 幼" : ""}${我}" viewBox="0 0 44 68" aria-hidden="true" focusable="false" style="--衣:${o.衣 || "var(--我衣)"}${o.律 ? `;--律:${律色[o.律]}` : ""}">
-      <ellipse class="影" cx="22" cy="65" rx="13" ry="2.6"/>
-      <g class="身"><path class="衣" d="M14 26 Q22 22 30 26 L35 62 Q22 66 9 62 Z"/>
-        <path class="袖" d="M14 27 L7 44 L11 46 L16 34 Z M30 27 L37 44 L33 46 L28 34 Z"/>
-        <path class="帶" d="M12.6 41 Q22 44 31.4 41 L31.8 44.4 Q22 47.4 12.2 44.4 Z"/>
-        <path class="襟" d="M19 25 L22 33 L25 25"/>
-        <circle class="臉" cx="22" cy="16" r="8"/>${頭飾}${鬚}
-        <circle class="眼" cx="19" cy="16.6" r="0.9"/><circle class="眼" cx="25" cy="16.6" r="0.9"/><g class="持">${持}<\/g><\/g><\/svg>`;
+  // 人頭：臉、髮、帽。臺上的紙偶和名單上的人像共用這一個，所以是同一個人。髮型由（衣色＋性別）算出來，年紀決定白髮、鬍鬚、童髮。
+  const 圓 = (cx, cy, r) => 橢(cx, cy, r, r);
+  function 人頭(o) {
+    const 女 = o.性 === "女", 老 = o.齡 >= 58, 小 = o.齡 < 13, 幼 = o.齡 < 6, 病 = !!o.病, k = 雜(String(o.種 != null ? o.種 : o.衣 || "") + (o.性 || ""));
+    const 髮 = 老 ? "髮白" : "髮黑", 帽d = "M14.6 14.2C13.8 6.4 17.4 3.8 22 3.8C26.6 3.8 30.2 6.4 29.4 14.2C28 10.6 25.4 8.8 22 8.8C18.6 8.8 16 10.6 14.6 14.2Z";
+    const 頭 = o.頭 || (幼 ? "嬰" : 小 ? (女 ? ["丫", "總"][k % 2] : ["總", "瓜"][k % 2]) : 女 ? ["鬟", "髻女", "垂"][k % 3] : ["髻", "巾", "束"][k % 3]);
+    const 款 = {
+      髻: { 前: [[帽d, 髮], [圓(22, 3.4, 2.7), 髮]], 飾: `<path class="簪" d="M18.4 4.8L25.8 2.4"/>` },
+      巾: { 前: [["M14.4 13.4C13.8 5.6 17.6 2.6 22 2.6C26.4 2.6 30.2 5.6 29.6 13.4Q22 9 14.4 13.4Z", "巾色"], ["M28.4 7q6 1.4 6.4 9q-3.4 -3.4 -6 -4Z", "巾色"]], 飾: `<path class="巾線" d="M14.6 11.2Q22 7.4 29.4 11.2"/>` },
+      束: { 前: [[帽d, 髮], ["M27.4 5.6q7.4 1 6.6 10q-3 -5 -6.4 -5.2Z", 髮]], 飾: `<path class="簪" d="M27.6 7.6l3.6 .6" style="stroke:var(--朱)"/>` },
+      鬟: { 前: [[帽d, 髮], [圓(15.6, 6.4, 3.4), 髮], [圓(28.4, 6.4, 3.4), 髮]], 飾: `<path class="朱細" d="M12.4 8.6l-1.6 3M31.6 8.6l1.6 3"/><path class="髮線" d="M22 4.2V8.8"/>` },
+      髻女: { 前: [[帽d, 髮], [圓(22.8, 3, 3.9), 髮]], 飾: `<path class="簪" d="M17.8 4l9.6 -2.4"/><path class="朱點" d="${圓(26.6, 6.6, 1.2)}"/><path class="髮線" d="M22 4.6V8.8"/>` },
+      垂: { 後: [["M13.2 12C11.2 22 12.2 30 14.8 36.6L29.2 36.6C31.8 30 32.8 22 30.8 12Z", 髮]], 前: [[帽d, 髮], ["M14.6 13q-1.6 8 .4 15.4l1.8 -.4q-1 -7 .2 -14.4ZM29.4 13q1.6 8 -.4 15.4l-1.8 -.4q1 -7 -.2 -14.4Z", 髮]], 飾: `<path class="髮線" d="M22 4.6V8.8"/><path class="朱點" d="M13.6 33.6h3v2h-3Z"/>` },
+      丫: { 前: [["M14.6 14.2C14 7.6 17.4 5.4 22 5.4C26.6 5.4 30 7.6 29.4 14.2C28 11 25.4 9.6 22 9.6C18.6 9.6 16 11 14.6 14.2Z", 髮], [圓(14.2, 8.6, 3.1), 髮], [圓(29.8, 8.6, 3.1), 髮]], 飾: `<path class="朱點" d="M12 11.2h4.4M27.6 11.2h4.4" style="stroke:var(--朱);stroke-width:1.1"/>` },
+      總: { 前: [["M14.6 14.2C14 7.6 17.4 5.4 22 5.4C26.6 5.4 30 7.6 29.4 14.2C28 11 25.4 9.6 22 9.6C18.6 9.6 16 11 14.6 14.2Z", 髮], ["M22 5.8q-3.6 -1.4 -1.6 -4.8q3.2 .4 3.6 2.4q.4 1.6 -2 2.4Z", 髮]], 飾: `<path class="朱點" d="M20.4 5.6h3.4" style="stroke:var(--朱);stroke-width:1.2"/>` },
+      瓜: { 前: [["M14.2 14.6C13.2 6 17.4 3.8 22 3.8C26.6 3.8 30.8 6 29.8 14.6L28.8 10.6Q22 9.2 15.2 10.6Z", 髮]], 飾: "" },
+      嬰: { 前: [["M14.4 12.6C14 6 17.6 4.4 22 4.4C26.4 4.4 30 6 29.6 12.6Q22 9 14.4 12.6Z", "帽白"]], 飾: `<path class="朱細" d="M14.6 11q7.4 -3 14.8 0"/>` },
+      帽: { 前: [["M15 12.6C14.6 5.4 18 3.4 22 3.4C26 3.4 29.4 5.4 29 12.6Q22 9.6 15 12.6Z", "帽色"]], 飾: `<path class="朱點" d="${圓(22, 3.2, 1.6)}"/>` },
+      冠: { 前: [["M16 11.4L17.4 0.8H26.6L28 11.4Q22 8.8 16 11.4Z", "帽色"]], 飾: `<path class="簪" d="M14.4 7.8h15.2"/>` },
+      紗: { 前: [["M16.6 10.2C16 3.4 18.6 1.8 22 1.8C25.4 1.8 28 3.4 27.4 10.2Q22 8 16.6 10.2Z", "帽色"], ["M3.4 6.4h13v2.8h-13ZM27.6 6.4h13v2.8h-13Z", "帽色"]], 飾: "" },
+      笠: { 前: [["M3.6 12.6L22 1.6L40.4 12.6Q22 14.8 3.6 12.6Z", "笠帽"]], 飾: `<path class="笠紋" d="M22 1.8L10 12.2M22 1.8L16.4 13.2M22 1.8L28 13.2M22 1.8L34 12.2"/>` },
+    }[頭] || { 前: [[帽d, 髮]], 飾: "" };
+    const 前 = 款.前, 後 = 款.後 || [], 蓋 = 頭 === "笠";
+    const 臉d = "M15.2 14C15.2 8 18 7 22 7C26 7 28.8 8 28.8 14C28.8 19 26 23.4 22 23.4C18 23.4 15.2 19 15.2 14Z";
+    const 眼y = 幼 ? 17.4 : 小 ? 16.9 : 16.2, 眼r = 幼 ? 1.25 : 小 ? 1.1 : 0.95;
+    let 臉 = `<path class="面" d="${圓(15.3, 15.6, 1.5)}${圓(28.7, 15.6, 1.5)}"/><path class="面" d="${臉d}"/>`;
+    臉 += `<path class="腮" d="${橢(17.6, 眼y + 2.6, 小 ? 2.1 : 1.8, 1.1)}${橢(26.4, 眼y + 2.6, 小 ? 2.1 : 1.8, 1.1)}" style="${病 ? "opacity:.15" : ""}"/>`;
+    臉 += `<path class="${老 ? "眉白" : "眉"}" d="M17.4 ${r1(眼y - 2.5)}q1.8 -1 3.4 -.1M23.2 ${r1(眼y - 2.6)}q1.6 -.9 3.4 .1"/>`;
+    臉 += 病 ? `<path class="眉" d="M17.8 ${r1(眼y + .2)}q1.4 1.1 2.8 0M23.4 ${r1(眼y + .2)}q1.4 1.1 2.8 0" style="stroke-width:.8"/><path class="病暈" d="M17.2 ${r1(眼y + 1.6)}h3.6M23.2 ${r1(眼y + 1.6)}h3.6"/>`
+      : `<path class="目" d="${橢(19.2, 眼y, 眼r, 眼r * 1.2)}${橢(24.8, 眼y, 眼r, 眼r * 1.2)}"/>`;
+    臉 += `<path class="口" d="${病 ? "M20.8 20.2h2.4" : 小 ? "M20.4 19.8q1.6 1.5 3.2 0" : "M20.6 19.8q1.4 1.1 2.8 0"}"/>`;
+    if (老) 臉 += `<path class="皺" d="M18.2 18.4q-.8 1.6 -.4 3.2M25.8 18.4q.8 1.6 .4 3.2M19 10.6h6"/>`;
+    if (!老 && !女 && !小 && k % 4 === 0) 臉 += `<path class="髮黑" d="M19.2 19.6q2.8 -1.4 5.6 0q-2.8 .2 -5.6 0Z"/>`;
+    let 邊 = 臉d + 前.concat(後).map((x) => x[0]).join("");
+    let 前飾 = 前.map(([d, c]) => `<path class="${c}" d="${d}"/>`).join("") + 款.飾;
+    if (老 && !女) { 前飾 += `<path class="髮白" d="M18 21.6Q22 34 26 21.6Q22 24.4 18 21.6Z"/>`; 邊 += "M18 21.6Q22 34 26 21.6Z"; }
+    if (病) 前飾 += `<path class="巾白" d="M15.8 9.4h12.4v3.8H15.8Z"/>`;
+    return { 邊, 後: 後.map(([d, c]) => `<path class="${c}" d="${d}"/>`).join(""), 臉, 前: 前飾, 蓋 };
   }
-  // 旁人：照地方擺一兩個不具名的人（先生、師傅、大夫、客人……）；有名字的家人朋友用 場景 的 伴 取代
+  const 袋持 = {
+    卷: `<rect class="紙卷" x="29" y="40" width="12.4" height="5.4" rx="2.6"/><path class="持木" d="M28.4 39.6v6.2M42 39.6v6.2"/><path class="墨細" d="M31 42.8h8"/>`,
+    書: `<path class="書皮" d="M27.2 39.6L34.6 38L42 39.6V47.6L34.6 46L27.2 47.6Z"/><path class="書面" d="M28.4 40.4L34.6 39.2L40.8 40.4V46.2L34.6 45L28.4 46.2Z"/><path class="墨細" d="M34.6 39.2V45M30 42h3M30 43.8h3M36.2 42h3M36.2 43.8h3"/>`,
+    算: `<rect class="木材" x="28.4" y="38.4" width="13" height="8.6" rx="1"/><path class="墨細" d="M29.6 41.4h10.6M29.6 44h10.6M34.8 39.2v6.8"/><path class="珠" d="M31 41.4h.01M33 41.4h.01M37 44h.01M39 44h.01M31.4 44h.01"/>`,
+    杖: `<path class="持木 粗" d="M38.4 67V30.6q0 -4.4 -4.2 -4.4"/>`,
+    篙: `<path class="持木" d="M38.8 67L33.4 2.4"/>`,
+    槍: `<path class="持木" d="M38.4 67V9"/><path class="鐵器" d="M36.4 10L38.4 1.4L40.4 10Z"/><path class="紅纓" d="M36.4 10.8q-2.4 3.4 -.6 7.6q1.8 -3.4 2.2 -7.6Z"/>`,
+    刀: `<path class="鐵器" d="M36.2 47.4L46.4 28.2l2.2 1.2L38.8 49Z"/><path class="鐵亮" d="M46.4 28.2l2.2 1.2L38.8 49Z"/><path class="持木 粗" d="M34.4 50.6l2.8 -4"/>`,
+    錘: `<path class="持木 粗" d="M35.4 47L40.6 31.8"/><rect class="鐵器" x="35.6" y="26.4" width="10.4" height="6.2" rx="1" transform="rotate(18 40.8 29.5)"/>`,
+    鋤: `<path class="持木" d="M37 63L32 21"/><path class="鐵器" d="M29.4 19.6l11.2 2.4l-1.2 4.2l-10 -2.2Z"/>`,
+    筆: `<path class="持木" d="M34.4 46L41.6 35.4" style="stroke-width:1.1"/><path class="墨筆" d="M34.4 46l-1.8 3.2l3.2 -1.6Z"/>`,
+    碗: `<path class="碗" d="M26.8 40.6h12.4q-.6 6 -6.2 6t-6.2 -6Z"/><path class="陶亮" d="M28.6 42q.4 2 2 3"/>`,
+    杯: `<path class="碗" d="M30.6 39.6h7.4l-1 6.4h-5.4Z"/>`,
+    擔: `<path class="持木 粗" d="M-8 25Q22 21 52 25"/><path class="繩" d="M-5 25l-2.4 14M-5 25l2.4 14M49 25l-2.4 14M49 25l2.4 14"/><path class="竹器" d="M-10.4 39h10l-1.4 8h-7.2ZM43.6 39h10l-1.4 8h-7.2Z"/>`,
+    光: `<circle class="律光" cx="22" cy="38" r="5"/>`,
+  };
+  function 偶(o) {
+    const 鍵 = [o.性, o.齡, o.衣, o.種, o.頭, o.持, o.律, o.我 ? 1 : 0].join("|"); if (偶緩[鍵]) return 偶緩[鍵];
+    const 女 = o.性 === "女", 老 = o.齡 >= 58, 小 = o.齡 < 13, 幼 = o.齡 < 6, k = 雜(String(o.種 != null ? o.種 : o.衣 || "") + (o.性 || "")), h = 人頭(o);
+    const 袍d = 女 ? "M14.2 27.8Q22 24.4 29.8 27.8L31.2 37.4L35.6 62.6Q22 67.4 8.4 62.6L12.8 37.4Z" : "M13.2 27.8Q22 24.2 30.8 27.8L33.6 44L35.6 62.4Q22 66.2 8.4 62.4L10.4 44Z";
+    const 左袖 = 女 ? "M14.2 27.8L9 30.6Q5.4 39 5 47.4L11.6 48.4Q11.8 41 15.6 34.4Z" : "M13.2 27.8L8 30.4Q4.6 39 4.2 47.2L10.8 48.2Q11 41 15.2 34.2Z";
+    const 右袖 = 女 ? "M29.8 27.8L35 30.6Q38.6 38 37.8 44.6L31.6 44.4Q31.6 38 28.4 33.4Z" : "M30.8 27.8L36 30.4Q39.6 38 38.8 44.6L32.4 44.4Q32.4 38 28.8 33.4Z";
+    const 帶d = 女 ? "M12.6 36.2Q22 38.8 31.4 36.2L31.8 39.4Q22 42 12.2 39.4Z" : "M11 40.6Q22 43.6 33 40.6L33.6 44.6Q22 47.6 10.4 44.6Z";
+    const 緣d = "M8.9 58.4Q22 62.6 35.1 58.4L35.6 62.4Q22 66.2 8.4 62.4Z";
+    const 邊 = 袍d + 左袖 + 右袖 + h.邊 + "M7 62q15 6 30 0v3H7Z";
+    const 紋 = [``, `<path class="紋樣" d="M10.6 60.6q2 -1.6 4 0q2 -1.6 4 0q2 -1.6 4 0q2 -1.6 4 0q2 -1.6 4 0q2 -1.6 4 0"/>`, `<path class="紋樣" d="${圓(17, 33, 1.8)}${圓(27, 33, 1.8)}M15.4 33.6h3.2M25.4 33.6h3.2"/>`, `<path class="紋樣" d="M12 50q3 -3 6 0M22 54q3 -3 6 0M16 57q3 -3 6 0M27 49q3 -3 6 0"/>`][k % 4];
+    const 打 = `<path class="腰帶" d="${帶d}"/>` + (女 ? `<path class="帶穗" d="M21.4 39.4q-2 5 -1 10M22.6 39.4q2.4 4.6 2.2 9.6"/>` : `<rect class="腰帶" x="20" y="42.2" width="4" height="4.6" rx="1"/><path class="帶穗" d="M21 46.6l-1.2 5M23 46.6l1.4 4.4"/>`);
+    const 持 = 袋持[o.持 || (o.齡 >= 70 ? "杖" : "")] || "";
+    const 身 = `<path class="袍" d="${袍d}"/><path class="袍暗" d="M${女 ? "14.2 27.8L12.8 37.4L8.4 62.6" : "13.2 27.8L10.4 44L8.4 62.4"}Q13 64 17.6 64.4L18 38Q16.6 31 16 28.4Z"/><path class="袍亮" d="M31 28.4L${女 ? "32.4 37.4L35.6 62.6" : "33.4 44L35.6 62.4"}L32 63.4L30 40Z"/><path class="袍褶" d="M15.6 ${女 ? 41 : 46}Q15 55 13.6 63M22 ${女 ? 42 : 47}Q22 56 22 64.8M28.4 ${女 ? 41 : 46}Q29.4 55 31.4 63.4"/><path class="袍緣" d="${緣d}"/>${紋}`
+      + `<path class="鞋" d="${橢(16.8, 65.4, 3.6, 1.6)}${橢(27.2, 65.4, 3.6, 1.6)}"/>${打}<path class="袖片" d="${左袖}${右袖}"/><path class="袖口" d="${女 ? "M5 47.4L11.6 48.4L11.4 51L5.2 50Z" : "M4.2 47.2L10.8 48.2L10.6 50.8L4.4 49.8Z"}M${女 ? "37.8 44.6L31.6 44.4L31.7 47.2L37.6 47.4Z" : "38.8 44.6L32.4 44.4L32.5 47.2L38.6 47.4Z"}"/>`
+      + `<path class="手" d="${圓(女 ? 8.2 : 7.6, 51.8, 1.9)}${圓(35, 49.2, 2)}"/><path class="領裡" d="M17.8 24.6Q22 28 26.2 24.6L24 31Z"/><path class="領" d="M16.4 24.8L25.4 41M27.6 24.8L23.8 31.2M16.8 24.4Q22 28.4 27.2 24.4"/><rect class="頸" x="19.8" y="21" width="4.4" height="4.4" rx="1.4"/>`;
+    const 體 = `<g${老 ? ' transform="rotate(2.4 22 64)"' : ""}>${h.後}${身}<g class="頭組">${h.臉}${h.前}<\/g><g class="持">${持}<\/g><\/g>`;
+    const 頭整 = 小 ? "" : "";
+    const 童 = 小 ? `<g transform="translate(22 68) scale(0.9 0.76) translate(-22 -68)">${h.後}${身}<g class="持">${持}<\/g><\/g><g transform="translate(22 35.4) scale(1.2) translate(-22 -24.5)">${h.臉}${h.前}<\/g>` : "";
+    const 邊童 = 小 ? `<path class="偶邊" transform="translate(22 68) scale(0.9 0.76) translate(-22 -68)" d="${袍d + 左袖 + 右袖}"/><path class="偶邊" transform="translate(22 35.4) scale(1.2) translate(-22 -24.5)" d="${h.邊}"/>` : `<path class="偶邊" d="${邊}"/>`;
+    const 視 = 幼 ? "0 12 44 56" : 小 ? "0 7 44 61" : "0 0 44 68";
+    const 我 = o.我 ? " 我偶" : "";
+    const 結果 = `<svg class="偶${小 ? " 小" : ""}${o.齡 < 6 ? " 幼" : ""}${我}" viewBox="${視}" aria-hidden="true" focusable="false" style="--衣:${o.衣 || "var(--我衣)"}${o.律 ? `;--律:${律色[o.律]}` : ""}"><path class="偶影" d="M-3 66.2Q18 62.6 34 64.6Q36 68.4 18 68.6Q-2 69 -3 66.2Z"/>${邊童}<g class="身">${小 ? 童 : 體}<\/g><\/svg>`;
+    return (偶緩[鍵] = 結果);
+  }
   const 旁表 = {
     學舍: [{ x: 70, 頭: "巾", 持: "卷", 齡: 50 }], 講古: [{ x: 66, 頭: "巾", 持: "杯", 齡: 62 }, { x: 84, 齡: 9 }],
     作坊: [{ x: 70, 頭: "巾", 持: "錘", 齡: 52 }], 術坊: [{ x: 72, 頭: "冠", 持: "光", 齡: 56 }], 術學舍: [{ x: 72, 頭: "冠", 齡: 58 }],
@@ -1167,47 +1642,70 @@ const 一生舞台 = (function () {
   };
   const 旁衣 = (i, 地方) => `hsl(${(雜(地方 + i) % 360)} ${26 + (雜(地方 + "彩" + i) % 14)}% ${40 + (雜(地方 + "明" + i) % 12)}%)`;
 
-  // 六洲示意圖：投胎時一洲一洲亮過去，落在出生的那一洲。形狀和方位只是示意（世界設定沒定詳細地圖）。
+  // 人像：名單卡片旁邊的半身像（64×64 方格）。頭、肩、衣領，淡淡的絹底；病：臉色淡、額上敷巾、披著被
+  function 人像(o) {
+    o = o || {}; const 病 = !!o.病, 幼 = o.齡 < 6, 小 = o.齡 < 13, 女 = o.性 === "女", h = 人頭({ 性: o.性, 齡: o.齡, 衣: o.衣, 病 });
+    const 倍 = 幼 ? 2.55 : 小 ? 2.3 : 2.1, cy = 幼 ? 35 : 31;
+    const 肩 = 幼 ? "M10 64Q12 55 24 54L32 58L40 54Q52 55 54 64Z" : `M3 64Q5 53 20 50.6L32 57L44 50.6Q59 53 61 64Z`;
+    let s = `<svg class="人像${病 ? " 病" : ""}" viewBox="0 0 64 64" role="img" aria-label="${esc(o.名 || "人像")}" style="--衣:${o.衣 || "#8a7a62"}"><rect class="像底" width="64" height="64" rx="7"/><ellipse class="像霧" cx="32" cy="30" rx="27" ry="24"/><path class="像邊" d="M5.5 3.5h53a2 2 0 0 1 2 2v53a2 2 0 0 1 -2 2h-53a2 2 0 0 1 -2 -2v-53a2 2 0 0 1 2 -2Z"/>`;
+    s += `<g class="像身"><g transform="translate(32 ${cy}) scale(${倍}) translate(-22 -14)">${h.後}<\/g><path class="袍" d="${肩}"/><path class="袍暗" d="M3 64Q5 53 20 50.6L24 54Q12 56 12 64Z"/>`;
+    s += 幼 ? `<path class="袍緣" d="M24 54L32 58L40 54L38 61Q32 64 26 61Z"/>` : `<path class="領" d="M23.4 51.6L32 63.6M40.6 51.6L34.6 59.6" style="stroke-width:2.2"/><rect class="頸" x="27" y="44" width="10" height="9" rx="3"/>`;
+    s += `<g transform="translate(32 ${cy}) scale(${倍}) translate(-22 -14)">${h.臉}${h.前}<\/g><\/g>`;
+    if (病) s += `<path class="被" d="M0 64V53Q8 50 16 54Q24 50 32 54Q40 50 48 54Q56 50 64 53V64Z"/><path class="被紋" d="M0 58Q16 55 32 58T64 58M10 53.4V64M26 55V64M42 55V64M56 53.6V64"/>`;
+    return s + `<\/svg>`;
+  }
+
+  // ---------- 六洲示意圖 ----------
   const 洲位 = { 北岫洲: [196, 54], 西陲洲: [78, 118], 中原洲: [204, 128], 南濱洲: [150, 196], 鏡灣洲: [282, 186], 東岬洲: [338, 116] };
   function 六洲圖() {
     const 陸 = "M40 120 Q34 70 92 48 Q150 20 230 28 Q300 34 330 70 Q372 74 386 108 Q380 140 340 146 Q318 152 312 170 Q300 158 272 160 Q252 172 262 196 Q232 222 176 222 Q110 226 74 196 Q36 168 40 120 Z";
     const 島 = [[364, 170, 9], [384, 152, 6], [350, 192, 5]];
+    const 浪 = (x, y) => `M${x} ${y}q3 -3 6 0t6 0t6 0`;
+    const 峰 = (x, y, s) => `M${x - 10 * s} ${y + 8 * s}L${x - 2 * s} ${y - 8 * s}L${x + 3 * s} ${y}L${x + 7 * s} ${y - 5 * s}L${x + 14 * s} ${y + 8 * s}Z`;
+    const 圖標 = `<path class="洲雪" d="${峰(196, 74, 1.5)}${峰(222, 80, 1.1)}${峰(170, 80, 1.1)}"/><path class="洲標" d="M62 134h14q4 -8 8 0h14M70 140h24M56 128h10"/><path class="洲標" d="M110 100q6 -7 12 0q6 -7 12 0M96 82q10 -10 20 0M236 108q8 -10 16 0q8 -10 16 0M178 108q5 -8 10 0"/><path class="洲標" d="${浪(130, 206)}${浪(160, 214)}${浪(142, 222)}"/><path class="洲標 洲水" d="M258 206q18 -8 36 0q-18 8 -36 0Z"/><path class="洲標" d="M334 98v-14h8v14M338 84v-6"/><path class="洲標 洲水" d="M355 126q6 -4 12 0M370 132q5 -3 10 0"/>`;
+    const 海紋 = [[20, 40], [30, 150], [60, 230], [120, 238], [300, 220], [350, 60], [398, 120], [20, 190], [250, 236], [380, 200], [330, 30], [60, 24]].map(([x, y]) => 浪(x, y)).join("");
     return `<svg class="六洲圖" viewBox="0 0 420 250" role="img" aria-label="六洲方位示意">
-      <path class="陸" d="${陸}"/><path class="灣" d="M312 170 Q300 158 272 160 Q252 172 262 196 Q286 200 300 186 Z"/>${島.map(([x, y, r]) => `<circle class="陸" cx="${x}" cy="${y}" r="${r}"/>`).join("")}
-      <path class="山紋" d="M150 70 l10 -14 l10 14 M176 64 l12 -18 l12 18 M226 70 l9 -12 l9 12 M60 104 l8 -10 l8 10 M96 96 l9 -12 l9 12"/>
-      ${Object.entries(洲位).map(([名, [x, y]]) => `<g class="洲點" data-洲="${名}"><circle cx="${x}" cy="${y}" r="5"/><text x="${x}" y="${y - 10}">${名.slice(0, 2)}<\/text><\/g>`).join("")}<\/svg>`;
+      <rect class="洲海" x="2" y="2" width="416" height="246" rx="8"/><path class="洲浪" d="${海紋}"/>
+      <path class="洲影" d="${陸}" transform="translate(3 4)"/><path class="陸" d="${陸}"/><path class="灣" d="M312 170 Q300 158 272 160 Q252 172 262 196 Q286 200 300 186 Z"/>${島.map(([x, y, r]) => `<circle class="陸" cx="${x}" cy="${y}" r="${r}"/>`).join("")}
+      <path class="山紋" d="M150 70 l10 -14 l10 14 M176 64 l12 -18 l12 18 M226 70 l9 -12 l9 12 M60 104 l8 -10 l8 10 M96 96 l9 -12 l9 12"/>${圖標}
+      ${Object.entries(洲位).map(([名, [x, y]]) => `<g class="洲點" data-洲="${名}"><circle cx="${x}" cy="${y}" r="5"/><text x="${x}" y="${y - 10}">${名.slice(0, 2)}<\/text><\/g>`).join("")}
+      <g class="羅盤"><circle cx="394" cy="226" r="11"/><path d="M394 216l3 10l-3 -3l-3 3Z"/><text x="394" y="212">北<\/text><\/g><\/svg>`;
   }
   // 墓碑：名字直寫刻在碑上
   function 墓碑(名, 享年漢) {
     const 字 = [...名];
     return `<svg class="墓碑" viewBox="0 0 90 150" role="img" aria-label="${esc(名)}之墓">
-      <path class="碑基" d="M6 144 h78 v-10 h-78 Z"/><path class="碑身" d="M14 134 V30 Q14 8 45 8 Q76 8 76 30 V134 Z"/>
-      <path class="碑框" d="M22 128 V34 Q22 16 45 16 Q68 16 68 34 V128 Z"/>
+      <ellipse class="碑影" cx="40" cy="146" rx="42" ry="4.4"/><path class="碑基" d="M4 146 h82 v-8 h-82 Z"/><path class="碑基" d="M9 138 h72 v-6 h-72 Z"/>
+      <path class="碑身" d="M14 132 V30 Q14 8 45 8 Q76 8 76 30 V132 Z"/><path class="碑暗" d="M14 132 V30 Q14 8 45 8 Q26 12 24 34 V132 Z"/><path class="碑亮" d="M70 132 V32 Q70 18 58 12 Q76 14 76 30 V132 Z"/>
+      <path class="碑框" d="M22 126 V34 Q22 16 45 16 Q68 16 68 34 V126 Z"/><path class="碑紋" d="M30 22q4 -4 8 0q4 -4 8 0q4 -4 8 0M24 130q4 -3 8 0M58 130q4 -3 8 0"/>
       ${字.map((c, i) => `<text class="碑字" x="45" y="${44 + i * 22}">${esc(c)}<\/text>`).join("")}
-      <text class="碑小" x="45" y="${Math.min(124, 52 + 字.length * 22)}">${esc(享年漢)}<\/text><\/svg>`;
+      <text class="碑小" x="45" y="${Math.min(122, 52 + 字.length * 22)}">${esc(享年漢)}<\/text>
+      <path class="碑苔" d="M9 138q4 -5 8 -1q3 -4 7 0q3 -3 6 1ZM64 138q4 -4 8 0q4 -4 9 1"/><path class="碑草" d="M2 146l2 -10M6 146l-1 -7M80 146l1 -9M85 146l3 -11M88 146l-2 -6"/><\/svg>`;
   }
 
   // o：{ 地方, 洲, 地, 季, 牌, 店, 性, 齡, 衣, 律, 持, 動, 入, 飄, 報, 印, 嬰, 類, 伴 }
-  // 動：這一回的動作（揮、讀、舉、坐、睡、修、走、站）；入：剛換地方，紙偶走進來；飄：要飄起來的數字；報：一句小事；印：蓋一方朱印。
-  // 伴：[{ 名, 性, 齡, 衣 }]（最多三個）有名字的人，站在主要位置、腳下有名字標；有給的時候，不具名的旁人只留學舍、市集這類背景路人（一個，站最右邊）
   const 景旁 = ["學舍", "講古", "市集", "榜牆", "大路", "碼頭"], 伴位 = [58, 74, 22];
+  // 有水的地方：身邊的人站在岸上（主角固定在 40%）
+  const 岸位 = { 漁村: [56, 22, 9], 燈塔: [56, 22, 9], 海邊: [26, 12, 33], 碼頭: [54, 68, 80] };
+  const 站位 = (o) => 岸位[o.地方 === "家" ? 家型(o.地) : o.地方] || 伴位;
   function 場景(o) {
-    const 伴們 = (o.伴 || []).slice(0, 3);
+    const 季 = ["春", "夏", "秋", "冬"].includes(o.季) ? o.季 : "春", 伴們 = (o.伴 || []).slice(0, 3);
     const 旁們 = 伴們.length ? (景旁.includes(o.地方) ? (旁表[o.地方] || []).slice(0, 1).map((p) => ({ ...p, x: 90 })) : []) : (旁表[o.地方] || []);
     const 旁 = 旁們.map((p, i) => `<div class="旁" style="left:${p.x}%">${偶({ 性: 雜(o.地方 + i) % 2 ? "女" : "男", 衣: 旁衣(i, o.地方), ...p })}<\/div>`).join("")
-      + 伴們.map((p, i) => `<div class="旁 有名" style="left:${伴位[i]}%">${偶({ 性: p.性, 齡: p.齡, 衣: p.衣 })}<span class="名標">${esc(p.名)}<\/span><\/div>`).join("");
+      + 伴們.map((p, i) => `<div class="旁 有名" style="left:${站位(o)[i]}%">${偶({ 性: p.性, 齡: p.齡, 衣: p.衣 })}<span class="名標">${esc(p.名)}<\/span><\/div>`).join("");
+    const 嬰頭 = 人頭({ 性: "女", 齡: 0, 衣: o.衣 });
     const 我 = o.嬰
-      ? `<div class="我 嬰" style="left:40%"><svg class="搖籃圖" viewBox="0 0 60 30" aria-hidden="true"><g transform="translate(8 -110)">${搖籃(0)}<\/g><circle class="臉" cx="30" cy="12" r="5"/><\/svg><\/div>`
-      : `<div class="我 動-${esc(o.動 || "站")}${o.入 ? " 入" : ""}" style="left:40%">${偶({ 性: o.性, 齡: o.齡, 持: o.持, 律: o.律, 我: true })}${o.動 === "睡" ? `<span class="睡字" aria-hidden="true">z<i>z<\/i><\/span>` : ""}<\/div>`;
+      ? `<div class="我 嬰" style="left:40%"><svg class="搖籃圖" viewBox="0 0 60 30" aria-hidden="true"><g transform="translate(8 -110)">${搖籃(0)}<\/g><g transform="translate(30 10) scale(0.62) translate(-22 -15)">${嬰頭.臉}${嬰頭.前}<\/g><path class="布白" d="M11 15Q30 8 49 15Q46 25 30 25Q14 25 11 15Z"/><path class="布褶" d="M17 18Q30 13 43 18"/><\/svg><\/div>`
+      : `<div class="我 動-${esc(o.動 || "站")}${o.入 ? " 入" : ""}" style="left:40%">${偶({ 性: o.性, 齡: o.齡, 持: o.持, 律: o.律, 我: true, 種: o.衣 })}${o.動 === "睡" ? `<span class="睡字" aria-hidden="true">z<i>z<\/i><\/span>` : ""}<\/div>`;
     const 飄字 = (o.飄 || []).length ? `<div class="飄字" style="left:40%">${o.飄.map((t, i) => `<span class="${/−/.test(t) ? "減" : /^錢/.test(t) ? "錢" : "加"}" style="--序:${i}">${esc(t)}<\/span>`).join("")}<\/div>` : "";
-    return `<div class="舞台 季-${esc(o.季 || "春")}${o.類 ? " " + esc(o.類) : ""}" style="--我衣:${o.衣 || "var(--朱)"}">
-      ${景圖(o)}
-      ${o.牌 ? `<div class="台牌">${esc(o.牌)}<\/div>` : ""}
-      ${旁}${我}${飄字}
+    const 景 = 景圖({ ...o, 季 });
+    return `<div class="舞台 季-${季}${o.類 ? " " + esc(o.類) : ""}" style="--我衣:${o.衣 || "var(--朱)"}">
+      ${景.後}${o.牌 ? `<div class="台牌">${esc(o.牌)}<\/div>` : ""}
+      ${旁}${我}${景.前}${飄字}
       ${o.報 ? `<div class="台報">${esc(o.報)}<\/div>` : ""}
       ${o.印 ? `<div class="朱印" aria-hidden="true">${esc(o.印)}<\/div>` : ""}<\/div>`;
   }
-  return { 場景, 偶, 六洲圖, 墓碑, 家型 };
+  return { 場景, 偶, 六洲圖, 墓碑, 家型, 人像 };
 })();
 </script>
 <script>// 環澤一生｜人物庫：名字、性子、相處的句子、他們自己的心事、年底跟他們有關的事。只放資料，怎麼運作在 人物.js。
